@@ -1,0 +1,444 @@
+# Mac Mini AI Lab | Administrator Manual
+
+Start with section 13 for operations and section 5 for backups. Sections 2 and 4 cover initial setup. Never repeat the erase procedure during routine maintenance. See the Build Guide for MLX installation in section 10A.
+
+Generated from numbered chapters in docs/. Section numbers are shared across manuals.
+
+## Contents
+
+- [Overview](#overview)
+- [2. Boot the Mac by itself](#2-boot-the-mac-by-itself)
+- [4. Identify, format and validate the SSD](#4-identify-format-and-validate-the-ssd)
+- [5. Organize storage and recovery](#5-organize-storage-and-recovery)
+- [6. Install the minimum toolchain](#6-install-the-minimum-toolchain)
+- [7. Start a separate local Git repository](#7-start-a-separate-local-git-repository)
+- [8. Run the first local model](#8-run-the-first-local-model)
+- [9. Capture the first benchmark](#9-capture-the-first-benchmark)
+- [13. Daily operation and recovery](#13-daily-operation-and-recovery)
+- [14. Release record](#14-release-record)
+
+## Overview
+
+Draft 0.8 • 21 December 2026
+
+Starting point: three unopened boxes. Expected equipment: Mac mini M6, 32 GB unified memory, 512 GB internal SSD and 10 Gb Ethernet, Samsung 990 PRO 2 TB, OWC Express 1M2 USB4. These are owner-supplied specifications. Record what you actually find. No installation or performance result is implied.
+
+**Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
+
+## 2. Boot the Mac by itself
+
+1. Leave the enclosure disconnected. Set the Mac on a hard surface with clear airflow. Connect display, keyboard, mouse, optional Ethernet and power. Select the right display input and press the Mac power button.
+2. In Setup Assistant choose language, region, keyboard and network. For a clean research baseline skip migration. Create labadmin as the local administrator. Skip Apple Account sign-in. In System Settings → Users & Groups → Add User create alex as Standard with a separate password. Use alex for research.
+3. Open Apple menu → About This Mac. Check chip and memory. In System Settings → General → Storage confirm the internal capacity class. Available space will be smaller.
+4. Open General → Software Update. Apply stable updates, restart and record the resulting version. Avoid beta releases during a benchmark series.
+5. Review Privacy & Security → FileVault. Enable it and secure the recovery method separately. In Network → Firewall enable the firewall. In General → Sharing leave Remote Login, Screen Sharing and File Sharing off unless you need them.
+6. In FileVault, use Enable Users if shown to allow alex to unlock the startup disk. Keep the personal recovery key offline. Restart and test that alex can unlock and log in locally before relying on remote access. See [Apple FileVault help](https://support.apple.com/en-bh/guide/mac-help/mh11785/mac).
+7. As alex, open Terminal with Spotlight. Run these read-only checks.
+
+~~~sh
+sw_vers
+uname -m
+sysctl -n machdep.cpu.brand_string
+sysctl -n hw.memsize
+df -h /
+diskutil list external physical
+~~~
+
+Expect arm64 and approximately 34,359,738,368 bytes for 32 GiB. Record the macOS build and free space. If the architecture shows x86_64, check whether Terminal is running through Rosetta before installing tools. Check Ethernet hardware in System Information and negotiated speed in Network → Ethernet → Details → Hardware if shown. A negotiated 1 Gb/s link alone does not establish the adapter's maximum capability.
+
+**Pass** when the Mac restarts reliably, input and networking work, and the configuration matches the order. For a blank screen check input, cable and a direct display connection before adding accessories.
+
+## 4. Identify, format and validate the SSD
+
+**Erasing destroys the selected disk’s contents.** Disconnect unrelated external disks. Compare this list with section 2.
+
+~~~sh
+diskutil list external physical
+~~~
+
+1. As alex, open Disk Utility → View → Show All Devices. Find the newly added external physical device around 2 TB. The bridge may supply its name. If unsure, eject and disconnect, compare the list, reconnect and repeat. Stop if any existing data is unexpected.
+2. Select that external parent device. Never select the internal Apple SSD, Macintosh HD or a device identified by a copied disk number.
+3. For Mac-only use choose Erase → name **AI-LAB** → **APFS (Encrypted)** → **GUID Partition Map**. Authenticate administrative changes with labadmin if prompted. Save the external password separately from the FileVault recovery key. Verify alex can unlock and write to the volume. For direct Windows disk access reconsider the format before erasing. Windows access through an application does not require Windows-readable storage.
+4. Confirm the device and capacity again, then erase. If Scheme is missing, check that the physical device is selected. See [Apple Disk Utility](https://support.apple.com/en-asia/guide/disk-utility/dsku365552c7/mac).
+5. Verify the mounted volume and inspect System Information → Thunderbolt/USB4 for the enclosure and link. Link speed and file throughput are different measurements.
+
+~~~sh
+LAB=/Volumes/AI-LAB
+diskutil info "$LAB"
+df -h "$LAB"
+~~~
+
+Confirm the exact mount point, external location and expected capacity before writing. Never create a missing mount point with sudo. On a fresh volume with at least 5 GB free, run this temporary test.
+
+~~~sh
+(
+  set -e
+  cd /Volumes/AI-LAB
+  test "$(stat -f %d .)" != "$(stat -f %d /Volumes)"
+  probe=$(mktemp -d ./check.XXXXXXXX)
+  cd "$probe"
+  pwd
+  time dd if=/dev/urandom of=sample.bin bs=1m count=1024
+  shasum -a 256 sample.bin > sample.sha256
+  shasum -a 256 -c sample.sha256
+)
+~~~
+
+Save the printed check directory. Eject from Finder, reconnect, unlock and open that directory in Finder. Type cd followed by a space in Terminal, drag the directory into Terminal and press Return. Run the checksum again.
+
+~~~sh
+shasum -a 256 -c sample.sha256
+~~~
+
+Expect sample.bin: OK. Delete only that generated check folder in Finder after success. Repeat mount checks after sleep and reboot. On errors keep the original test file, change one cable or port at a time and retest before storing unique data. Random generation and caching affect this test. Use a dedicated disk benchmark with the external target explicitly selected for throughput measurements. Record tool, test size, encryption, port and three runs.
+
+## 5. Organize storage and recovery
+
+~~~sh
+LAB=/Volumes/AI-LAB
+(
+  set -e
+  cd "$LAB"
+  test "$(stat -f %d .)" != "$(stat -f %d /Volumes)"
+  mkdir -p models/{gguf,mlx,embeddings} datasets/{synthetic,public,private}
+  mkdir -p documents/{inbox,originals,markdown,reviewed} indexes runs exports
+)
+~~~
+
+Keep code on the internal drive. Keep model weights, raw documents, indexes and run logs on AI-LAB. Keep recovery secrets elsewhere. No dedicated backup disk is available at setup. Use the following two stages.
+
+### 5A. Initial build without a backup disk
+
+Proceed with assembly, installation, synthetic prompts and repeatable benchmarks. Keep personal documents, email archives and unique source files off the lab for now. A failure could still cost new measurements and unpublished work. At session end, record model revisions, hashes, commands and configuration. Once the public repository exists, push only reviewed public code, documentation and sanitized results. Never use it for private recovery copies. A second folder on AI-LAB shares the same failure risk.
+
+### 5B. Purchase and validate a dedicated Time Machine drive
+
+Plan the purchase before moving to irreplaceable data. Estimate the protected data size and expected growth after the first model trials. [Apple’s sizing advice](https://support.apple.com/en-us/104984) recommends at least twice the Mac’s capacity. For this lab, apply that rule of thumb to both sources if protecting everything. The combined nominal capacity is 2.512 TB, so twice that is 5.024 TB. Budget for a dedicated 6 TB or larger external USB drive for full coverage. A 4 TB drive is a selective option if the protected data is expected to stay below about 2 TB. History also depends on how often files change.
+
+Check for a compatible cable, a free port and any required power outlet. Keep AI-LAB attached independently. Reserve the new disk for Time Machine.
+
+1. With both source volumes unlocked, place a disposable text file with distinct content on each. Save their SHA-256 hashes using shasum -a 256 on each file.
+2. Connect the new disk. Verify its identity and capacity before accepting any erase prompt. Never select AI-LAB or the internal SSD as the destination.
+3. In System Settings → General → Time Machine choose Add Backup Disk. Select the new drive, enable encryption and store its password separately.
+4. Review Options and confirm AI-LAB is included. If space is limited, exclude only replaceable downloads and caches after recording how to recover them. Keep original documents, unique model files, research results and private configurations covered.
+5. Stop services that write databases. Choose Back Up Now and wait for completion before shutting down. Move the two test files to temporary folders on their respective volumes. Restore each file to its original location through Time Machine and compare both hashes with the originals.
+6. Record the date, included volumes, exclusions and restore results privately. If either file is missing or changed, correct coverage and repeat before storing unique data. For on-demand use check the latest successful backup at session end, eject safely and repeat a restore test monthly.
+
+## 6. Install the minimum toolchain
+
+Sign in as labadmin. Use this account alone to maintain Homebrew. Run the following and finish the installer before continuing. If already installed, verify the path.
+
+~~~sh
+xcode-select --install
+~~~
+
+~~~sh
+xcode-select -p
+git --version
+~~~
+
+Get the current installation command directly from [Homebrew](https://brew.sh/). Review it and run it in Terminal. Follow its printed Next steps for your shell, then reopen Terminal. On native Apple Silicon expect /opt/homebrew.
+
+~~~sh
+brew --prefix
+brew install llama.cpp uv gh
+brew list --versions llama.cpp
+llama-cli --version
+llama-bench --help
+llama-server --help
+~~~
+
+Save the version and confirm the flags below exist in this build. If tools are missing check the installer’s shell setup and brew info llama.cpp. Avoid installing multiple model managers before the baseline. Install optional tmux as labadmin if needed. Never run sudo brew or give alex write access to the Homebrew installation. See [Homebrew permissions](https://docs.brew.sh/FAQ).
+
+Sign out and return to alex. Run the following in Terminal. If the tools are missing in new windows, add the export line once to ~/.zprofile under alex.
+
+~~~sh
+export PATH="/opt/homebrew/bin:$PATH"
+command -v llama-cli llama-server llama-bench uv gh
+llama-cli --version
+~~~
+
+Run the remaining research commands as alex. If a binary fails, check its path and have labadmin repair the installation.
+
+## 7. Start a separate local Git repository
+
+Public repository from day one: lyakov/mac-mini-ai-lab. If already initialized on GitHub, clone it with gh repo clone lyakov/mac-mini-ai-lab and skip local initialization. If the directory exists inspect it first. Run this once in a new directory.
+
+~~~sh
+(
+  set -e
+  mkdir -p "$HOME/Developer"
+  cd "$HOME/Developer"
+  mkdir mac-mini-ai-lab
+  cd mac-mini-ai-lab
+  git init -b main
+  mkdir -p docs scripts benchmarks prompts experiments decisions
+  printf '# Mac mini AI Lab\n\nLocal inference and document research on Apple Silicon.\n' > README.md
+  printf '%s\n' '.DS_Store' '.env*' '*.key' '*.pem' '*.gguf' '*.safetensors' 'private/' 'runs/' 'data/' '.venv/' > .gitignore
+  printf '# Build log\n\nRecord date, change, evidence, outcome and next action.\n' > docs/build-log.md
+  git add README.md .gitignore docs/build-log.md
+  git diff --cached
+)
+~~~
+
+Review the staged content and your author identity. Use your GitHub no-reply address if desired. If identity is missing, set git config user.name and git config user.email locally with your chosen values.
+
+~~~sh
+cd "$HOME/Developer/mac-mini-ai-lab" && git status
+~~~
+
+Only after checking the directory and staged files, run git commit -m "Start Mac mini lab build log". Copy this guide into docs after reviewing it. Empty folders do not appear in Git until they contain tracked files.
+
+**Public first push.** Run gh auth login and gh auth status to verify the lyakov account. Check GitHub for an existing repository. If it exists, inspect it before proceeding and skip creation. Review git log -p --all, git ls-files and git remote -v locally. Keep credentials, serial numbers, personal files, model weights and raw logs outside the entire public history. Review author emails and data rights. From the reviewed project root, run the following only for a new repository.
+
+~~~sh
+gh repo create lyakov/mac-mini-ai-lab --public --source=. --remote=origin --push --description "Local AI research on Mac mini M6 with reproducible benchmarks, document workflows and TrashCan AI comparisons."
+gh repo view lyakov/mac-mini-ai-lab --json url,visibility
+~~~
+
+Confirm PUBLIC and verify the files on GitHub.
+
+Create milestones for hardware, inference, comparison, document workflow and recovery. For each issue record objective, inputs, exact procedure, expected result, measured result, evidence and remaining risks. Keep decisions in numbered records with date, alternatives and reason. Do not edit TrashCan AI to track this build.
+
+### 7A. AI-assisted development and independent review
+
+Alex owns scope, hardware changes, acceptance and publication. The three AI roles can work in sequence. The suggested tools below are interchangeable. Use a fresh reviewer session with access to the exact change and its base revision.
+
+| Role | Suggested assignment | Output |
+|---|---|---|
+| Architect | Codex | Issue with expected behavior, constraints, acceptance tests and rollback |
+| Developer | Claude Code | Focused change on a task branch, tests, updated documentation and evidence |
+| Independent reviewer | Separate Codex session or another available assistant | Independent test results, findings by severity and a recommendation tied to a commit |
+
+**First trial issue:** Verify that a missing AI-LAB volume stops a benchmark before any write. Use a simulated missing path and a temporary test directory. Do not disconnect a busy drive. The reviewer should also test a path that exists on the internal disk. A directory name alone cannot prove that the external volume is mounted.
+
+#### Repository instructions
+
+Use the following as the starting text for AGENTS.md at the repository root.
+
+~~~markdown
+# Mac Mini AI Lab working agreement
+
+- Read the task, relevant guide sections and latest handoff. Confirm the branch and working tree before editing. Preserve unrelated changes.
+- Work on one issue per branch. Keep the TrashCan AI repository unchanged.
+- Use native macOS and standard-user permissions for routine work. Keep services on loopback. Never change disk formatting, encryption or account permissions as part of automated tests.
+- Use synthetic fixtures. Keep secrets, raw chat logs, private documents and machine identifiers out of commits, prompts, public issues and handoffs.
+- Record each check as passed, failed or untested. Include the command, environment and observed outcome. Syntax checks alone cannot verify M6 behavior.
+- The implementation author cannot sign off on the same change. The reviewer reports findings without editing the submitted branch. Return defects to the developer, then review the revised commit.
+- Leave merge, publication and physical hardware decisions to Alex unless explicitly delegated.
+~~~
+
+#### Review and handoff
+
+1. The architect writes acceptance cases before implementation. Include one failure case and identify tests requiring the Mac.
+2. The developer records the base and proposed commit IDs, changed files, commands run and known gaps. Keep unpublished changes local until authorized.
+3. The reviewer compares the commits, checks the tests against the original issue and independently reruns safe checks in a clean checkout when available. Include an additional edge case. If access is limited, state exactly what was inspected. Never report a test as passed solely from another agent’s summary.
+4. Alex runs outstanding hardware checks. The reviewer records unresolved risks and recommends acceptance, revision or further testing. Recheck after changes and record the final decision.
+5. Save a sanitized handoff in docs/handoffs/ using a date and issue number. Keep private evidence outside Git. Start the next session by comparing the recorded revision with the current working tree.
+
+~~~markdown
+# Handoff for issue <number>
+- Objective and acceptance criteria
+- Current role and next role
+- Branch, base commit, reviewed commit and uncommitted changes
+- Decisions and reasons
+- Files changed and safe reproduction steps
+- Checks run, environment and observed results
+- Independent findings and outstanding M6 checks
+- Risks and rollback procedure
+- Owner decision and publication status
+- Next action
+~~~
+
+## 8. Run the first local model
+
+Start with Qwen3.5-4B to overlap with the TrashCan fast tier. For a matched comparison use the exact original GGUF and SHA-256 if available. Otherwise choose a single text model Q4_K_M GGUF from [Unsloth’s model files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main). Avoid projector files and split sets for this test. Record repository, revision, original name, license and published hash. Save the file under AI-LAB/models/gguf and rename the local copy baseline.gguf.
+
+~~~sh
+LAB=/Volumes/AI-LAB
+MODEL="$LAB/models/gguf/baseline.gguf"
+ls -lh "$MODEL"
+shasum -a 256 "$MODEL"
+~~~
+
+Compare with the published hash or the source machine. Stop on mismatch. Close other AI apps. Open Activity Monitor → Memory and note pressure and swap. In Terminal run the server in the foreground.
+
+~~~sh
+llama-server -m "$MODEL" -c 4096 --host 127.0.0.1 --port 8080
+~~~
+
+Look for Metal initialization and actual layer offload in the log. Open http://127.0.0.1:8080 on the Mac. If occupied, use 8181 in both places. Keep the service local. To verify readiness from another Terminal window run curl -fsS http://127.0.0.1:8080/health.
+
+Use this synthetic test in a new chat.
+
+> [01] Maya proposed a Friday rollout. [02] Leon said approval was still pending. [03] Maya agreed to send the test results by Thursday. Return a decision, an action with owner and due date, and an open question. Cite line numbers. Do not infer missing facts.
+
+**Pass:** Friday remains a proposal, approval is pending, Maya owns the Thursday action and each claim points to supporting lines. Save the response, elapsed time and model settings. Disconnect networking and repeat locally to verify offline use. Restore networking. Stop with Control-C in the server window before benchmarking.
+
+If loading fails, check the mount, hash, available memory and support for the model architecture. If memory pressure persists, stop other runtimes and reduce context before changing models. Never disable macOS memory protections to force a model to fit.
+
+## 9. Capture the first benchmark
+
+In the original window confirm MODEL still points at the file. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
+
+~~~sh
+(
+  set -e
+  test -f "$MODEL"
+  RUN=$(mktemp -d /Volumes/AI-LAB/runs/bench.XXXXXXXX)
+  echo "$RUN"
+  date -u > "$RUN/system.txt"
+  sw_vers >> "$RUN/system.txt"
+  llama-cli --version >> "$RUN/system.txt" 2>&1
+  shasum -a 256 "$MODEL" > "$RUN/model.sha256"
+  llama-bench -m "$MODEL" -p 512 -n 128 -r 1
+  llama-bench -m "$MODEL" -p 512 -n 128 -r 5 -o json > "$RUN/results.json" 2> "$RUN/engine.log"
+  cat "$RUN/results.json"
+)
+~~~
+
+Read pp512 as prompt processing and tg128 as generation. Record tokens/second and variation separately. Inspect the log for backend and failures. These synthetic speeds do not measure time to first token or answer accuracy. For interactive testing separately record wall time to first visible answer and final answer, including reasoning delays. Keep raw logs private.
+
+## 13. Daily operation and recovery
+
+| Symptom | First response |
+|---|---|
+| AI-LAB missing or mounted with a suffix | Stop jobs, unlock it and verify the actual mount. Never write to a substitute directory. |
+| SSD disconnects under load | Stop writes, verify backups, try a direct rear connection and another certified cable. |
+| Server unreachable | Check foreground log, port and health endpoint on the Mac. |
+| Slow generation | Confirm Metal offload, close competing apps and compare context and swap with baseline. |
+| Incorrect notes | Check extraction, source lines and truncation before switching models. |
+| Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
+
+At each session start, power on locally, unlock FileVault, sign in as alex, unlock AI-LAB and verify the mount before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+
+### 13A. Browser, Terminal and API access
+
+Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run as alex. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
+
+**Terminal.** Use the section 8 server or stop it and use llama-cli -m "$MODEL" -c 4096 -cnv for a direct conversation. Exit with Control-C. For a direct MLX prompt use section 10A. Stop direct sessions before loading a server again.
+
+**Start an engine.** Use section 8 for llama.cpp. To switch, stop it with Control-C, confirm port 8080 is free and start MLX in its place. Check mlx_lm.server --help inside its environment if flags differ. Use the local model prepared in section 10A.
+
+~~~sh
+(
+  set -e
+  cd /Volumes/AI-LAB/models/mlx
+  test -f baseline/config.json
+  export HF_HOME="$PWD/hf-cache"
+  source "$HOME/.venvs/mini-mlx/bin/activate"
+  mlx_lm.server --model "$PWD/baseline" --host 127.0.0.1 --port 8080
+)
+~~~
+
+**API check.** In another Terminal window run the following. Read the exact model ID from the response. Replace MODEL_ID in the second command before running it. Use the ID served by the active engine. Avoid submitting an arbitrary model name.
+
+~~~sh
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsS http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_ID","messages":[{"role":"user","content":"Friday was proposed. Approval is pending. Is Friday confirmed?"}],"max_tokens":256,"stream":false}'
+~~~
+
+Check for a response under choices with a message saying approval remains pending. These endpoints talk directly to the engine and bypass the WebUI login. Keep them on loopback. Other local users may be able to reach them. Use only synthetic data during validation.
+
+**One-time browser setup.** Install [Open WebUI](https://docs.openwebui.com/) separately from MLX. Keep private chat history outside Git in the encrypted home directory. Check free space first.
+
+~~~sh
+(
+  set -e
+  umask 077
+  mkdir -p "$HOME/.venvs" "$HOME/.local/share/mini-webui"
+  ENV="$HOME/.venvs/mini-webui"
+  if [ ! -d "$ENV" ]; then uv venv --python 3.12 "$ENV"; fi
+  source "$ENV/bin/activate"
+  uv pip install open-webui
+  uv pip show open-webui
+  open-webui serve --help
+)
+~~~
+
+**Each session.** Start the engine first. In a separate window run the following and leave it open. First startup may download additional components.
+
+~~~sh
+(
+  set -e
+  umask 077
+  source "$HOME/.venvs/mini-webui/bin/activate"
+  export DATA_DIR="$HOME/.local/share/mini-webui"
+  open-webui serve --host 127.0.0.1 --port 3000
+)
+~~~
+
+1. Open http://127.0.0.1:3000 on the Mac. Create the first local administrator account with a unique password. Keep authentication on and disable further signups in admin settings.
+2. Under Admin Panel → Settings → Connections add an OpenAI-compatible connection to http://127.0.0.1:8080/v1. Use no authentication for this loopback test if offered. If a key field is mandatory use a dummy value such as local-only for these unkeyed servers. No cloud account or real cloud key is needed.
+3. Save, refresh models and choose the ID verified above. Repeat the approval prompt in a new chat. Check the active server log for the request. After switching engines refresh the list and open a new chat.
+4. Check listeners with lsof -nP -iTCP:3000 -iTCP:8080 -sTCP:LISTEN. Expect 127.0.0.1 for both. Stop any lab service listening on all interfaces and review its startup flags. If the browser works but models are missing, retest /v1/models and check for a duplicated /v1 suffix.
+5. Stop the UI with Control-C before stopping the engine. Back up the private data directory only while the UI is stopped. Record tested software versions before upgrades.
+
+References: [Open WebUI and llama.cpp](https://docs.openwebui.com/alternatives/llama-cpp/) and [MLX-LM server](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/SERVER.md). The MLX server is for local experiments.
+
+### 13B. Windows workstation
+
+Keep both services on loopback. After deliberately enabling Remote Login for alex only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
+
+~~~powershell
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3300:127.0.0.1:3000 -L 127.0.0.1:8181:127.0.0.1:8080 USER@MAC_HOST
+~~~
+
+Leave PowerShell open. Use http://127.0.0.1:3300 for Open WebUI. In a second PowerShell window run Invoke-RestMethod http://127.0.0.1:8181/v1/models for the API. For an interactive shell use ssh USER@MAC_HOST. Omit the 8181 forward when only the browser is needed. Control-C closes the tunnel. Disable Remote Login when no longer needed. Do not forward router ports.
+
+### 13C. Custom AI research dashboard
+
+**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector as alex only during research sessions. Keep the existing TrashCan AI installation unchanged.
+
+#### Establish the reference readings
+
+1. Open Activity Monitor. At idle, record CPU use, memory pressure, swap and disk activity. Note whether GPU History is available. Record free space on both volumes with df -h / /Volumes/AI-LAB after confirming the SSD is mounted.
+2. Repeat during a fixed prompt and after unloading the model. Record the time, model, engine, context setting and workload. Confirm each proposed source works as the standard user. A graph visible in Activity Monitor does not establish programmatic access.
+3. For each field document its source, unit, sampling interval, permissions and last successful reading. Mark missing fields unavailable and old samples stale. Never substitute zero. Keep the dashboard unprivileged.
+
+#### Build in three stages
+
+| Stage | Implementation | Acceptance check |
+|---|---|---|
+| 1. System | Build a read-only local web page and a collector. Start with 5-second samples for CPU, memory, swap and disk activity. Check capacity once per minute. | Compare the same time windows against Activity Monitor. Verify that disconnecting an ejected SSD displays offline. |
+| 2. Inference | Add separate llama.cpp and MLX-LM adapters. Show engine, model, configured context, reported tokens used, first visible token latency, total duration and generation rate where available. | Replay one known request per engine. Compare with client timings and engine counters. If streaming is off, leave first-token latency unavailable unless reported by the engine. |
+| 3. History | Store numeric samples and run metadata in a private local SQLite database. Start with a rolling 24-hour view and export reviewed summaries by run ID. | Restart the dashboard and confirm history persists. Show gaps during shutdown. Import sanitized TrashCan AI results only when definitions and units match. |
+
+Add GPU load, temperature, fan speed and power estimates individually after validating their sources. Label the sensor and scope. Keep chip power separate from wall power. For cross-machine energy tests use the same external meter. Keep configured context capacity separate from actual usage.
+
+#### Access and privacy
+
+Proposed Mac endpoint: http://127.0.0.1:8090. After the dashboard exists, add the following forwarding option before USER@MAC_HOST in section 13B. Use http://127.0.0.1:8190 on Windows to avoid colliding with the Mac Pro dashboard.
+
+~~~text
+-L 127.0.0.1:8190:127.0.0.1:8090
+~~~
+
+Keep the database outside Git. Allow only approved numeric fields and short identifiers. Exclude prompts, answers, file paths, headers, credentials and raw logs. Test with a distinctive synthetic phrase and confirm it never appears in storage or exports.
+
+#### Measure monitoring overhead
+
+Run the same section 9 benchmark with the dashboard off, then on with one browser connected. Reverse the order for the next pair. Keep the model hash, engine, power settings and other workloads fixed. Warm up consistently. Compare prompt and generation rates separately.
+
+Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from repeated runs with a positive off rate. Report variation alongside the difference. If the slowdown consistently exceeds normal variation, increase the sampling interval and retest. Preserve the unmonitored baseline.
+
+## 14. Release record
+
+Copy this table into each experiment issue. Leave unknowns blank.
+
+| Field | Entry |
+|---|---|
+| Date, machine, OS build, Git commit | |
+| Hypothesis and variable changed | |
+| Engine, backend, model revision and SHA-256 | |
+| Context, reasoning, sampling, input and output tokens | |
+| Prompt ID and dataset revision | |
+| Cold load, first answer, total elapsed | |
+| Prompt and generation rates, repetitions, spread | |
+| Memory pressure and swap change | |
+| Correct, missed, unsupported and misattributed facts | |
+| Evidence location, limitations, next decision | |
+
+**First release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately while backup hardware is pending. Publish only reviewed, sanitized results. Leave failures visible in the research record.

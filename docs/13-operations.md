@@ -1,0 +1,124 @@
+## 13. Daily operation and recovery
+
+| Symptom | First response |
+|---|---|
+| AI-LAB missing or mounted with a suffix | Stop jobs, unlock it and verify the actual mount. Never write to a substitute directory. |
+| SSD disconnects under load | Stop writes, verify backups, try a direct rear connection and another certified cable. |
+| Server unreachable | Check foreground log, port and health endpoint on the Mac. |
+| Slow generation | Confirm Metal offload, close competing apps and compare context and swap with baseline. |
+| Incorrect notes | Check extraction, source lines and truncation before switching models. |
+| Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
+
+At each session start, power on locally, unlock FileVault, sign in as alex, unlock AI-LAB and verify the mount before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+
+### 13A. Browser, Terminal and API access
+
+Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run as alex. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
+
+**Terminal.** Use the section 8 server or stop it and use llama-cli -m "$MODEL" -c 4096 -cnv for a direct conversation. Exit with Control-C. For a direct MLX prompt use section 10A. Stop direct sessions before loading a server again.
+
+**Start an engine.** Use section 8 for llama.cpp. To switch, stop it with Control-C, confirm port 8080 is free and start MLX in its place. Check mlx_lm.server --help inside its environment if flags differ. Use the local model prepared in section 10A.
+
+~~~sh
+(
+  set -e
+  cd /Volumes/AI-LAB/models/mlx
+  test -f baseline/config.json
+  export HF_HOME="$PWD/hf-cache"
+  source "$HOME/.venvs/mini-mlx/bin/activate"
+  mlx_lm.server --model "$PWD/baseline" --host 127.0.0.1 --port 8080
+)
+~~~
+
+**API check.** In another Terminal window run the following. Read the exact model ID from the response. Replace MODEL_ID in the second command before running it. Use the ID served by the active engine. Avoid submitting an arbitrary model name.
+
+~~~sh
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsS http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_ID","messages":[{"role":"user","content":"Friday was proposed. Approval is pending. Is Friday confirmed?"}],"max_tokens":256,"stream":false}'
+~~~
+
+Check for a response under choices with a message saying approval remains pending. These endpoints talk directly to the engine and bypass the WebUI login. Keep them on loopback. Other local users may be able to reach them. Use only synthetic data during validation.
+
+**One-time browser setup.** Install [Open WebUI](https://docs.openwebui.com/) separately from MLX. Keep private chat history outside Git in the encrypted home directory. Check free space first.
+
+~~~sh
+(
+  set -e
+  umask 077
+  mkdir -p "$HOME/.venvs" "$HOME/.local/share/mini-webui"
+  ENV="$HOME/.venvs/mini-webui"
+  if [ ! -d "$ENV" ]; then uv venv --python 3.12 "$ENV"; fi
+  source "$ENV/bin/activate"
+  uv pip install open-webui
+  uv pip show open-webui
+  open-webui serve --help
+)
+~~~
+
+**Each session.** Start the engine first. In a separate window run the following and leave it open. First startup may download additional components.
+
+~~~sh
+(
+  set -e
+  umask 077
+  source "$HOME/.venvs/mini-webui/bin/activate"
+  export DATA_DIR="$HOME/.local/share/mini-webui"
+  open-webui serve --host 127.0.0.1 --port 3000
+)
+~~~
+
+1. Open http://127.0.0.1:3000 on the Mac. Create the first local administrator account with a unique password. Keep authentication on and disable further signups in admin settings.
+2. Under Admin Panel → Settings → Connections add an OpenAI-compatible connection to http://127.0.0.1:8080/v1. Use no authentication for this loopback test if offered. If a key field is mandatory use a dummy value such as local-only for these unkeyed servers. No cloud account or real cloud key is needed.
+3. Save, refresh models and choose the ID verified above. Repeat the approval prompt in a new chat. Check the active server log for the request. After switching engines refresh the list and open a new chat.
+4. Check listeners with lsof -nP -iTCP:3000 -iTCP:8080 -sTCP:LISTEN. Expect 127.0.0.1 for both. Stop any lab service listening on all interfaces and review its startup flags. If the browser works but models are missing, retest /v1/models and check for a duplicated /v1 suffix.
+5. Stop the UI with Control-C before stopping the engine. Back up the private data directory only while the UI is stopped. Record tested software versions before upgrades.
+
+References: [Open WebUI and llama.cpp](https://docs.openwebui.com/alternatives/llama-cpp/) and [MLX-LM server](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/SERVER.md). The MLX server is for local experiments.
+
+### 13B. Windows workstation
+
+Keep both services on loopback. After deliberately enabling Remote Login for alex only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
+
+~~~powershell
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3300:127.0.0.1:3000 -L 127.0.0.1:8181:127.0.0.1:8080 USER@MAC_HOST
+~~~
+
+Leave PowerShell open. Use http://127.0.0.1:3300 for Open WebUI. In a second PowerShell window run Invoke-RestMethod http://127.0.0.1:8181/v1/models for the API. For an interactive shell use ssh USER@MAC_HOST. Omit the 8181 forward when only the browser is needed. Control-C closes the tunnel. Disable Remote Login when no longer needed. Do not forward router ports.
+
+### 13C. Custom AI research dashboard
+
+**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector as alex only during research sessions. Keep the existing TrashCan AI installation unchanged.
+
+#### Establish the reference readings
+
+1. Open Activity Monitor. At idle, record CPU use, memory pressure, swap and disk activity. Note whether GPU History is available. Record free space on both volumes with df -h / /Volumes/AI-LAB after confirming the SSD is mounted.
+2. Repeat during a fixed prompt and after unloading the model. Record the time, model, engine, context setting and workload. Confirm each proposed source works as the standard user. A graph visible in Activity Monitor does not establish programmatic access.
+3. For each field document its source, unit, sampling interval, permissions and last successful reading. Mark missing fields unavailable and old samples stale. Never substitute zero. Keep the dashboard unprivileged.
+
+#### Build in three stages
+
+| Stage | Implementation | Acceptance check |
+|---|---|---|
+| 1. System | Build a read-only local web page and a collector. Start with 5-second samples for CPU, memory, swap and disk activity. Check capacity once per minute. | Compare the same time windows against Activity Monitor. Verify that disconnecting an ejected SSD displays offline. |
+| 2. Inference | Add separate llama.cpp and MLX-LM adapters. Show engine, model, configured context, reported tokens used, first visible token latency, total duration and generation rate where available. | Replay one known request per engine. Compare with client timings and engine counters. If streaming is off, leave first-token latency unavailable unless reported by the engine. |
+| 3. History | Store numeric samples and run metadata in a private local SQLite database. Start with a rolling 24-hour view and export reviewed summaries by run ID. | Restart the dashboard and confirm history persists. Show gaps during shutdown. Import sanitized TrashCan AI results only when definitions and units match. |
+
+Add GPU load, temperature, fan speed and power estimates individually after validating their sources. Label the sensor and scope. Keep chip power separate from wall power. For cross-machine energy tests use the same external meter. Keep configured context capacity separate from actual usage.
+
+#### Access and privacy
+
+Proposed Mac endpoint: http://127.0.0.1:8090. After the dashboard exists, add the following forwarding option before USER@MAC_HOST in section 13B. Use http://127.0.0.1:8190 on Windows to avoid colliding with the Mac Pro dashboard.
+
+~~~text
+-L 127.0.0.1:8190:127.0.0.1:8090
+~~~
+
+Keep the database outside Git. Allow only approved numeric fields and short identifiers. Exclude prompts, answers, file paths, headers, credentials and raw logs. Test with a distinctive synthetic phrase and confirm it never appears in storage or exports.
+
+#### Measure monitoring overhead
+
+Run the same section 9 benchmark with the dashboard off, then on with one browser connected. Reverse the order for the next pair. Keep the model hash, engine, power settings and other workloads fixed. Warm up consistently. Compare prompt and generation rates separately.
+
+Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from repeated runs with a positive off rate. Report variation alongside the difference. If the slowdown consistently exceeds normal variation, increase the sampling interval and retest. Preserve the unmonitored baseline.

@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+*.key
+*.pem
+*.gguf
+*.safetensors
+private/
+runs/
+data/
+.venv/
+__pycache__/
