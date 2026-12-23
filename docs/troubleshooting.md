@@ -28,3 +28,13 @@ sudo "$FW" --listapps | grep -i -A 1 iperf
 ~~~
 
 Record the original rule. In this test the administrator temporarily ran `sudo "$FW" --unblockapp "$APP"` for the blocked executable. The standard user started `iperf3 -s -4 -B <Mac-LAN-IP> -p 5201` on the trusted LAN. All four tests succeeded. After Ctrl+C the administrator restored the original block with `sudo "$FW" --blockapp "$APP"`. The resolved path showed blocked, `sudo "$FW" --getglobalstate` showed enabled and `sudo lsof -nP -iTCP:5201 -sTCP:LISTEN` showed no listener.
+
+## Model transfer completed but the report failed
+
+PowerShell treated two throughput labels differing only by capitalization as duplicate keys. Use `MegabytesPerSecond` and `MegabitsPerSecond`. Capture `$LASTEXITCODE` immediately after SCP. Check the staged file before repeating a transfer.
+
+A Windows PowerShell prompt also received macOS shell commands. The printed success messages were invalid. Connect with `ssh mini` and verify `uname -s` returns Darwin before checking the file size and SHA-256 on the Mac. Rename the temporary file only after both match and the destination is absent.
+
+## Model loaded but GPU placement was unclear
+
+Device discovery alone did not prove offloading. Restarting the loopback server with `-lv 4` showed all layers on Metal. Restricting browser origins with `--cors-origins localhost` cleared the original warning. This setting does not provide API authentication. Keep the listener on loopback.

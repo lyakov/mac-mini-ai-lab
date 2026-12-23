@@ -1,6 +1,6 @@
 ## 6. Install the minimum toolchain
 
-The lab installed Command Line Tools, Homebrew and fio early for the storage tests. Skip completed installations. The GitHub key and clone remain pending.
+The lab installed Command Line Tools, Homebrew and fio early for the storage tests. Skip completed installations. The dedicated GitHub key, local clone and tool installation have been verified. The Mac has not yet pushed a commit.
 
 Sign in as labadmin. Use this account alone to maintain Homebrew. Run the following and finish the installer before continuing. If already installed, verify the path.
 

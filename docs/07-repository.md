@@ -44,6 +44,19 @@ Expect a clean main tracking origin/main and the latest published commit. Check 
 
 ### Phase 5.4 · Safeguards and session workflow
 
+Inside the clone set repository-local identity with your chosen public name and GitHub-provided noreply address. Verify both with Git before publishing. Keep the output private.
+
+~~~sh
+git config --local user.name "YOUR PUBLIC NAME"
+git config --local user.email "YOUR GITHUB NOREPLY ADDRESS"
+git config --local user.useConfigOnly true
+git config --local pull.ff only
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+~~~
+
+Replace the two placeholders before running the commands. A successful fetch tests read access. Verify push access separately at an approved checkpoint.
+
 From the clone, inspect .gitignore and run `git check-ignore -v .env sample.key sample.gguf runs/test.txt`. Expect all four examples to match. Keep recovery material and private data outside the clone. Return to section 6 for Phase 5.5.
 
 At each session start, enter the clone and run `git status -sb`. If work is pending, preserve it and inspect the branch first. With a clean tree, run `git switch main` followed by `git pull --ff-only`. Stop on divergence. Create one topic branch per issue.

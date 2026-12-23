@@ -43,3 +43,15 @@ Untested: unattended unlock, sustained performance, backup and restore. [Resume 
 The 8 TB SeaTools Long Generic Test reached 26%. Five-minute samples from 09:09 to 12:14 ranged from 45 to 47°C. Read errors and uncorrectable errors stayed at zero. All samples from 11:14 through 12:14 were 46°C. Qualification, Time Machine and restore testing remain pending.
 
 [Resume at Phase 5.2](handoffs/2026-12-23.md).
+
+## 23 December 2026 · Phase 5 complete
+
+- Verified the dedicated Ed25519 key, SSH host fingerprint and account with `ssh -T github-lab`. The internal SSD clone tracked main. All 11 ignore examples matched. `git fsck --full` checked 125 objects without errors.
+- Confirmed repository-local author and committer with a GitHub noreply address, explicit identity and fast-forward-only pulls. A clean `git fetch origin --prune` and `git pull --ff-only` left HEAD and origin/main at 4ef5a6e. Mac-originated push access remains untested.
+- The administrator installed llama.cpp 1.2.0, ggml 1.3.0, libomp 23.1.8, uv 0.14.0 and gh 2.108.0. Homebrew doctor passed. The research account confirmed native arm64 binaries for llama-cli, llama-bench, llama-server, uv and gh. GitHub CLI authentication was not tested.
+
+## 23 December 2026 · Steps 6.1–6.10
+
+The source and destination model hashes matched. Metal offload and server health passed. [Three inference trials](inference-results.md) completed with no fully compliant answer. Offline operation remains untested. [Step 6.11](handoffs/2026-12-23.md) has not started.
+
+The 8 TB SeaTools Long Generic Test reached 34%. Monitoring from 09:09 through 13:39 showed 45–47°C, last 46°C, with zero reported read and uncorrectable errors. The historical temperature warning remains relevant. Drive qualification, Time Machine and restore checks are pending.

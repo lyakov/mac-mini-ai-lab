@@ -1,11 +1,15 @@
 ## 9. Capture the first benchmark
 
-In the original window confirm MODEL still points at the file. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
+Step 6.11 is pending. Stop the lab server with Control-C in its terminal. Confirm it stopped with `pgrep -x llama-server`, inspect `llama-bench --help` and record memory and swap before starting. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
 
 ~~~sh
 (
   set -e
+  MODEL=/Volumes/AI-LAB/models/gguf/Qwen3.5-4B-Q4_K_M.gguf
   test -f "$MODEL"
+  test "$(stat -f %d "$MODEL")" != "$(stat -f %d /Volumes)"
+  test "$(stat -f %d "$MODEL")" = "$(stat -f %d /Volumes/AI-LAB/runs)"
+  echo "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4  $MODEL" | shasum -a 256 -c -
   RUN=$(mktemp -d /Volumes/AI-LAB/runs/bench.XXXXXXXX)
   echo "$RUN"
   date -u > "$RUN/system.txt"

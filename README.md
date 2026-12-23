@@ -2,9 +2,13 @@
 
 A native macOS research workstation for local inference, document workflows and comparisons with [TrashCan AI](https://github.com/lyakov/trashcan-ai). The Mac now boots into an encrypted local account and accepts key-based SSH from Windows.
 
-## v0.4.0 · 23 December 2026
+## Phase 6 progress · 23 December 2026
 
-Phases 0–4 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md). **[Resume at Phase 5.2, GitHub identity](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
+Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).
+
+Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meeting-note tests](docs/inference-results.md), one answer invented a schedule change, one stopped at the token limit and one corrected the decision but omitted citations. No trial met all requirements.
+
+**[Resume at Step 6.11, controlled benchmarking](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

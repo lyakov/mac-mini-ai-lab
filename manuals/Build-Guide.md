@@ -1,6 +1,6 @@
 # Mac Mini AI Lab | Build Guide
 
-For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Phase 5.2. Stop before erasing if the device identity is unclear.
+For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Step 6.11. Stop before erasing if the device identity is unclear.
 
 Generated from numbered chapters in docs/. Section numbers are shared across manuals.
 
@@ -21,9 +21,9 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 ## Overview
 
-v0.4.0 • 23 December 2026
+Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Resume at Phase 5.2 in section 7. Use only replaceable data until section 5B passes. Model performance remains unmeasured.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.11 in section 9. Use only replaceable data until section 5B passes. Three API trials are recorded in section 8. The controlled benchmark has not started.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -233,7 +233,7 @@ Check for a compatible cable, a free port and any required power outlet. Keep AI
 
 ## 6. Install the minimum toolchain
 
-The lab installed Command Line Tools, Homebrew and fio early for the storage tests. Skip completed installations. The GitHub key and clone remain pending.
+The lab installed Command Line Tools, Homebrew and fio early for the storage tests. Skip completed installations. The dedicated GitHub key, local clone and tool installation have been verified. The Mac has not yet pushed a commit.
 
 Sign in as labadmin. Use this account alone to maintain Homebrew. Run the following and finish the installer before continuing. If already installed, verify the path.
 
@@ -319,6 +319,19 @@ Expect a clean main tracking origin/main and the latest published commit. Check 
 
 ### Phase 5.4 · Safeguards and session workflow
 
+Inside the clone set repository-local identity with your chosen public name and GitHub-provided noreply address. Verify both with Git before publishing. Keep the output private.
+
+~~~sh
+git config --local user.name "YOUR PUBLIC NAME"
+git config --local user.email "YOUR GITHUB NOREPLY ADDRESS"
+git config --local user.useConfigOnly true
+git config --local pull.ff only
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+~~~
+
+Replace the two placeholders before running the commands. A successful fetch tests read access. Verify push access separately at an approved checkpoint.
+
 From the clone, inspect .gitignore and run `git check-ignore -v .env sample.key sample.gguf runs/test.txt`. Expect all four examples to match. Keep recovery material and private data outside the clone. Return to section 6 for Phase 5.5.
 
 At each session start, enter the clone and run `git status -sb`. If work is pending, preserve it and inspect the branch first. With a clean tree, run `git switch main` followed by `git pull --ff-only`. Stop on divergence. Create one topic branch per issue.
@@ -379,11 +392,11 @@ Use the following as the starting text for AGENTS.md at the repository root.
 
 ## 8. Run the first local model
 
-Start with Qwen3.5-4B to overlap with the TrashCan fast tier. For a matched comparison use the exact original GGUF and SHA-256 if available. Otherwise choose a single text model Q4_K_M GGUF from [Unsloth’s model files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main). Avoid projector files and split sets for this test. Record repository, revision, original name, license and published hash. Save the file under AI-LAB/models/gguf and rename the local copy baseline.gguf.
+Start with Qwen3.5-4B to overlap with the TrashCan fast tier. For a matched comparison use the exact original GGUF and SHA-256 if available. Otherwise choose a single text model Q4_K_M GGUF from [Unsloth’s model files](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main). Avoid projector files and split sets for this test. Record repository, revision, original name, license and published hash. Save the file under AI-LAB/models/gguf and preserve the source filename.
 
 ~~~sh
 LAB=/Volumes/AI-LAB
-MODEL="$LAB/models/gguf/baseline.gguf"
+MODEL="$LAB/models/gguf/Qwen3.5-4B-Q4_K_M.gguf"
 ls -lh "$MODEL"
 shasum -a 256 "$MODEL"
 ~~~
@@ -391,7 +404,7 @@ shasum -a 256 "$MODEL"
 Compare with the published hash or the source machine. Stop on mismatch. Close other AI apps. Open Activity Monitor → Memory and note pressure and swap. In Terminal run the server in the foreground.
 
 ~~~sh
-llama-server -m "$MODEL" -c 4096 --host 127.0.0.1 --port 8080
+llama-server -m "$MODEL" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost -lv 4
 ~~~
 
 Look for Metal initialization and actual layer offload in the log. Open http://127.0.0.1:8080 on the Mac. If occupied, use 8181 in both places. Keep the service local. To verify readiness from another Terminal window run curl -fsS http://127.0.0.1:8080/health.
@@ -400,18 +413,34 @@ Use this synthetic test in a new chat.
 
 > [01] Maya proposed a Friday rollout. [02] Leon said approval was still pending. [03] Maya agreed to send the test results by Thursday. Return a decision, an action with owner and due date, and an open question. Cite line numbers. Do not infer missing facts.
 
-**Pass:** Friday remains a proposal, approval is pending, Maya owns the Thursday action and each claim points to supporting lines. Save the response, elapsed time and model settings. Disconnect networking and repeat locally to verify offline use. Restore networking. Stop with Control-C in the server window before benchmarking.
+**Pass:** Friday remains a proposal, approval is pending, Maya owns the Thursday action and each claim points to supporting lines. Save the response, elapsed time and model settings. For a separate offline test, work at the physical console before disconnecting networking. Restore networking afterward. Stop with Control-C in the server window before benchmarking.
 
 If loading fails, check the mount, hash, available memory and support for the model architecture. If memory pressure persists, stop other runtimes and reduce context before changing models. Never disable macOS memory protections to force a model to fit.
 
+### Observed on 23 December 2026
+
+The verified Qwen3.5-4B Q4_K_M model loaded with 33/33 layers on Metal and Flash Attention enabled. The health endpoint returned OK. Three synthetic API requests exposed different failure modes.
+
+| Test | Generation speed | Outcome |
+|---|---:|---|
+| General, thinking off | 47.96 tok/s | Invented a move from Friday to Thursday |
+| General, thinking on | 48.27 tok/s | Reached 2,048 tokens with no final answer |
+| Structured, thinking off | 48.71 tok/s | Corrected the decision and action but omitted citations |
+
+Check the finish reason, final answer, facts and citations separately. Flag empty or truncated responses. When only extracting explicit facts, separate unresolved issues from questions that were actually asked. These requests do not establish a hardware speedup.
+
 ## 9. Capture the first benchmark
 
-In the original window confirm MODEL still points at the file. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
+Step 6.11 is pending. Stop the lab server with Control-C in its terminal. Confirm it stopped with `pgrep -x llama-server`, inspect `llama-bench --help` and record memory and swap before starting. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
 
 ~~~sh
 (
   set -e
+  MODEL=/Volumes/AI-LAB/models/gguf/Qwen3.5-4B-Q4_K_M.gguf
   test -f "$MODEL"
+  test "$(stat -f %d "$MODEL")" != "$(stat -f %d /Volumes)"
+  test "$(stat -f %d "$MODEL")" = "$(stat -f %d /Volumes/AI-LAB/runs)"
+  echo "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4  $MODEL" | shasum -a 256 -c -
   RUN=$(mktemp -d /Volumes/AI-LAB/runs/bench.XXXXXXXX)
   echo "$RUN"
   date -u > "$RUN/system.txt"
