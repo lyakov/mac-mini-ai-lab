@@ -9,3 +9,20 @@
 - Enabled the firewall and restricted Remote Login to the research account. Verified the host, connected from Windows and tested a dedicated SSH key with public-key authentication only. The two Windows aliases returned their expected hostnames. The mini returned the expected user.
 
 Stopped before external storage assembly. [Resume Phase 3](handoffs/2026-12-21.md).
+
+## 22 December 2026 · Phase 3 complete
+
+Operator results on macOS 27.3.1, local console and Windows SSH using a standard account.
+
+| Check | Observed result |
+|---|---|
+| `system_profiler SPThunderboltDataType SPNVMeDataType` | Passed. USB4 40 Gb/s, Samsung NVMe x4, TRIM and SMART verified |
+| `diskutil list external`, `diskutil info /Volumes/AI-LAB` | Passed. GUID, 2 TB encrypted APFS, unlocked and writable |
+| SSH `ls`, `mkdir`, temporary file and `grep -qx` | Initially denied. Passed after the [remote access change](troubleshooting.md) and reconnect |
+| `dd if=/dev/urandom of=integrity-test.bin bs=1m count=1024` | Generated 1 GiB in a temporary directory. Random generation time excluded from performance results |
+| `diskutil eject /Volumes/AI-LAB`, physical reconnect, password unlock | Passed. Same volume UUID. Stored SHA-256 check and separate digest matched |
+| Restart with SSD attached, local login, fresh SSH | Passed. Auto-unlocked after login. `shasum -a 256 -c checksum.sha256` returned OK and the independent digest matched again |
+| Cleanup, `df -h`, section 5 directory listing | Passed. Temporary files removed, 1.8 TiB available, 16 expected directories |
+| Sleep and wake, `diskutil info`, temporary file under runs | Passed. Mounted and unlocked. Verified contents and deleted file over SSH |
+
+Untested: unattended unlock, sustained performance, backup and restore. [Resume Phase 4](handoffs/2026-12-22.md).

@@ -59,7 +59,7 @@ The research account should report no membership in admin. Keep the administrato
 ### 2B. Windows SSH access
 
 1. Enable Network → Firewall. Leave Block all incoming connections off for Remote Login. This build enabled stealth mode and built-in software access and disabled automatic permission for downloaded signed apps.
-2. In General → Sharing → Remote Login, restrict access to the standard research user and leave remote full disk access disabled. Keep access on the local network.
+2. In General → Sharing → Remote Login, restrict access to the standard research user and start with remote full disk access disabled (see section 4 for the lab exception). Keep access on the local network.
 3. At the Mac console run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`. On this machine the file appeared after an initial `ssh localhost` connection. Cancel at the trust prompt and repeat the fingerprint check. Keep the result local.
 4. In Windows PowerShell replace USER and MAC_HOST with the research username and the current local IP address of the Mac. Run `ssh USER@MAC_HOST` and compare the ED25519 fingerprint with the Mac console before accepting. Stop on mismatch. Keep this session open.
 5. From another PowerShell window check for an existing key with `Get-ChildItem "$HOME/.ssh"`. If the dedicated key already exists, do not overwrite it. Otherwise create it with a passphrase. Transfer only the public file once.

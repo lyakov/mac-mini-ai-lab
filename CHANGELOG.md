@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0 · 22 December 2026
+
+Completed Phase 3. Recorded SSD assembly, encrypted storage validation and the SSH access exception. Updated all three manuals and added a [Phase 4 handoff](docs/handoffs/2026-12-22.md). Backup recovery, performance and inference remain untested.
+
 ## v0.2.0 · 21 December 2026
 
 Recorded the first verified Mac configuration and Windows SSH tests. Added the hardware inventory, decisions, troubleshooting, contributor instructions, roadmap and Phase 3 handoff. Updated the setup sequence and regenerated all three manuals. This milestone covers host setup. External storage, backups and inference remain untested.

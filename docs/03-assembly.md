@@ -11,3 +11,7 @@ Use [OWC’s illustrated manual, sections 2.1–2.3](https://eshop.macsales.com/
 7. Connect directly with the supplied USB4 cable to a **rear Thunderbolt port**. The [M6 specifications](https://support.apple.com/en-us/128108) list slower front USB ports. Avoid hubs during testing. Keep the cooling fins exposed.
 
 If the Mac reports an unreadable disk, choose Ignore and identify it in Disk Utility. If absent, check the cable and another rear port. Disconnect before reopening. Do not attempt a firmware update unless Samsung explicitly supports your drive, host and connection method.
+
+### Installed configuration
+
+The bare 2 TB Samsung 990 PRO seated label up at the 2280 post. The OWC Express 1M2 lid had a long purple pad and a smaller blue pad. Leave both pads in place. With the enclosure closed, use the supplied cable directly to a rear port. Run `system_profiler SPThunderboltDataType SPNVMeDataType` and check the enclosure link and SSD separately. Keep raw output private.

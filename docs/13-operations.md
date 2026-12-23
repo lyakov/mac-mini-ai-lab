@@ -9,7 +9,7 @@
 | Incorrect notes | Check extraction, source lines and truncation before switching models. |
 | Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
 
-At each session start, power on locally, unlock FileVault, sign in as alex, unlock AI-LAB and verify the mount before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+At each session start, power on locally, unlock FileVault, sign in as alex, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
 
 ### 13A. Browser, Terminal and API access
 
@@ -122,3 +122,7 @@ Keep the database outside Git. Allow only approved numeric fields and short iden
 Run the same section 9 benchmark with the dashboard off, then on with one browser connected. Reverse the order for the next pair. Keep the model hash, engine, power settings and other workloads fixed. Warm up consistently. Compare prompt and generation rates separately.
 
 Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from repeated runs with a positive off rate. Report variation alongside the difference. If the slowdown consistently exceeds normal variation, increase the sampling interval and retest. Preserve the unmonitored baseline.
+
+### Daily storage check
+
+Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Keep unique documents off this drive until recovery has been tested.

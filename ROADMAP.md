@@ -5,8 +5,8 @@
 | 0 | Repository and initial documentation | Complete |
 | 1 | Mac inspection, peripheral transfer and startup | Complete |
 | 2 | Local accounts, encryption, network and Windows access | Complete |
-| 3 | [External SSD assembly, formatting and validation](docs/handoffs/2026-12-21.md) | Next |
-| 4 | Hardware and storage performance baseline | Pending |
+| 3 | [External SSD assembly, formatting and validation](docs/handoffs/2026-12-21.md) | Complete |
+| 4 | [Hardware and storage performance baseline](docs/handoffs/2026-12-22.md) | Next |
 | 5 | Development toolchain | Pending |
 | 6 | Local inference | Pending |
 | 7–8 | Model selection and controlled benchmarks | Pending |

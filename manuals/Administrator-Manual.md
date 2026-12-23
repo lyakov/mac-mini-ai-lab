@@ -19,9 +19,9 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 ## Overview
 
-Project v0.2.0 • 21 December 2026
+Project v0.3.0 • 22 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. Next, assemble the Samsung 990 PRO 2 TB in the OWC Express 1M2. Storage performance and model results remain unmeasured.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Next, measure hardware and storage performance before section 6. Use only replaceable data until section 5B passes. Storage performance and model results remain unmeasured.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -86,7 +86,7 @@ The research account should report no membership in admin. Keep the administrato
 ### 2B. Windows SSH access
 
 1. Enable Network → Firewall. Leave Block all incoming connections off for Remote Login. This build enabled stealth mode and built-in software access and disabled automatic permission for downloaded signed apps.
-2. In General → Sharing → Remote Login, restrict access to the standard research user and leave remote full disk access disabled. Keep access on the local network.
+2. In General → Sharing → Remote Login, restrict access to the standard research user and start with remote full disk access disabled (see section 4 for the lab exception). Keep access on the local network.
 3. At the Mac console run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`. On this machine the file appeared after an initial `ssh localhost` connection. Cancel at the trust prompt and repeat the fingerprint check. Keep the result local.
 4. In Windows PowerShell replace USER and MAC_HOST with the research username and the current local IP address of the Mac. Run `ssh USER@MAC_HOST` and compare the ED25519 fingerprint with the Mac console before accepting. Stop on mismatch. Keep this session open.
 5. From another PowerShell window check for an existing key with `Get-ChildItem "$HOME/.ssh"`. If the dedicated key already exists, do not overwrite it. Otherwise create it with a passphrase. Transfer only the public file once.
@@ -147,18 +147,34 @@ Confirm the exact mount point, external location and expected capacity before wr
 )
 ~~~
 
-Save the printed check directory. Eject from Finder, reconnect, unlock and open that directory in Finder. Type cd followed by a space in Terminal, drag the directory into Terminal and press Return. Run the checksum again.
+Save the printed check directory and the digest from `cat sample.sha256` separately from the SSD. Eject from Finder, reconnect, unlock and open that directory in Finder. Type cd followed by a space in Terminal, drag the directory into Terminal and press Return. Run the checksum again.
 
 ~~~sh
 shasum -a 256 -c sample.sha256
 ~~~
 
-Expect sample.bin: OK. Delete only that generated check folder in Finder after success. Repeat mount checks after sleep and reboot. On errors keep the original test file, change one cable or port at a time and retest before storing unique data. Random generation and caching affect this test. Use a dedicated disk benchmark with the external target explicitly selected for throughput measurements. Record tool, test size, encryption, port and three runs.
+Expect `sample.bin: OK`. Compare `shasum -a 256 sample.bin` with the separate digest. Leave the SSD connected, restart, sign in locally and verify the mount again. Return to the same directory and repeat both checks. After both passes, leave the directory and delete only the generated test folder. After sleep and wake, verify the mount and repeat a temporary write, read and delete test. On errors keep the original test file, change one cable or port at a time and retest before storing unique data. Random generation and caching affect this test. Use a dedicated disk benchmark with the external target explicitly selected for throughput measurements. Record tool, test size, encryption, port and three runs.
+
+### Unlock and remote access
+
+On reconnect the drive requested its password. The operator chose to remember it in the research account’s Keychain and kept the volume encrypted. Verify the password is stored independently. After restart, the volume unlocked automatically following local login. Access before login remains untested.
+
+Start with Remote Login limited to the research account. Compare `ls -la /Volumes/AI-LAB` locally and from a fresh SSH session. If only SSH fails, see the lab exception below before changing permissions.
+
+On this host the operator enabled [Allow full disk access for remote users](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/27/mac/27) in General → Sharing → Remote Login. This broadens access beyond AI-LAB. Keep the user list restricted. To reverse the exception, switch that option off, reconnect and repeat the test. Use local Terminal if SSH access fails. A narrower solution remains unverified.
 
 ## 5. Organize storage and recovery
 
+The existing lab already has all 16 directories. For a new build, verify the external mount and compare its volume UUID with your private record before creating directories. Stop on a mismatch.
+
 ~~~sh
 LAB=/Volumes/AI-LAB
+diskutil info "$LAB"
+~~~
+
+After confirming the volume, run in the same shell.
+
+~~~sh
 (
   set -e
   cd "$LAB"
@@ -373,7 +389,7 @@ Read pp512 as prompt processing and tg128 as generation. Record tokens/second an
 | Incorrect notes | Check extraction, source lines and truncation before switching models. |
 | Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
 
-At each session start, power on locally, unlock FileVault, sign in as alex, unlock AI-LAB and verify the mount before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+At each session start, power on locally, unlock FileVault, sign in as alex, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
 
 ### 13A. Browser, Terminal and API access
 
@@ -486,6 +502,10 @@ Keep the database outside Git. Allow only approved numeric fields and short iden
 Run the same section 9 benchmark with the dashboard off, then on with one browser connected. Reverse the order for the next pair. Keep the model hash, engine, power settings and other workloads fixed. Warm up consistently. Compare prompt and generation rates separately.
 
 Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from repeated runs with a positive off rate. Report variation alongside the difference. If the slowdown consistently exceeds normal variation, increase the sampling interval and retest. Preserve the unmonitored baseline.
+
+### Daily storage check
+
+Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Keep unique documents off this drive until recovery has been tested.
 
 ## 14. Release record
 

@@ -1,7 +1,15 @@
 ## 5. Organize storage and recovery
 
+The existing lab already has all 16 directories. For a new build, verify the external mount and compare its volume UUID with your private record before creating directories. Stop on a mismatch.
+
 ~~~sh
 LAB=/Volumes/AI-LAB
+diskutil info "$LAB"
+~~~
+
+After confirming the volume, run in the same shell.
+
+~~~sh
 (
   set -e
   cd "$LAB"
