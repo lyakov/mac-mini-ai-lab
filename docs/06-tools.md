@@ -1,5 +1,7 @@
 ## 6. Install the minimum toolchain
 
+The lab installed Command Line Tools, Homebrew and fio early for the storage tests. Skip completed installations. The GitHub key and clone remain pending.
+
 Sign in as labadmin. Use this account alone to maintain Homebrew. Run the following and finish the installer before continuing. If already installed, verify the path.
 
 ~~~sh

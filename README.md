@@ -2,9 +2,9 @@
 
 A native macOS research workstation for local inference, document workflows and comparisons with [TrashCan AI](https://github.com/lyakov/trashcan-ai). The Mac now boots into an encrypted local account and accepts key-based SSH from Windows.
 
-## v0.3.0 · 22 December 2026
+## Phase 4 checkpoint · 23 December 2026
 
-Phases 0–3 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. **[Resume with Phase 4, hardware and storage measurements](docs/handoffs/2026-12-22.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
+Phases 0–3 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md). **[Resume at Step 43.1, Ethernet inspection](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

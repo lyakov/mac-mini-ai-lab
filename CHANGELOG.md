@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 23 December 2026
+
+Recorded the M6 idle baseline, development tools, 12 SSD trials and cleanup. Added a network handoff and an interim backup drive assessment.
+
 ## Planning update · 22 December 2026
 
 Replaced new-repository instructions with the planned Phase 5 clone and manual synchronization workflow. Mac setup remains pending.

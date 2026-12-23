@@ -26,3 +26,12 @@ Operator results on macOS 27.3.1, local console and Windows SSH using a standard
 | Sleep and wake, `diskutil info`, temporary file under runs | Passed. Mounted and unlocked. Verified contents and deleted file over SSH |
 
 Untested: unattended unlock, sustained performance, backup and restore. [Resume Phase 4](handoffs/2026-12-22.md).
+
+## 23 December 2026 · Steps 39–42.4
+
+- Passed CPU, GPU, idle memory and storage inventory. See [measurements and method](hardware.md).
+- Installed Command Line Tools and Homebrew before the clone to run fio. The administrator verified `xcode-select -p`, `git --version` (Apple Git 2.54.0), `clang --version` (21.0.0), `brew --version` (7.0.22), disabled analytics and received a clean `brew doctor` result. The standard account verified `fio --version` (3.43) over SSH.
+- Passed all sequential trials and cleanup. The encrypted external volume remained on the direct 40 Gb/s USB4 connection.
+- Backup candidate under evaluation on Windows. The 8 TB Seagate passed its short self-test. SeaTools reported a historical airflow temperature failure and a recorded maximum of 61°C. At the break, the Long Generic Test was 16% complete. The latest reading was 47°C with zero reported read or uncorrectable errors. No backup or restore has been verified.
+
+[Resume at Step 43.1](handoffs/2026-12-23.md).
