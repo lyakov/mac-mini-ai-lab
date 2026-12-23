@@ -17,3 +17,7 @@
 - Remember the SSD password in the local research account’s Keychain for interactive sessions. Anyone using the unlocked session may reach mounted data. Keep an independent password copy.
 - Remote Full Disk Access remains enabled provisionally for the sole permitted research account. Review the broader exposure and the earlier folder grant before introducing sensitive data. Retest with the broad setting disabled during a planned review.
 - Identify storage by mount point and privately recorded UUID. Device numbers changed after restart.
+
+## Phase 5 repository plan
+
+Clone the existing GitHub history under ~/Projects on the internal SSD. Use a dedicated Mac-to-GitHub key and manual fast-forward pulls. Publish only reviewed changes at approved checkpoints. The external SSD holds working data separately.

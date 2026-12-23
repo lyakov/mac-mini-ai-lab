@@ -1,5 +1,9 @@
 # Changelog
 
+## Planning update · 22 December 2026
+
+Replaced new-repository instructions with the planned Phase 5 clone and manual synchronization workflow. Mac setup remains pending.
+
 ## v0.3.0 · 22 December 2026
 
 Completed Phase 3. Recorded SSD assembly, encrypted storage validation and the SSH access exception. Updated all three manuals and added a [Phase 4 handoff](docs/handoffs/2026-12-22.md). Backup recovery, performance and inference remain untested.

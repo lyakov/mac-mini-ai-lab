@@ -13,7 +13,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 - [4. Identify, format and validate the SSD](#4-identify-format-and-validate-the-ssd)
 - [5. Organize storage and recovery](#5-organize-storage-and-recovery)
 - [6. Install the minimum toolchain](#6-install-the-minimum-toolchain)
-- [7. Start a separate local Git repository](#7-start-a-separate-local-git-repository)
+- [7. Clone and sync the existing GitHub repository](#7-clone-and-sync-the-existing-github-repository)
 - [8. Run the first local model](#8-run-the-first-local-model)
 - [9. Capture the first benchmark](#9-capture-the-first-benchmark)
 - [10. Compare with TrashCan AI](#10-compare-with-trashcan-ai)
@@ -244,6 +244,10 @@ xcode-select -p
 git --version
 ~~~
 
+After Phase 5.1, switch to the standard account for section 7 (Phases 5.2–5.4). Return here as labadmin after verifying the clone and ignore rules.
+
+### Phase 5.5 · Homebrew and development tools
+
 Get the current installation command directly from [Homebrew](https://brew.sh/). Review it and run it in Terminal. Follow its printed Next steps for your shell, then reopen Terminal. On native Apple Silicon expect /opt/homebrew.
 
 ~~~sh
@@ -267,43 +271,57 @@ llama-cli --version
 
 Run the remaining research commands as alex. If a binary fails, check its path and have labadmin repair the installation.
 
-## 7. Start a separate local Git repository
+## 7. Clone and sync the existing GitHub repository
 
-Public repository from day one: lyakov/mac-mini-ai-lab. If already initialized on GitHub, clone it with gh repo clone lyakov/mac-mini-ai-lab and skip local initialization. If the directory exists inspect it first. Run this once in a new directory.
+Complete Phase 5.1 in section 6 first. Run these steps as the standard research user on the Mac mini. The clone belongs on the internal SSD at `~/Projects/mac-mini-ai-lab`. Keep model files, datasets, documents and raw runs on `/Volumes/AI-LAB`.
+
+### Phase 5.2 · GitHub identity
+
+Check `whoami` and `git --version`. Use a dedicated, passphrase-protected GitHub key. Keep Windows administration keys separate. If either key file already exists, stop and inspect it before continuing.
+
+~~~sh
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github_lab -C "lab-github"
+~~~
+
+Register only the .pub file in GitHub Settings → SSH and GPG keys. Add this entry once to ~/.ssh/config, preserving existing entries.
+
+~~~text
+Host github-lab
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_lab
+    IdentitiesOnly yes
+~~~
+
+Test with `ssh -T github-lab`. Compare any first-use fingerprint with [GitHub’s published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). Continue only when GitHub identifies the intended account.
+
+### Phase 5.3 · Clone and verify
+
+If the destination exists, inspect its contents and remote first. Preserve any local work. For a fresh clone run the following.
 
 ~~~sh
 (
   set -e
-  mkdir -p "$HOME/Developer"
-  cd "$HOME/Developer"
-  mkdir mac-mini-ai-lab
+  mkdir -p "$HOME/Projects"
+  cd "$HOME/Projects"
+  test ! -e mac-mini-ai-lab
+  git clone git@github-lab:lyakov/mac-mini-ai-lab.git
   cd mac-mini-ai-lab
-  git init -b main
-  mkdir -p docs scripts benchmarks prompts experiments decisions
-  printf '# Mac mini AI Lab\n\nLocal inference and document research on Apple Silicon.\n' > README.md
-  printf '%s\n' '.DS_Store' '.env*' '*.key' '*.pem' '*.gguf' '*.safetensors' 'private/' 'runs/' 'data/' '.venv/' > .gitignore
-  printf '# Build log\n\nRecord date, change, evidence, outcome and next action.\n' > docs/build-log.md
-  git add README.md .gitignore docs/build-log.md
-  git diff --cached
+  git remote -v
+  git status -sb
+  git log -1 --oneline
 )
 ~~~
 
-Review the staged content and your author identity. Use your GitHub no-reply address if desired. If identity is missing, set git config user.name and git config user.email locally with your chosen values.
+Expect a clean main tracking origin/main and the latest published commit. Check the repository-local author name and email before committing. Choose a public-safe address.
 
-~~~sh
-cd "$HOME/Developer/mac-mini-ai-lab" && git status
-~~~
+### Phase 5.4 · Safeguards and session workflow
 
-Only after checking the directory and staged files, run git commit -m "Start Mac mini lab build log". Copy this guide into docs after reviewing it. Empty folders do not appear in Git until they contain tracked files.
+From the clone, inspect .gitignore and run `git check-ignore -v .env sample.key sample.gguf runs/test.txt`. Expect all four examples to match. Keep recovery material and private data outside the clone. Return to section 6 for Phase 5.5.
 
-**Public first push.** Run gh auth login and gh auth status to verify the lyakov account. Check GitHub for an existing repository. If it exists, inspect it before proceeding and skip creation. Review git log -p --all, git ls-files and git remote -v locally. Keep credentials, serial numbers, personal files, model weights and raw logs outside the entire public history. Review author emails and data rights. From the reviewed project root, run the following only for a new repository.
+At each session start, enter the clone and run `git status -sb`. If work is pending, preserve it and inspect the branch first. With a clean tree, run `git switch main` followed by `git pull --ff-only`. Stop on divergence. Create one topic branch per issue.
 
-~~~sh
-gh repo create lyakov/mac-mini-ai-lab --public --source=. --remote=origin --push --description "Local AI research on Mac mini M6 with reproducible benchmarks, document workflows and TrashCan AI comparisons."
-gh repo view lyakov/mac-mini-ai-lab --json url,visibility
-~~~
-
-Confirm PUBLIC and verify the files on GitHub.
+Review `git status` and `git diff`. Stage only named files with `git add -- <path>` after substituting the reviewed path. Inspect `git diff --cached`, run the checks and commit locally. At approved checkpoints run `git push -u origin HEAD` from the topic branch and verify the published commit. Keep commits and pushes manual.
 
 Create milestones for hardware, inference, comparison, document workflow and recovery. For each issue record objective, inputs, exact procedure, expected result, measured result, evidence and remaining risks. Keep decisions in numbered records with date, alternatives and reason. Do not edit TrashCan AI to track this build.
 

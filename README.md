@@ -19,7 +19,7 @@ Start with [Build Guide](manuals/Build-Guide.md). For daily work use the [User M
 - [4. Identify, format and validate the SSD](docs/04-disk.md)
 - [5. Organize storage and recovery](docs/05-storage.md)
 - [6. Install the minimum toolchain](docs/06-tools.md)
-- [7. Start a separate local Git repository](docs/07-repository.md)
+- [7. Clone and sync the existing GitHub repository](docs/07-repository.md)
 - [8. Run the first local model](docs/08-inference.md)
 - [9. Capture the first benchmark](docs/09-benchmark.md)
 - [10. Compare with TrashCan AI](docs/10-comparison.md)
@@ -37,7 +37,7 @@ python3 scripts/build_manuals.py
 python3 scripts/build_manuals.py --check
 ~~~
 
-Commit the reviewed chapters and regenerated manuals together. If adding a chapter, extend the chapter range and assign it in the script. Section 7 describes setup from scratch. When using this package, keep the supplied README and skip the commands that create a replacement README. Review the files before publishing.
+Commit the reviewed chapters and regenerated manuals together. If adding a chapter, extend the chapter range and assign it in the script. Phase 5 uses a manual Git workflow in `~/Projects/mac-mini-ai-lab` on the internal SSD. Follow section 7 after installing Command Line Tools. Review the files before publishing.
 
 ## License
 

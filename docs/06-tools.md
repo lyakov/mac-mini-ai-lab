@@ -11,6 +11,10 @@ xcode-select -p
 git --version
 ~~~
 
+After Phase 5.1, switch to the standard account for section 7 (Phases 5.2–5.4). Return here as labadmin after verifying the clone and ignore rules.
+
+### Phase 5.5 · Homebrew and development tools
+
 Get the current installation command directly from [Homebrew](https://brew.sh/). Review it and run it in Terminal. Follow its printed Next steps for your shell, then reopen Terminal. On native Apple Silicon expect /opt/homebrew.
 
 ~~~sh
