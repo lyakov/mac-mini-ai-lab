@@ -13,7 +13,7 @@
 | AI-LAB | GUID, encrypted APFS, ownership disabled, about 1.8 TiB available after cleanup |
 | Backup | Dedicated disk pending. No restore test yet |
 
-The link rate is a negotiated setting. Network throughput remains unmeasured.
+The link rate is a negotiated setting. See the wired test results below.
 
 ## M6 baseline
 
@@ -44,3 +44,18 @@ fio --name=seq-read --filename=benchmark.bin --size=8G --rw=read --readonly --al
 ~~~
 
 The write command overwrites its target. Use only a new disposable directory. Both test files and temporary directories were removed. Final available space was 388 GiB internally and 1.8 TiB externally.
+
+## Wired network baseline
+
+Both wired endpoints negotiated 1 Gbps. The Mac used en0, full duplex, MTU 1500. In separate 20-packet ping samples the gateway averaged 0.641 ms and the Windows peer averaged 0.949 ms, both with zero observed loss. GitHub HTTPS returned HTTP 200 in 91 ms.
+
+Both endpoints ran iperf3 3.22.2. The Mac served on its Ethernet address. Windows ran `iperf3 -4 -c <Mac-LAN-IP> -p 5201 -t 30 -i 5` with the options below. Rates are receiver totals.
+
+| Direction | Additional options | Mbps | Sender TCP retransmissions |
+|---|---|---:|---:|
+| Windows to Mac | None | 932 | Unreported |
+| Mac to Windows | -R | 943 | 2,342 |
+| Windows to Mac | -P 4 | 933 | Unreported |
+| Mac to Windows | -P 4 -R | 943 | 5,142 |
+
+The four runs averaged 937.75 Mbps. Windows Ethernet counters from `Get-NetAdapterStatistics -Name Ethernet` increased by 7,482 receive discards with no new receive errors, send errors or outbound discards. The Mac reported 7,484 retransmissions across the two reverse runs. The counts cover different scopes and cannot establish a one-to-one match. Repeat with per-run counters after SeaTools completes. No final Mac interface counter sample was supplied.

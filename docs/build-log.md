@@ -35,3 +35,11 @@ Untested: unattended unlock, sustained performance, backup and restore. [Resume 
 - Backup candidate under evaluation on Windows. The 8 TB Seagate passed its short self-test. SeaTools reported a historical airflow temperature failure and a recorded maximum of 61°C. At the break, the Long Generic Test was 16% complete. The latest reading was 47°C with zero reported read or uncorrectable errors. No backup or restore has been verified.
 
 [Resume at Step 43.1](handoffs/2026-12-23.md).
+
+## 23 December 2026 · Steps 43–44
+
+[Wired throughput](hardware.md) passed in both directions after correcting the [iperf3 application rule](troubleshooting.md). Firewall restoration passed. Windows receive discards remain open.
+
+The 8 TB SeaTools Long Generic Test reached 26%. Five-minute samples from 09:09 to 12:14 ranged from 45 to 47°C. Read errors and uncorrectable errors stayed at zero. All samples from 11:14 through 12:14 were 46°C. Qualification, Time Machine and restore testing remain pending.
+
+[Resume at Phase 5.2](handoffs/2026-12-23.md).

@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased · 23 December 2026
+## v0.4.0 · 23 December 2026
 
-Recorded the M6 idle baseline, development tools, 12 SSD trials and cleanup. Added a network handoff and an interim backup drive assessment.
+Recorded the M6 idle baseline, development tools, 12 SSD trials and cleanup. Recorded four LAN tests, firewall restoration and Windows receive discards. Updated the backup drive assessment and Phase 5 handoff.
 
 ## Planning update · 22 December 2026
 

@@ -15,3 +15,16 @@ If the host identity differs, stop and verify the target locally. Preserve exist
 2. **Passed locally.** After the Terminal privacy prompt, the same account created a directory. Granting AI-LAB access to `sshd-keygen-wrapper` in Files & Folders did not resolve the SSH listing error. The administrator’s TCC log stream showed no matching events during the attempt. Process attribution remains unknown.
 3. **Passed after the change.** With Remote Login restricted to the research account, enabling remote Full Disk Access and reconnecting allowed listing, directory creation and a temporary file write, content check and deletion without sudo. The earlier folder grant may still be present.
 4. **Review pending.** Follow [section 4](04-disk.md) for rollback. The result establishes a working configuration. It does not establish the minimum permission required. Avoid reformatting or recursive permission changes for this symptom.
+
+## iperf3 control socket closes before parameter exchange
+
+Loopback worked while both local and remote connections to the Ethernet address failed. The Homebrew symlink appeared permitted. The firewall registry and logs showed the actual executable was blocked. Check the resolved path as the administrator.
+
+~~~sh
+APP=$(realpath /opt/homebrew/bin/iperf3)
+FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+sudo "$FW" --getappblocked "$APP"
+sudo "$FW" --listapps | grep -i -A 1 iperf
+~~~
+
+Record the original rule. In this test the administrator temporarily ran `sudo "$FW" --unblockapp "$APP"` for the blocked executable. The standard user started `iperf3 -s -4 -B <Mac-LAN-IP> -p 5201` on the trusted LAN. All four tests succeeded. After Ctrl+C the administrator restored the original block with `sudo "$FW" --blockapp "$APP"`. The resolved path showed blocked, `sudo "$FW" --getglobalstate` showed enabled and `sudo lsof -nP -iTCP:5201 -sTCP:LISTEN` showed no listener.
