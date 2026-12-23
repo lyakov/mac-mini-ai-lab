@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#112738"><title>M6 throughput by input size and generation depth</title><rect width="900" height="540" fill="white"/>
+<text x="30" y="33" font-size="25" font-weight="bold">Prompt processing · tokens/s by input size</text>
+<polyline fill="none" stroke="#093f91" stroke-width="6" points="76,92.0 225,94.27789085057036 374,103.321768353292 523,120.10787144412363 672,150.79561698300756 821,202.0"/>
+<circle cx="76" cy="92.0" r="8" fill="#093f91"/><text x="76" y="73.0" text-anchor="middle" font-weight="bold" fill="#093f91">1,379.18</text><text x="76" y="242" text-anchor="middle">512</text>
+<circle cx="225" cy="94.27789085057036" r="8" fill="#093f91"/><text x="225" y="75.27789085057036" text-anchor="middle" font-weight="bold" fill="#093f91">1,370.43</text><text x="225" y="242" text-anchor="middle">2K</text>
+<circle cx="374" cy="103.321768353292" r="8" fill="#093f91"/><text x="374" y="84.321768353292" text-anchor="middle" font-weight="bold" fill="#093f91">1,335.69</text><text x="374" y="242" text-anchor="middle">4K</text>
+<circle cx="523" cy="120.10787144412363" r="8" fill="#093f91"/><text x="523" y="101.10787144412363" text-anchor="middle" font-weight="bold" fill="#093f91">1,271.21</text><text x="523" y="242" text-anchor="middle">8K</text>
+<circle cx="672" cy="150.79561698300756" r="8" fill="#093f91"/><text x="672" y="131.79561698300756" text-anchor="middle" font-weight="bold" fill="#093f91">1,153.33</text><text x="672" y="242" text-anchor="middle">16K</text>
+<circle cx="821" cy="202.0" r="8" fill="#093f91"/><text x="821" y="183.0" text-anchor="middle" font-weight="bold" fill="#093f91">956.64</text><text x="821" y="242" text-anchor="middle">32K</text>
+<text x="30" y="298" font-size="25" font-weight="bold">Generation · tokens/s by starting depth</text>
+<polyline fill="none" stroke="#006044" stroke-width="6" points="76,357.0 225,367.88521331724286 374,375.17846241215307 523,392.177823525236 672,420.5387236459147 821,467.0"/>
+<circle cx="76" cy="357.0" r="8" fill="#006044"/><text x="76" y="338.0" text-anchor="middle" font-weight="bold" fill="#006044">49.60</text><text x="76" y="507" text-anchor="middle">0</text>
+<circle cx="225" cy="367.88521331724286" r="8" fill="#006044"/><text x="225" y="348.88521331724286" text-anchor="middle" font-weight="bold" fill="#006044">48.20</text><text x="225" y="507" text-anchor="middle">2K</text>
+<circle cx="374" cy="375.17846241215307" r="8" fill="#006044"/><text x="374" y="356.17846241215307" text-anchor="middle" font-weight="bold" fill="#006044">47.27</text><text x="374" y="507" text-anchor="middle">4K</text>
+<circle cx="523" cy="392.177823525236" r="8" fill="#006044"/><text x="523" y="373.177823525236" text-anchor="middle" font-weight="bold" fill="#006044">45.09</text><text x="523" y="507" text-anchor="middle">8K</text>
+<circle cx="672" cy="420.5387236459147" r="8" fill="#006044"/><text x="672" y="401.5387236459147" text-anchor="middle" font-weight="bold" fill="#006044">41.46</text><text x="672" y="507" text-anchor="middle">16K</text>
+<circle cx="821" cy="467.0" r="8" fill="#006044"/><text x="821" y="448.0" text-anchor="middle" font-weight="bold" fill="#006044">35.51</text><text x="821" y="507" text-anchor="middle">32K</text>
+</svg>

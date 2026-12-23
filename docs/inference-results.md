@@ -68,4 +68,4 @@ Return only these six fields. Use one line per field. Do not provide explanation
 
 ### Next checks
 
-Reject truncated or empty final answers. Check each factual claim against its cited line. Test the revised instructions on unseen notes. Follow the [handoff](handoffs/2026-12-23.md) before running the separate [controlled benchmark](09-benchmark.md).
+Reject truncated or empty final answers. Check each factual claim against its cited line. Test the revised instructions on unseen notes. See the [benchmark results](benchmark-results.md) and [handoff](handoffs/2026-12-23.md).

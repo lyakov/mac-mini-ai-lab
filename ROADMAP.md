@@ -12,7 +12,9 @@
 | 5.3 | Clone the existing repository to ~/Projects/mac-mini-ai-lab and verify origin | Complete |
 | 5.4 | Check ignore rules and manual synchronization | Complete |
 | 5.5 | Homebrew and development tools | Complete |
-| 6 | [Local inference](docs/inference-results.md) | Steps 6.1–6.10 recorded. [6.11 next](docs/handoffs/2026-12-23.md) |
+| 6 | [Local inference](docs/inference-results.md) | Steps 6.1–6.12 recorded. [6.13 next](docs/handoffs/2026-12-23.md) |
+| 6.11–6.12 | [4B benchmarks and publication](docs/benchmark-results.md) | Complete |
+| 6.13–6.15 | Matching, citation accuracy and peak memory | Pending |
 | 7–8 | Model selection and controlled benchmarks | Pending |
 | 9–11 | Document pipeline, retrieval and PM workflows | Pending |
 | 12–13 | Automation, comparison and publication | Pending |

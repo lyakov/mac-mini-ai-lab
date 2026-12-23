@@ -8,7 +8,9 @@ Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, re
 
 Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meeting-note tests](docs/inference-results.md), one answer invented a schedule change, one stopped at the token limit and one corrected the decision but omitted citations. No trial met all requirements.
 
-**[Resume at Step 6.11, controlled benchmarking](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
+[M6 benchmark results and charts](docs/benchmark-results.md) · Five repetitions averaged **1,380.78 tokens/s** for prompt processing and **49.70 tokens/s** for generation. At 32K depth, generation averaged **35.51 tokens/s**.
+
+**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

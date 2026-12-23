@@ -2,7 +2,7 @@
 
 ## Unreleased · 23 December 2026
 
-Completed Phase 5 and recorded Steps 6.1–6.10. Added [model verification, Metal diagnostics and three extraction tests](docs/inference-results.md). Updated the manuals and backup drive observation. The controlled benchmark has not started.
+Completed Phase 5 and recorded Steps 6.1–6.10. Added [model verification, Metal diagnostics and three extraction tests](docs/inference-results.md). Updated the manuals and backup drive observation. Published [Steps 6.11–6.12](docs/benchmark-results.md) with scaling charts, timing estimates, a separate pilot anomaly and validation instructions.
 
 ## v0.4.0 · 23 December 2026
 

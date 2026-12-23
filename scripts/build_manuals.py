@@ -5,7 +5,7 @@ root = Path(__file__).resolve().parents[1]
 out = root/'manuals'
 out.mkdir(exist_ok=True)
 plans = {
-'Build Guide': ([*range(11),13], 'For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Step 6.11. Stop before erasing if the device identity is unclear.'),
+'Build Guide': ([*range(11),13], 'For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Step 6.13. Stop before erasing if the device identity is unclear.'),
 'User Manual': ([0,8,9,10,11,12,13,14], 'For daily use, start with section 13, then use section 8 to start the engine and 13A to open the interface. Setup and installation are in the Build Guide.'),
 'Administrator Manual': ([0,2,4,5,6,7,8,9,13,14], 'Start with section 13 for operations and section 5 for backups. Sections 2 and 4 cover initial setup. Never repeat the erase procedure during routine maintenance. See the Build Guide for MLX installation in section 10A.')}
 parts = {}

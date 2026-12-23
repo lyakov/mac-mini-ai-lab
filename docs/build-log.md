@@ -52,6 +52,12 @@ The 8 TB SeaTools Long Generic Test reached 26%. Five-minute samples from 09:09 
 
 ## 23 December 2026 · Steps 6.1–6.10
 
-The source and destination model hashes matched. Metal offload and server health passed. [Three inference trials](inference-results.md) completed with no fully compliant answer. Offline operation remains untested. [Step 6.11](handoffs/2026-12-23.md) has not started.
+The source and destination model hashes matched. Metal offload and server health passed. [Three inference trials](inference-results.md) completed with no fully compliant answer. Offline operation remains untested. The server stopped before benchmarking.
 
 The 8 TB SeaTools Long Generic Test reached 34%. Monitoring from 09:09 through 13:39 showed 45–47°C, last 46°C, with zero reported read and uncorrectable errors. The historical temperature warning remains relevant. Drive qualification, Time Machine and restore checks are pending.
+
+## 23 December 2026 · Steps 6.11–6.12
+
+The mini synchronized to e9423fa. [Controlled tests](benchmark-results.md) passed artifact checks on four JSON arrays. Python replaced a failed plutil check. Peak memory and matched testing remain open.
+
+At 16:14 local time SeaTools was at 47%. Monitoring since 09:09 showed 45–47°C, latest 46°C, with both reported error counters still zero. The long test remains incomplete.

@@ -1,6 +1,6 @@
 # Mac Mini AI Lab | Build Guide
 
-For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Step 6.11. Stop before erasing if the device identity is unclear.
+For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-23.md for Step 6.13. Stop before erasing if the device identity is unclear.
 
 Generated from numbered chapters in docs/. Section numbers are shared across manuals.
 
@@ -23,7 +23,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.11 in section 9. Use only replaceable data until section 5B passes. Three API trials are recorded in section 8. The controlled benchmark has not started.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Use only replaceable data until section 5B passes. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -431,7 +431,7 @@ Check the finish reason, final answer, facts and citations separately. Flag empt
 
 ## 9. Capture the first benchmark
 
-Step 6.11 is pending. Stop the lab server with Control-C in its terminal. Confirm it stopped with `pgrep -x llama-server`, inspect `llama-bench --help` and record memory and swap before starting. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
+Step 6.11 passed. See docs/benchmark-results.md for all results. The five-repeat baseline averaged 1,380.78 input and 49.70 generated tokens/s. Stop the lab server with Control-C in its terminal. Confirm it stopped with `pgrep -x llama-server`, inspect `llama-bench --help` and record memory and swap before starting. Check [llama-bench options](https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Run one warm-up, then five repetitions. The unique directory prevents overwriting prior results.
 
 ~~~sh
 (
@@ -447,9 +447,45 @@ Step 6.11 is pending. Stop the lab server with Control-C in its terminal. Confir
   sw_vers >> "$RUN/system.txt"
   llama-cli --version >> "$RUN/system.txt" 2>&1
   shasum -a 256 "$MODEL" > "$RUN/model.sha256"
-  llama-bench -m "$MODEL" -p 512 -n 128 -r 1
-  llama-bench -m "$MODEL" -p 512 -n 128 -r 5 -o json > "$RUN/results.json" 2> "$RUN/engine.log"
-  cat "$RUN/results.json"
+  bench() {
+    llama-bench -m "$MODEL" -ngl 99 -t 2 -fa auto --offline "$@"
+  }
+  measure() {
+    label=$1
+    shift
+    mkdir "$RUN/$label"
+    bench "$@" -o json > "$RUN/$label/results.json" 2> "$RUN/$label/engine.log"
+  }
+  sysctl vm.swapusage
+  bench -p 512 -n 128 -r 1
+  measure baseline -p 512 -n 128 -r 5
+  measure input -p 512,2048,4096,8192,16384,32768 -n 0 -r 3
+  measure pilot -p 0 -n 128 -d 0,8192 -r 1
+  bench -p 0 -n 128 -d 0 -r 1
+  measure generation -p 0 -n 128 -d 0,2048,4096,8192,16384,32768 -r 5
+  sysctl vm.swapusage
+  cd "$RUN"
+  python3 - <<'PYTHON'
+import hashlib, json, re
+from pathlib import Path
+for name, count, reps in [('baseline',2,5), ('input',6,3), ('pilot',2,1), ('generation',6,5)]:
+    raw = (Path(name)/'results.json').read_bytes()
+    rows = json.loads(raw)
+    if not isinstance(rows, list) or len(rows) != count:
+        raise ValueError(name)
+    for row in rows:
+        rates = row['samples_ts']
+        if len(rates) != reps or not all(v > 0 for v in rates) or not row['avg_ts'] > 0:
+            raise ValueError(name)
+        if row['build_commit'] != '7b923e60a':
+            raise ValueError('Different build. Record separately.')
+        print(name, row['n_prompt'], row['n_gen'], row['n_depth'], row['avg_ts'])
+    print(name, hashlib.sha256(raw).hexdigest())
+    for line in (Path(name)/'engine.log').read_text().splitlines():
+        if re.search('error|warning|failed|fatal', line, re.I):
+            print('Review', name, line)
+PYTHON
+
 )
 ~~~
 
