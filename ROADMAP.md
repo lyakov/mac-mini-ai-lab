@@ -17,6 +17,7 @@
 | 6.11–6.12 | [4B benchmarks and publication](docs/benchmark-results.md) | Complete |
 | 6.13–6.15 | Matching, citation accuracy and peak memory | Pending |
 | 7–8 | Model selection and controlled benchmarks | Pending |
+| 10A–10C (guide) | [MLX-LM, workload selection, Magnitude and Strata](docs/engine-evaluation.md) | Planned after 6.13–6.15. No engine change |
 | 9–11 | Document pipeline, retrieval and PM workflows | Pending |
 | 12–13 | Automation, comparison and publication | Pending |
 

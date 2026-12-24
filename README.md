@@ -2,6 +2,8 @@
 
 A native macOS research workstation for local inference, document workflows and comparisons with [TrashCan AI](https://github.com/lyakov/trashcan-ai). The Mac now boots into an encrypted local account and accepts key-based SSH from Windows.
 
+**Planned research** · [Magnitude and Strata evaluation](docs/engine-evaluation.md) follows the matched baseline and MLX-LM checks. Both engines remain untested on this Mac.
+
 ## Phase 6 progress · 24 December 2026
 
 Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).

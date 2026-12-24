@@ -66,3 +66,9 @@ Start with one loaded generation model at a time on the 32 GB Mac. A tier descri
 Before downloading, check the model card, license, exact runtime support and published benchmarks for the intended task. Record each candidate in docs/model-catalog.md with its tier, revision, format, hash, runtime, tested context, peak memory, elapsed time, errors and decision. Keep weights outside Git.
 
 Choose the fastest candidate that meets the task’s accuracy requirements without sustained memory pressure. If a specialist adds no repeatable benefit over the current model, keep the existing model for both roles. For retrieval, repeat the memory test with the embedding and answering components running together before enabling concurrent use.
+
+### 10C. Evaluate larger models on the 32 GB M6
+
+**Planned and untested.** Complete 6.13–6.15, 10A and 10B first. Keep llama.cpp as the reference. Evaluate [Magnitude](../docs/magnitude.md) first and [Strata](../docs/strata.md) second. Run one engine at a time on synthetic inputs. Do not change the Mac Pro setup.
+
+Use the [evaluation plan](../docs/engine-evaluation.md) to separate identical-file tests from comparisons of different packages. Check [PM accuracy](../docs/pm-evaluation.md) before ranking speed. Report failed or unsupported cases in the [comparison record](../docs/engine-comparison.md).

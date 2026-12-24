@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Added the [Section 10C research plan](docs/engine-evaluation.md), model catalog, PM accuracy targets and scoring procedure. Updated all three manuals. Step 6.13 remains next.
+
 ## v0.5.0 · Verified Backup and Recovery · 24 December 2026
 
 Verified [file recovery](docs/backup-results.md) from both SSDs, documented the USB connection change and added a repeatable restore procedure to the manuals.

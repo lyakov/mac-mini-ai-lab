@@ -21,3 +21,7 @@
 ## Phase 5 repository plan
 
 Clone the existing GitHub history under ~/Projects on the internal SSD. Use a dedicated Mac-to-GitHub key and manual fast-forward pulls. Publish only reviewed changes at approved checkpoints. The external SSD holds working data separately.
+
+## 24 December 2026 · Engine research scope
+
+Keep llama.cpp as the default. After 6.13–6.15 and 10A–10B, evaluate Magnitude then Strata on the M6 only. [Section 10C](engine-evaluation.md) authorizes planning only. Record any later adoption decision by workload with evidence, failures and rollback instructions. Preserve the verified recovery milestone.

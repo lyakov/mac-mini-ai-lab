@@ -193,6 +193,12 @@ Before downloading, check the model card, license, exact runtime support and pub
 
 Choose the fastest candidate that meets the task’s accuracy requirements without sustained memory pressure. If a specialist adds no repeatable benefit over the current model, keep the existing model for both roles. For retrieval, repeat the memory test with the embedding and answering components running together before enabling concurrent use.
 
+### 10C. Evaluate larger models on the 32 GB M6
+
+**Planned and untested.** Complete 6.13–6.15, 10A and 10B first. Keep llama.cpp as the reference. Evaluate [Magnitude](../docs/magnitude.md) first and [Strata](../docs/strata.md) second. Run one engine at a time on synthetic inputs. Do not change the Mac Pro setup.
+
+Use the [evaluation plan](../docs/engine-evaluation.md) to separate identical-file tests from comparisons of different packages. Check [PM accuracy](../docs/pm-evaluation.md) before ranking speed. Report failed or unsupported cases in the [comparison record](../docs/engine-comparison.md).
+
 ## 11. Build the first useful PM workflow
 
 Begin with ten fictional meeting records. Include revised dates, rejected proposals, missing owners, duplicate messages and ambiguous speakers. Write reference answers before running the model.
@@ -342,6 +348,10 @@ Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from r
 ### Daily storage check
 
 Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Check `tmutil destinationinfo`, `tmutil status` and `tmutil latestbackup` before disconnecting storage. Wait for copying to finish. See the [recovery test](../docs/backup-results.md) for coverage and limits.
+
+### Before an experimental engine trial
+
+Section 10C remains planned. Keep the existing server configuration intact. Before testing, check the external volume identity, available space, active processes and listeners. Confirm that the candidate can operate on loopback with updates pinned and large files on AI-LAB. Stop if any check fails. See the [engine evaluation procedure](../docs/engine-evaluation.md) for isolation and rollback.
 
 ## 14. Release record
 
