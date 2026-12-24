@@ -2,7 +2,7 @@
 
 A native macOS research workstation for local inference, document workflows and comparisons with [TrashCan AI](https://github.com/lyakov/trashcan-ai). The Mac now boots into an encrypted local account and accepts key-based SSH from Windows.
 
-## Phase 6 progress · 23 December 2026
+## Phase 6 progress · 24 December 2026
 
 Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).
 
@@ -10,7 +10,9 @@ Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meetin
 
 [M6 benchmark results and charts](docs/benchmark-results.md) · Five repetitions averaged **1,380.78 tokens/s** for prompt processing and **49.70 tokens/s** for generation. At 32K depth, generation averaged **35.51 tokens/s**.
 
-**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-23.md).** Use replaceable data until backup and restore tests pass. Remote Full Disk Access remains under review.
+**[v0.5.0 · Verified Backup and Recovery](docs/backup-results.md)**. Both SSDs passed file restores from encrypted Time Machine storage. Each recovered file matched its original byte for byte.
+
+**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-24.md).** Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

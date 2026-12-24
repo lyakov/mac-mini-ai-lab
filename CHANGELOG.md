@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased · 23 December 2026
+## v0.5.0 · Verified Backup and Recovery · 24 December 2026
+
+Verified [file recovery](docs/backup-results.md) from both SSDs, documented the USB connection change and added a repeatable restore procedure to the manuals.
 
 Completed Phase 5 and recorded Steps 6.1–6.10. Added [model verification, Metal diagnostics and three extraction tests](docs/inference-results.md). Updated the manuals and backup drive observation. Published [Steps 6.11–6.12](docs/benchmark-results.md) with scaling charts, timing estimates, a separate pilot anomaly and validation instructions.
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300"><rect width="820" height="300" fill="white"/><g font-family="sans-serif" font-size="19" fill="#10233b"><text x="20" y="35" font-size="24" font-weight="bold">Seagate throughput (MB/s)</text>
+<text x="20" y="84">USB 2 write · 8 GiB</text><rect x="290" y="60" width="57.574000000000005" height="36" fill="#123f83"/><text x="359.574" y="84" font-weight="bold">26.17</text>
+<text x="20" y="142">USB 3 cold read · 8 GiB</text><rect x="290" y="118" width="419.958" height="36" fill="#006352"/><text x="721.9580000000001" y="142" font-weight="bold">190.89</text>
+<text x="20" y="200">USB 3 write QD16 · 8 GiB</text><rect x="290" y="176" width="114.18" height="36" fill="#123f83"/><text x="416.18" y="200" font-weight="bold">51.9</text>
+<text x="20" y="258">USB 3 write QD1 · 2 GiB</text><rect x="290" y="234" width="277.20000000000005" height="36" fill="#123f83"/><text x="579.2" y="258" font-weight="bold">126</text>
+</g></svg>

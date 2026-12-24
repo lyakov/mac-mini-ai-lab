@@ -125,4 +125,4 @@ Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from r
 
 ### Daily storage check
 
-Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Keep unique documents off this drive until recovery has been tested.
+Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Check `tmutil destinationinfo`, `tmutil status` and `tmutil latestbackup` before disconnecting storage. Wait for copying to finish. See the [recovery test](../docs/backup-results.md) for coverage and limits.

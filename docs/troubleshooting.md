@@ -38,3 +38,7 @@ A Windows PowerShell prompt also received macOS shell commands. The printed succ
 ## Model loaded but GPU placement was unclear
 
 Device discovery alone did not prove offloading. Restarting the loopback server with `-lv 4` showed all layers on Metal. Restricting browser origins with `--cors-origins localhost` cleared the original warning. This setting does not provide API authentication. Keep the listener on loopback.
+
+## Time Machine path missing
+
+Use `tmutil destinationinfo` for the current mount. The lab saw a space and a numeric suffix after setup. Quote the path. Do not rename it or recreate the volume. If the latest snapshot path is absent, run `tmutil latestbackup -m` to mount it and inspect the returned directory. For older restores use `tmutil listbackups -m` and verify the timestamp. If transfers are slow, inspect `ioreg -p IOUSB -w0` for the storage device itself. Eject safely before changing adapters.

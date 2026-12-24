@@ -6,7 +6,7 @@
 | Native macOS, on demand, local console plus Windows SSH | Support interactive setup and remote experiments without a persistent server |
 | Local administrator and separate standard user, no Apple Account | Separate maintenance from daily work and keep research out of cloud sync |
 | FileVault and APFS encryption for AI-LAB | Protect both storage devices. Retain recovery information separately |
-| Delay backup hardware | Use replaceable inputs until a separate Time Machine disk passes both restore tests |
+| Dedicate the 8 TB Seagate to Time Machine | Both restores passed. Monitor the historical temperature warning and maintain another independent copy |
 | Start with llama.cpp, then MLX-LM | Establish cross-machine comparisons before testing a second runtime |
 | Fast, general, code, quality, vision and embedding roles | Choose models by measured workload. One model can fill multiple roles |
 | Terminal, API and native Open WebUI, dashboard after baseline | Measure monitoring overhead separately |

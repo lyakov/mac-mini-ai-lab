@@ -61,3 +61,7 @@ The 8 TB SeaTools Long Generic Test reached 34%. Monitoring from 09:09 through 1
 The mini synchronized to e9423fa. [Controlled tests](benchmark-results.md) passed artifact checks on four JSON arrays. Python replaced a failed plutil check. Peak memory and matched testing remain open.
 
 At 16:14 local time SeaTools was at 47%. Monitoring since 09:09 showed 45–47°C, latest 46°C, with both reported error counters still zero. The long test remains incomplete.
+
+## 24 December 2026 · Backup and recovery
+
+The Seagate passed both SeaTools tests. Moving to USB 3 allowed a verified 190.89 MB/s cold read. Encrypted Time Machine covered both sources. Five snapshot hashes and two byte comparisons passed. Test files were removed. [Evidence](backup-results.md) · [Resume Step 6.13](handoffs/2026-12-24.md).

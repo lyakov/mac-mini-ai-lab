@@ -21,7 +21,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Use only replaceable data until section 5B passes. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -184,24 +184,45 @@ After confirming the volume, run in the same shell.
 )
 ~~~
 
-Keep code on the internal drive. Keep model weights, raw documents, indexes and run logs on AI-LAB. Keep recovery secrets elsewhere. No dedicated backup disk is available at setup. Use the following two stages.
+Keep code internally and research files on AI-LAB. Store recovery passwords separately. The [December recovery test](../docs/backup-results.md) covered files on both SSDs.
 
-### 5A. Initial build without a backup disk
+### 5A. Set up a dedicated backup disk once
 
-Proceed with assembly, installation, synthetic prompts and repeatable benchmarks. Keep personal documents, email archives and unique source files off the lab for now. A failure could still cost new measurements and unpublished work. At session end, record model revisions, hashes, commands and configuration. Once the public repository exists, push only reviewed public code, documentation and sanitized results. Never use it for private recovery copies. A second folder on AI-LAB shares the same failure risk.
+The lab uses an 8 TB Seagate on the USB 3 branch of the Anker hub. Keep AI-LAB attached separately. For a new build, identify the physical backup disk by capacity and model with `diskutil list external physical` and Disk Utility → View → Show All Devices. Stop if identification or permission to erase is uncertain. Formatting destroys existing data. Never format a source disk or repeat setup on an existing backup.
 
-### 5B. Purchase and validate a dedicated Time Machine drive
+For the approved empty target, the lab used GUID Partition Map and encrypted APFS. In System Settings → General → Time Machine, add TM-M6 with encryption enabled. Save the password away from the Mac. Check Options for exclusions and the desired schedule. Unlock both sources, pause database writers and choose Back Up Now.
 
-Plan the purchase before moving to irreplaceable data. Estimate the protected data size and expected growth after the first model trials. [Apple’s sizing advice](https://support.apple.com/en-us/104984) recommends at least twice the Mac’s capacity. For this lab, apply that rule of thumb to both sources if protecting everything. The combined nominal capacity is 2.512 TB, so twice that is 5.024 TB. Budget for a dedicated 6 TB or larger external USB drive for full coverage. A 4 TB drive is a selective option if the protected data is expected to stay below about 2 TB. History also depends on how often files change.
+~~~sh
+tmutil destinationinfo
+tmutil status
+tmutil isexcluded "$HOME" "$HOME/Projects/mac-mini-ai-lab" /Volumes/AI-LAB /Volumes/AI-LAB/{models,documents,datasets,indexes,runs,exports}
+tmutil listbackups
+~~~
 
-Check for a compatible cable, a free port and any required power outlet. Keep AI-LAB attached independently. Reserve the new disk for Time Machine.
+Use the current mount point from destinationinfo with `diskutil info`. Confirm encryption and the Backup role with `diskutil apfs list`. Record the new volume identity privately. An idle session alone cannot establish success.
 
-1. With both source volumes unlocked, place a disposable text file with distinct content on each. Save their SHA-256 hashes using shasum -a 256 on each file.
-2. Connect the new disk. Verify its identity and capacity before accepting any erase prompt. Never select AI-LAB or the internal SSD as the destination.
-3. In System Settings → General → Time Machine choose Add Backup Disk. Select the new drive, enable encryption and store its password separately.
-4. Review Options and confirm AI-LAB is included. If space is limited, exclude only replaceable downloads and caches after recording how to recover them. Keep original documents, unique model files, research results and private configurations covered.
-5. Stop services that write databases. Choose Back Up Now and wait for completion before shutting down. Move the two test files to temporary folders on their respective volumes. Restore each file to its original location through Time Machine and compare both hashes with the originals.
-6. Record the date, included volumes, exclusions and restore results privately. If either file is missing or changed, correct coverage and repeat before storing unique data. For on-demand use check the latest successful backup at session end, eject safely and repeat a restore test monthly.
+### 5B. Verify recovery from each source
+
+1. Create distinct disposable files under home and AI-LAB/runs. Save each SHA-256 separately with `shasum -a 256`. Check inclusion for each file.
+2. Run `tmutil startbackup -b -d "$id"` using the destination ID from destinationinfo. Run `tmutil listbackups -m` and select the completed snapshot containing both files. Pin its full path in BACKUP. Inspect Data/Users and AI-LAB. Verify both snapshot hashes before moving either test file.
+3. Preserve each test file under an unused .original name. For each restore, set src to the exact snapshot file and dst to the original absolute path. Check the source volume identity and destination parent before running this block in macOS Terminal.
+
+~~~sh
+(
+  set -e
+  test -n "$src" && test -n "$dst" || exit 1
+  test -f "$src"
+  test -f "$dst.original"
+  test ! -e "$dst"
+  test ! -L "$dst"
+  tmutil restore -v "$src" "$dst"
+  stat -f %z "$dst"
+  shasum -a 256 "$dst" "$dst.original"
+  cmp "$dst" "$dst.original"
+)
+~~~
+
+Require both sizes, saved hashes and byte comparisons to match. On failure preserve all evidence. After success remove only the disposable files and checksum record. Retain snapshots. Repeat monthly and after storage changes. Keep an independent copy of irreplaceable files.
 
 ## 6. Install the minimum toolchain
 
@@ -590,7 +611,7 @@ Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from r
 
 ### Daily storage check
 
-Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Keep unique documents off this drive until recovery has been tested.
+Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Check `tmutil destinationinfo`, `tmutil status` and `tmutil latestbackup` before disconnecting storage. Wait for copying to finish. See the [recovery test](../docs/backup-results.md) for coverage and limits.
 
 ## 14. Release record
 
@@ -609,4 +630,4 @@ Copy this table into each experiment issue. Leave unknowns blank.
 | Correct, missed, unsupported and misattributed facts | |
 | Evidence location, limitations, next decision | |
 
-**Operational release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately while backup hardware is pending. Publish only reviewed, sanitized results. Leave failures visible in the research record.
+**Operational release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately alongside the two successful file restores. Publish only reviewed, sanitized results. Leave failures visible in the research record.

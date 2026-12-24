@@ -19,7 +19,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Use only replaceable data until section 5B passes. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -341,7 +341,7 @@ Overhead (%) = 100 × (off rate − on rate) / off rate. Use median rates from r
 
 ### Daily storage check
 
-Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Keep unique documents off this drive until recovery has been tested.
+Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked and writable. Check `ls -ld /Volumes/AI-LAB/runs` and `ls /Volumes/AI-LAB` from your working session. Disk numbers changed after restart during validation. If SSH reports “Operation not permitted” while local access works, use the local console and review the remote access exception with the administrator. Check `tmutil destinationinfo`, `tmutil status` and `tmutil latestbackup` before disconnecting storage. Wait for copying to finish. See the [recovery test](../docs/backup-results.md) for coverage and limits.
 
 ## 14. Release record
 
@@ -360,4 +360,4 @@ Copy this table into each experiment issue. Leave unknowns blank.
 | Correct, missed, unsupported and misattributed facts | |
 | Evidence location, limitations, next decision | |
 
-**Operational release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately while backup hardware is pending. Publish only reviewed, sanitized results. Leave failures visible in the research record.
+**Operational release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately alongside the two successful file restores. Publish only reviewed, sanitized results. Leave failures visible in the research record.

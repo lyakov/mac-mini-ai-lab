@@ -11,7 +11,7 @@
 | External storage | Samsung 990 PRO 2 TB, M.2 2280, firmware 8B2QJXD7. NVMe x4 at 16 GT/s, TRIM supported, SMART verified |
 | Enclosure | OWC Express 1M2 (OWCUS4EXP1M2), firmware 12.34, USB4 at 40 Gb/s |
 | AI-LAB | GUID, encrypted APFS, ownership disabled, about 1.8 TiB available after cleanup |
-| Backup | Dedicated disk pending. No restore test yet |
+| Backup | [8 TB Seagate, encrypted TM-M6](backup-results.md). Both restores passed |
 
 The link rate is a negotiated setting. See the wired test results below.
 
