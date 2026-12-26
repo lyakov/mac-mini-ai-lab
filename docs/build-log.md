@@ -65,3 +65,7 @@ At 16:14 local time SeaTools was at 47%. Monitoring since 09:09 showed 45–47°
 ## 24 December 2026 · Backup and recovery
 
 The Seagate passed both SeaTools tests. Moving to USB 3 allowed a verified 190.89 MB/s cold read. Encrypted Time Machine covered both sources. Five snapshot hashes and two byte comparisons passed. Test files were removed. [Evidence](backup-results.md) · [Resume Step 6.13](handoffs/2026-12-24.md).
+
+## 25–26 December 2026 · Remote access and laptop testing
+
+Verified the model after travel and tested SSH to both hosts. Closed the [ThinkPad evaluation](thinkpad-results.md) after 110 samples. [Resume at Step 6.13](handoffs/2026-12-26.md).

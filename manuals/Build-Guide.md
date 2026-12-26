@@ -1,6 +1,6 @@
 # Mac Mini AI Lab | Build Guide
 
-For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-24.md for Step 6.13. Stop before erasing if the device identity is unclear.
+For a new build start at section 1. For the lab’s next session follow docs/handoffs/2026-12-26.md for Step 6.13. Stop before erasing if the device identity is unclear.
 
 Generated from numbered chapters in docs/. Section numbers are shared across manuals.
 

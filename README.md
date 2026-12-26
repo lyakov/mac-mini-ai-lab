@@ -4,7 +4,7 @@ A native macOS research workstation for local inference, document workflows and 
 
 **Planned research** · [Magnitude and Strata evaluation](docs/engine-evaluation.md) follows the matched baseline and MLX-LM checks. Both engines remain untested on this Mac.
 
-## Phase 6 progress · 24 December 2026
+## Phase 6 progress · 26 December 2026
 
 Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).
 
@@ -14,7 +14,9 @@ Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meetin
 
 **[v0.5.0 · Verified Backup and Recovery](docs/backup-results.md)**. Both SSDs passed file restores from encrypted Time Machine storage. Each recovered file matched its original byte for byte.
 
-**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-24.md).** Remote Full Disk Access remains under review.
+**[ThinkPad evaluation closed](docs/thinkpad-results.md)** · An 8,192-token prompt took 595.94 seconds on the laptop and 6.44 seconds on the M6. Keep the ThinkPad as a remote client.
+
+**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-26.md).** Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

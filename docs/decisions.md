@@ -25,3 +25,7 @@ Clone the existing GitHub history under ~/Projects on the internal SSD. Use a de
 ## 24 December 2026 · Engine research scope
 
 Keep llama.cpp as the default. After 6.13–6.15 and 10A–10B, evaluate Magnitude then Strata on the M6 only. [Section 10C](engine-evaluation.md) authorizes planning only. Record any later adoption decision by workload with evidence, failures and rollback instructions. Preserve the verified recovery milestone.
+
+## 26 December 2026 · Laptop evaluation closed
+
+Alex stopped [ThinkPad inference testing](thinkpad-results.md) after the 8K prompt took nearly ten minutes. Keep remote access and resume Step 6.13. No upgrade approved.

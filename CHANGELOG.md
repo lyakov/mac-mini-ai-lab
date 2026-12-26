@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Closed the [ThinkPad evaluation](docs/thinkpad-results.md) after 110 measurements. Recorded remote access checks and the [Step 6.13 handoff](docs/handoffs/2026-12-26.md).
+
 Added the [Section 10C research plan](docs/engine-evaluation.md), model catalog, PM accuracy targets and scoring procedure. Updated all three manuals. Step 6.13 remains next.
 
 ## v0.5.0 · Verified Backup and Recovery · 24 December 2026
