@@ -72,4 +72,8 @@ Verified the model after travel and tested SSH to both hosts. Closed the [ThinkP
 
 ## 26 December 2026 · Step 6.13 complete
 
-[Four runs](cross-platform.md) passed with 40 samples. Chat health recovered. M6 reference rates were within 1.1% of 23 December. [Resume at Step 6.14](handoffs/2026-12-26.md).
+[Four runs](cross-platform.md) passed with 40 samples. Chat health recovered. M6 reference rates were within 1.1% of 23 December. [Step 6.14 handoff](handoffs/2026-12-26.md).
+
+## 26 December 2026 · Step 6.14.10
+
+Eight pilot executions on one fixture, five D development requests, five G development requests and five G holdouts. The [holdout](pm-holdout-results.md) recovered 27/27 required links with one extra. Candidate, source files and 23 batch artifacts verified on the M6. No rerun. Archive execution on the original hardware awaits confirmation.

@@ -1,0 +1,953 @@
+{
+  "PM-01.2": {
+    "source": "[01] Nora proposed a Monday deployment.\n[02] Victor approved the Monday deployment.\n[03] Elena agreed to distribute the deployment notice by Friday.",
+    "D": {
+      "decision": {
+        "value": "Monday deployment approved",
+        "evidence": [
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Pending distribution of deployment notice",
+        "evidence": [
+          "03"
+        ]
+      },
+      "action": {
+        "value": "Distribute the deployment notice",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Elena",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Friday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "G": {
+      "decision": {
+        "value": "Monday deployment approved",
+        "evidence": [
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Distribute the deployment notice",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Elena",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Friday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "Monday deployment approved",
+        "evidence": [
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Distribute the deployment notice",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Elena",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Friday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "PM-01.3": {
+    "source": "[01] Alan proposed a Saturday migration.\n[02] Rebecca rejected the Saturday migration.\n[03] James agreed to prepare a revised migration plan by Tuesday.",
+    "D": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Saturday migration rejected",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Prepare a revised migration plan",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "James",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "G": {
+      "decision": {
+        "value": "Saturday migration rejected",
+        "evidence": [
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Rejected",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Prepare a revised migration plan",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "James",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "Saturday migration rejected",
+        "evidence": [
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Rejected",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Prepare a revised migration plan",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "James",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "PM-01.4": {
+    "source": "[01] Sophia proposed a Thursday release.\n[02] Marcus confirmed that release approval was pending.\n[03] The test report must be submitted by Tuesday.\n[04] No owner was assigned to the test report.",
+    "D": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01"
+        ]
+      },
+      "current_status": {
+        "value": "Release approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the test report",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "No owner assigned",
+        "evidence": [
+          "04"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "G": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the test report",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "No owner recorded",
+        "evidence": [
+          "04"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the test report",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "No owner recorded",
+        "evidence": [
+          "04"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "PM-01.5": {
+    "source": "[01] Oliver proposed a Wednesday launch.\n[02] Grace confirmed that launch approval was pending.\n[03] Henry agreed to review the security findings.\n[04] No deadline was established for the review.",
+    "D": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01"
+        ]
+      },
+      "current_status": {
+        "value": "Launch approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Review the security findings",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Henry",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "No deadline established",
+        "evidence": [
+          "04"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "G": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Review the security findings",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Henry",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "No due date recorded",
+        "evidence": [
+          "04"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Review the security findings",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Henry",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "No due date recorded",
+        "evidence": [
+          "04"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "PM-01.8": {
+    "source": "[01] Isabel proposed a Friday production release.\n[02] Thomas said release approval was still pending.\n[03] Rachel agreed to submit the readiness checklist by Thursday.\n[04] Isabel asked whether the vendor would provide weekend support.\n[05] The vendor support question remained unanswered.",
+    "D": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Release approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the readiness checklist",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Rachel",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Thursday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "Whether the vendor would provide weekend support",
+        "evidence": [
+          "04",
+          "05"
+        ]
+      }
+    },
+    "G": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the readiness checklist",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Rachel",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Thursday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "Whether the vendor would provide weekend support",
+        "evidence": [
+          "04",
+          "05"
+        ]
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "01",
+          "02"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "02"
+        ]
+      },
+      "action": {
+        "value": "Submit the readiness checklist",
+        "evidence": [
+          "03"
+        ]
+      },
+      "owner": {
+        "value": "Rachel",
+        "evidence": [
+          "03"
+        ]
+      },
+      "due_date": {
+        "value": "Thursday",
+        "evidence": [
+          "03"
+        ]
+      },
+      "open_question": {
+        "value": "Will the vendor provide weekend support?",
+        "evidence": [
+          "04",
+          "05"
+        ]
+      }
+    }
+  },
+  "H-01": {
+    "source": "[21] Priyanka agreed to circulate the installation instructions by Tuesday.\n[22] The team discussed installing the network equipment on Thursday.\n[23] The steering committee authorized the Thursday installation.",
+    "G": {
+      "decision": {
+        "value": "Thursday installation authorized",
+        "evidence": [
+          "23"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "23"
+        ]
+      },
+      "action": {
+        "value": "Circulate the installation instructions",
+        "evidence": [
+          "21"
+        ]
+      },
+      "owner": {
+        "value": "Priyanka",
+        "evidence": [
+          "21"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "21"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "Thursday installation authorized",
+        "evidence": [
+          "23"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "23"
+        ]
+      },
+      "action": {
+        "value": "Circulate the installation instructions",
+        "evidence": [
+          "21"
+        ]
+      },
+      "owner": {
+        "value": "Priyanka",
+        "evidence": [
+          "21"
+        ]
+      },
+      "due_date": {
+        "value": "Tuesday",
+        "evidence": [
+          "21"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "H-02": {
+    "source": "[31] The planning meeting took place on Monday.\n[32] Martin recommended replacing the firewall on Sunday.\n[33] The change advisory board declined the Sunday firewall replacement.\n[34] Alicia committed to submitting an alternative proposal by Wednesday.",
+    "G": {
+      "decision": {
+        "value": "Sunday firewall replacement rejected",
+        "evidence": [
+          "33"
+        ]
+      },
+      "current_status": {
+        "value": "Rejected",
+        "evidence": [
+          "33"
+        ]
+      },
+      "action": {
+        "value": "Submit an alternative proposal",
+        "evidence": [
+          "34"
+        ]
+      },
+      "owner": {
+        "value": "Alicia",
+        "evidence": [
+          "34"
+        ]
+      },
+      "due_date": {
+        "value": "Wednesday",
+        "evidence": [
+          "34"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "Sunday firewall replacement rejected",
+        "evidence": [
+          "33"
+        ]
+      },
+      "current_status": {
+        "value": "Rejected",
+        "evidence": [
+          "33"
+        ]
+      },
+      "action": {
+        "value": "Submit an alternative proposal",
+        "evidence": [
+          "34"
+        ]
+      },
+      "owner": {
+        "value": "Alicia",
+        "evidence": [
+          "34"
+        ]
+      },
+      "due_date": {
+        "value": "Wednesday",
+        "evidence": [
+          "34"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "H-03": {
+    "source": "[41] Caroline presented a proposal for a Friday database upgrade.\n[42] The committee has not yet authorized the upgrade.\n[43] A completed rollback plan must be delivered by Wednesday.",
+    "G": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "41",
+          "42"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "42"
+        ]
+      },
+      "action": {
+        "value": "Deliver the completed rollback plan",
+        "evidence": [
+          "43"
+        ]
+      },
+      "owner": {
+        "value": "No owner recorded",
+        "evidence": [
+          "43"
+        ]
+      },
+      "due_date": {
+        "value": "Wednesday",
+        "evidence": [
+          "43"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "41",
+          "42"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "42"
+        ]
+      },
+      "action": {
+        "value": "Deliver a completed rollback plan",
+        "evidence": [
+          "43"
+        ]
+      },
+      "owner": {
+        "value": "No owner recorded",
+        "evidence": []
+      },
+      "due_date": {
+        "value": "Wednesday",
+        "evidence": [
+          "43"
+        ]
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "H-04": {
+    "source": "[51] The infrastructure team proposed activating the monitoring platform on Monday.\n[52] Samuel agreed to validate the alert configuration.\n[53] Authorization for platform activation remains outstanding.",
+    "G": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "51",
+          "53"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "53"
+        ]
+      },
+      "action": {
+        "value": "Validate the alert configuration",
+        "evidence": [
+          "52"
+        ]
+      },
+      "owner": {
+        "value": "Samuel",
+        "evidence": [
+          "52"
+        ]
+      },
+      "due_date": {
+        "value": "No due date recorded",
+        "evidence": []
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "No decision recorded",
+        "evidence": [
+          "51",
+          "53"
+        ]
+      },
+      "current_status": {
+        "value": "Approval pending",
+        "evidence": [
+          "53"
+        ]
+      },
+      "action": {
+        "value": "Validate the alert configuration",
+        "evidence": [
+          "52"
+        ]
+      },
+      "owner": {
+        "value": "Samuel",
+        "evidence": [
+          "52"
+        ]
+      },
+      "due_date": {
+        "value": "No due date recorded",
+        "evidence": []
+      },
+      "open_question": {
+        "value": "No explicit question recorded",
+        "evidence": []
+      }
+    }
+  },
+  "H-05": {
+    "source": "[61] Natalie asked whether the supplier would provide onsite technical assistance.\n[62] George agreed to distribute the training schedule by Friday.\n[63] The director approved the Tuesday training session.\n[64] The question about onsite technical assistance remained unresolved.",
+    "G": {
+      "decision": {
+        "value": "Tuesday training session approved",
+        "evidence": [
+          "63"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "63"
+        ]
+      },
+      "action": {
+        "value": "Distribute the training schedule",
+        "evidence": [
+          "62"
+        ]
+      },
+      "owner": {
+        "value": "George",
+        "evidence": [
+          "62"
+        ]
+      },
+      "due_date": {
+        "value": "Friday",
+        "evidence": [
+          "62"
+        ]
+      },
+      "open_question": {
+        "value": "Whether the supplier would provide onsite technical assistance",
+        "evidence": [
+          "61",
+          "64"
+        ]
+      }
+    },
+    "expected": {
+      "decision": {
+        "value": "Tuesday training session approved",
+        "evidence": [
+          "63"
+        ]
+      },
+      "current_status": {
+        "value": "Approved",
+        "evidence": [
+          "63"
+        ]
+      },
+      "action": {
+        "value": "Distribute the training schedule",
+        "evidence": [
+          "62"
+        ]
+      },
+      "owner": {
+        "value": "George",
+        "evidence": [
+          "62"
+        ]
+      },
+      "due_date": {
+        "value": "Friday",
+        "evidence": [
+          "62"
+        ]
+      },
+      "open_question": {
+        "value": "Will the supplier provide onsite technical assistance?",
+        "evidence": [
+          "61",
+          "64"
+        ]
+      }
+    }
+  }
+}

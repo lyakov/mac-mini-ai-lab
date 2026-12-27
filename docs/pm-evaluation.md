@@ -1,6 +1,6 @@
 # PM evaluation · Proposed acceptance tests
 
-**Untested.** Prepare synthetic inputs and freeze the expected answers before running any engine. Give every source line an ID. Include multiple unseen variations per task. Keep one set aside for final evaluation. Use the same fixtures and instructions across configurations.
+**PM-01 evaluated on synthetic notes.** [Results](pm-evaluation-results.md) · [Holdout review](pm-holdout-results.md). PM-02 through PM-10 remain untested. Reuse these published cases only for regression checks. Prepare synthetic inputs and freeze the expected answers before running any engine. Give every source line an ID. Include multiple unseen variations per task. Keep one set aside for final evaluation. Use the same fixtures and instructions across configurations.
 
 | Case | Input | Check |
 |---|---|---|
@@ -14,6 +14,10 @@
 | PM-08 | Executive brief | Preserve unresolved decisions and requested action |
 | PM-09 | Scanned table | Match readable cells exactly and mark obscured cells unknown |
 | PM-10 | Multiple documents | Cite the correct version and abstain on missing facts |
+
+## Scoring the frozen run
+
+Count each field and source ID pair separately. An explicit statement that nobody was assigned warrants a citation. Silence requires an empty evidence array. Report required links recovered and valid links among all supplied separately. Examine contradictions by reading the source. A matching number alone can support the opposite claim. Keep future precision targets separate from the frozen coverage target.
 
 ## Proposed gates
 

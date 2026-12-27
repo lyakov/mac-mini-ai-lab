@@ -1,0 +1,18 @@
+{
+  "candidate": "PM-01G-v1",
+  "date": "2026-12-26",
+  "result": "Conditional pass for research",
+  "review": "Assistant semantic comparison with frozen references. Independent human sign-off pending.",
+  "manifest_sha256": "d509e9c9e024f39a3475ab65981bc70d86669636e51036688cde3065960f5c2a",
+  "semantic_values": [30, 30],
+  "exact_values": [28, 30],
+  "required_links_recovered": [27, 27],
+  "accepted_links_supplied": [27, 28],
+  "strict_records": [4, 5],
+  "exact_records": [3, 5],
+  "actions_recalled": [5, 5],
+  "strict_pass": ["H-01","H-02","H-04","H-05"],
+  "exceptions": {"H-03":"Owner absent. Line 43 identifies the task only. Expected an empty owner evidence array."},
+  "accepted_paraphrases": ["H-03 action", "H-05 open question"],
+  "production_ready": false
+}
