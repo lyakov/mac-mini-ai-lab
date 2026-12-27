@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0 · Structured PM extraction and holdout evaluation · 26 December 2026
+
+[Release notes](docs/releases/v0.7.0.md) · Added the frozen PM-01G request, ten synthetic cases, offline scoring, a local archive tool and updated manuals. Four of five holdout records passed strict review. H-03 attached an extra citation to an absent owner.
+
 ## v0.6.0 · Cross-Platform Inference Benchmark · Prepared 26 December 2026
 
 [Release notes](docs/releases/v0.6.0.md) · Added 40 measurements, comparison charts, repeatability checks, four result hashes and the chat recovery procedure. [Step 6.14 is next](docs/handoffs/2026-12-26.md).

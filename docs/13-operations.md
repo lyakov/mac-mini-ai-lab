@@ -139,3 +139,7 @@ On 26 December the chat router and its worker belonged to llama-server.service. 
 2. Run `sudo systemctl stop llama-server.service`. Confirm inactive status and inspect `/opt/llama.cpp/bin/llama-bench --list-devices`. Available VRAM increased from 1,925/2,069 to 5,550/6,128 MiB. Keep each run under three minutes and allow at least five minutes before the timer deadline when starting a run.
 3. On completion or failure, run `sudo systemctl start llama-server.service`. Retry `curl -fsS --max-time 3 http://127.0.0.1:8080/health` during startup. After a healthy response, cancel the fallback with `sudo systemctl stop trashcan-benchmark-recovery.timer` and verify timer status. If recovery fails, leave the fallback armed and check the service journal privately.
 4. Observed recovery passed after one initial connection refusal. Timer cancellation was requested but not independently verified. Router health alone does not confirm a loaded model or a successful chat response.
+
+### Preserve the December PM checkpoint
+
+On the original mini, verify the encrypted research volume is mounted. Run `python3 scripts/archive_pm.py` once from the repository root. The tool compares the published cases with the local originals, verifies eight manifests and the context report, then writes a private archive and scorecard under `~/pm-archive-v0.7.0`. Check with `(cd ~/pm-archive-v0.7.0 && shasum -a 256 -c checksums.sha256)`. Treat the archive as private. Verify backup coverage separately. An existing output directory stops the tool.

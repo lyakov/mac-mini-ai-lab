@@ -37,3 +37,7 @@ Alex ordered memory for everyday use regardless of local inference performance. 
 ## 26 December 2026 · Reference configurations
 
 Keep Metal auto on the M6 and Vulkan tensor split with Flash Attention on the Mac Pro for [4B throughput](cross-platform.md). Preserve installed builds. Test citation reliability separately before selecting a PM workflow.
+
+## 26 December 2026 · PM-01G
+
+Freeze G for short single-action extraction research. Keep raw output intact and send unsupported attributions to human review. Skip mandatory same-model rewriting because F2 removed evidence. Reserve fresh unseen cases before revising the prompt. The original holdout remains closed.

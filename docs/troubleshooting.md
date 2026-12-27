@@ -42,3 +42,9 @@ Device discovery alone did not prove offloading. Restarting the loopback server 
 ## Time Machine path missing
 
 Use `tmutil destinationinfo` for the current mount. The lab saw a space and a numeric suffix after setup. Quote the path. Do not rename it or recreate the volume. If the latest snapshot path is absent, run `tmutil latestbackup -m` to mount it and inspect the returned directory. For older restores use `tmutil listbackups -m` and verify the timestamp. If transfers are slow, inspect `ioreg -p IOUSB -w0` for the storage device itself. Eject safely before changing adapters.
+
+## PM-01 audit
+
+- If exact text fails, review meaning and evidence separately. H-05 preserved the question in indirect speech.
+- If coverage passes, check extra citations too. In H-03 line 43 gives a deadline but says nothing about ownership.
+- If archive verification fails, preserve the originals and inspect the named file. Check the volume and the selected checkpoint. Do not regenerate a manifest to clear an error or rerun the holdout.

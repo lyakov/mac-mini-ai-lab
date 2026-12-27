@@ -71,4 +71,10 @@ Read pp512 as prompt processing and tg128 as generation. Record tokens/second an
 | Mac Pro Vulkan b13120 | Tensor / on | 448.23 | 29.06 |
 | M6 Metal b13368 | Layer / auto | 1,366.30 | 49.28 |
 
-Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention for the dual-GPU 4B reference. Builds differ. For Step 6.14, score synthetic meeting records against [known answers](../docs/pm-evaluation.md) before relying on summaries.
+Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention for the dual-GPU 4B reference. Builds differ.
+
+### 9C. Audit structured meeting records
+
+Run `python3 scripts/check_pm.py` from the repository root. Compare the three rows with [the recorded results](../docs/pm-evaluation-results.md). The script checks saved synthetic examples offline. It cannot judge meaning.
+
+On the five holdout cases, PM-01G captured all 30 field meanings. Four records met every citation rule. In H-03 the task had no named owner. The answer correctly left ownership unknown but cited the task as proof. Review missing owners and dates against the full source. Keep assignments out of project systems until a person confirms them.
