@@ -21,6 +21,6 @@
 | 9–11 | Document pipeline, retrieval and PM workflows | Pending |
 | 12–13 | Automation, comparison and publication | Pending |
 
-[ThinkPad evaluation](docs/thinkpad-results.md) closed 26 December. Resume the matched M6 and TrashCan comparison.
+[ThinkPad evaluation](docs/thinkpad-results.md) closed for the original 16 GB configuration. Memory ordered. [Installation, clean Windows 11 setup and retest](docs/thinkpad-results.md#after-memory-delivery) await delivery. Resume the matched M6 and TrashCan comparison.
 
 Phase numbers track milestones. Chapter numbers identify procedures. Before retaining unique data, verify backup and restore coverage.

@@ -28,4 +28,8 @@ Keep llama.cpp as the default. After 6.13–6.15 and 10A–10B, evaluate Magnitu
 
 ## 26 December 2026 · Laptop evaluation closed
 
-Alex stopped [ThinkPad inference testing](thinkpad-results.md) after the 8K prompt took nearly ten minutes. Keep remote access and resume Step 6.13. No upgrade approved.
+Alex stopped [ThinkPad inference testing](thinkpad-results.md) after the 8K prompt took nearly ten minutes. Keep remote access and resume Step 6.13. The initial decision to defer a purchase was superseded later that day.
+
+## 26 December 2026 · ThinkPad memory ordered
+
+Alex ordered memory for everyday use regardless of local inference performance. After delivery, install and test the memory, then perform a clean Windows 11 installation and retest. Capacity and part number await confirmation. [Preserve the baseline and recovery material](thinkpad-results.md#after-memory-delivery) before reinstalling. Step 6.13 continues independently.

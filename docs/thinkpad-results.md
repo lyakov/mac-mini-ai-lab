@@ -1,4 +1,4 @@
-# ThinkPad P14s local inference · Closed 26 December 2026
+# ThinkPad P14s 16 GB baseline · Closed 26 December 2026
 
 Alex ended the laptop evaluation after TP-05.1. Use the ThinkPad for SSH access to the lab. The M6 remains the primary machine for document work. At 8,192 tokens the laptop spent almost ten minutes reading one prompt before any response generation. Short prompts were usable. This decision applies to this configuration and workload.
 
@@ -49,7 +49,16 @@ Passed all four sizes in 57.36 minutes including warm-ups and cooling. Three sam
 
 Throughput fell 81.2% from 512 to 8,192 tokens. Both Task Manager captures were at **4,096 tokens**. GPU use was 98–100% at 59–60 °C, CPU 6–10%, RAM 67–69% and disk activity 0–1%. GPU memory reached 3.6 GB dedicated and 0.7 GB shared in the GPU capture. Page file use started at 196 MB and ended at 199 MB. Peak paging and 8K memory use remain unknown.
 
-The tests do not isolate memory bandwidth, compute, thermals or attention implementation. No RAM purchase recommended on this evidence. CPU long prompts, forced Flash Attention, 16K/32K, generation depth, sustained testing, PM accuracy and RAM upgrades remain untested and outside the active plan.
+The tests do not isolate memory bandwidth, compute, thermals or attention implementation. CPU long prompts, forced Flash Attention, 16K/32K, generation depth, sustained testing, and PM accuracy remain untested.
+
+## After memory delivery
+
+Memory ordered for everyday use. Installation, clean Windows 11 setup and retesting are pending. Keep the 110 measurements as the original baseline.
+
+1. Before making changes, verify an independent backup of personal files, local benchmark runs, scripts and settings. Secure recovery keys and SSH access separately. Confirm another way to reach both lab hosts. Keep all credentials out of Git.
+2. Record the delivered module and capture a bandwidth baseline. Install the memory and check detected capacity, speed, channel mode and stability. Repeat a short benchmark before reinstalling Windows if possible to isolate the memory change.
+3. After confirming recovery and the target disk, perform the planned clean Windows 11 installation. Record OS, driver and power settings. Restore and verify Tailscale and SSH access to both hosts.
+4. Retest everyday workloads and repeat selected CPU and Vulkan tests with the same model hash, build and arguments. If both RAM and software changed between measurements, report their combined effect.
 
 ## Command record
 
