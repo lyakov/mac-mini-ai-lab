@@ -13,14 +13,15 @@
 | 5.4 | Check ignore rules and manual synchronization | Complete |
 | 5.5 | Homebrew and development tools | Complete |
 | 5B | [Encrypted Time Machine recovery](docs/backup-results.md) | Passed for both SSDs. Automatic schedule unverified |
-| 6 | [Local inference](docs/inference-results.md) | Steps 6.1–6.12 recorded. [6.13 next](docs/handoffs/2026-12-26.md) |
+| 6 | [Local inference](docs/inference-results.md) | Steps 6.1–6.13 recorded. [6.14 next](docs/handoffs/2026-12-26.md) |
 | 6.11–6.12 | [4B benchmarks and publication](docs/benchmark-results.md) | Complete |
-| 6.13–6.15 | Matching, citation accuracy and peak memory | Pending |
+| 6.13 | [Two-Mac 4B throughput](docs/cross-platform.md) | Complete |
+| 6.14–6.15 | Citation accuracy and peak memory | Pending |
 | 7–8 | Model selection and controlled benchmarks | Pending |
 | 10A–10C (guide) | [MLX-LM, workload selection, Magnitude and Strata](docs/engine-evaluation.md) | Planned after 6.13–6.15. No engine change |
 | 9–11 | Document pipeline, retrieval and PM workflows | Pending |
 | 12–13 | Automation, comparison and publication | Pending |
 
-[ThinkPad evaluation](docs/thinkpad-results.md) closed for the original 16 GB configuration. Memory ordered. [Installation, clean Windows 11 setup and retest](docs/thinkpad-results.md#after-memory-delivery) await delivery. Resume the matched M6 and TrashCan comparison.
+[ThinkPad evaluation](docs/thinkpad-results.md) closed for the original 16 GB configuration. Memory ordered. [Installation, clean Windows 11 setup and retest](docs/thinkpad-results.md#after-memory-delivery) await delivery.
 
 Phase numbers track milestones. Chapter numbers identify procedures. Before retaining unique data, verify backup and restore coverage.

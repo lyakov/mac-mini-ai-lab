@@ -130,3 +130,12 @@ Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked an
 ### Before an experimental engine trial
 
 Section 10C remains planned. Keep the existing server configuration intact. Before testing, check the external volume identity, available space, active processes and listeners. Confirm that the candidate can operate on loopback with updates pinned and large files on AI-LAB. Stop if any check fails. See the [engine evaluation procedure](../docs/engine-evaluation.md) for isolation and rollback.
+
+### Remote benchmark recovery · Linux Mac Pro only
+
+On 26 December the chat router and its worker belonged to llama-server.service. The CPU embedding service was independent. Confirm ownership with `systemctl show llama-server.service -p MainPID -p ControlGroup`. Coordinate the interruption and check `ss -Htn state established '( sport = :8080 )'`. Defer if requests or other users are active. Leave SSH, networking, embeddings, cooling, sensors and monitoring running. Avoid a remote reboot.
+
+1. Confirm the router is active and the timer name unused. From a privileged maintenance session schedule `sudo systemd-run --unit=trashcan-benchmark-recovery --on-active=30m /usr/bin/systemctl start llama-server.service`. Verify the deadline with `systemctl list-timers --all`. Abort if the fallback is missing.
+2. Run `sudo systemctl stop llama-server.service`. Confirm inactive status and inspect `/opt/llama.cpp/bin/llama-bench --list-devices`. Available VRAM increased from 1,925/2,069 to 5,550/6,128 MiB. Keep each run under three minutes and allow at least five minutes before the timer deadline when starting a run.
+3. On completion or failure, run `sudo systemctl start llama-server.service`. Retry `curl -fsS --max-time 3 http://127.0.0.1:8080/health` during startup. After a healthy response, cancel the fallback with `sudo systemctl stop trashcan-benchmark-recovery.timer` and verify timer status. If recovery fails, leave the fallback armed and check the service journal privately.
+4. Observed recovery passed after one initial connection refusal. Timer cancellation was requested but not independently verified. Router health alone does not confirm a loaded model or a successful chat response.

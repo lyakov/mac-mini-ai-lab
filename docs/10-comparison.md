@@ -1,5 +1,7 @@
 ## 10. Compare with TrashCan AI
 
+[Step 6.13](../docs/cross-platform.md) completed the synthetic 4B comparison on 26 December. The 9B, long-context and interactive comparisons remain separate work.
+
 The supplied 20 December project summary reports the following historical results. The original quantization, prompts and test parameters must be recovered before claiming a matched comparison.
 
 | Mac Pro 2013 tier | Reading tok/s | Writing tok/s |
@@ -10,7 +12,7 @@ The supplied 20 December project summary reports the following historical result
 
 Check [TrashCan AI](https://github.com/lyakov/trashcan-ai) docs/benchmarks.md and docs/compare before testing. Record the legacy b13120 build and the Mac build separately. Match GGUF hash, prompt, template, context, generation cap, reasoning mode, sampling and repetitions. Document platform-specific offload. Run identical new tests on both machines if old settings are incomplete. Report unmatched trials separately.
 
-1. Repeat the 4B workload first, then the 9B coding task.
+1. For future task comparisons, match the 4B prompts first, then the 9B coding task.
 2. For the historical 5,360-token workload increase context to at least 8,192 on both systems, verify actual token counts and leave output room. Check for truncation.
 3. Try larger models only after measuring memory headroom. Weights, cache, runtime, OS and other applications share memory. Stop if pressure stays yellow or red or swap grows through repeated runs.
 4. Compare cold startup separately from warm responses. For power comparisons use the same wall meter and workload on both machines. Do not compare an internal sensor directly with wall power.
@@ -69,6 +71,6 @@ Choose the fastest candidate that meets the task’s accuracy requirements witho
 
 ### 10C. Evaluate larger models on the 32 GB M6
 
-**Planned and untested.** Complete 6.13–6.15, 10A and 10B first. Keep llama.cpp as the reference. Evaluate [Magnitude](../docs/magnitude.md) first and [Strata](../docs/strata.md) second. Run one engine at a time on synthetic inputs. Do not change the Mac Pro setup.
+**Planned and untested.** Complete 6.14–6.15, 10A and 10B first. Keep llama.cpp as the reference. Evaluate [Magnitude](../docs/magnitude.md) first and [Strata](../docs/strata.md) second. Run one engine at a time on synthetic inputs. Do not change the Mac Pro setup.
 
 Use the [evaluation plan](../docs/engine-evaluation.md) to separate identical-file tests from comparisons of different packages. Check [PM accuracy](../docs/pm-evaluation.md) before ranking speed. Report failed or unsupported cases in the [comparison record](../docs/engine-comparison.md).

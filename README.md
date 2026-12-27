@@ -16,7 +16,9 @@ Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meetin
 
 **[ThinkPad evaluation closed](docs/thinkpad-results.md)** · An 8,192-token prompt took 595.94 seconds on the laptop and 6.44 seconds on the M6. Keep the ThinkPad as a remote client.
 
-**[Resume at Step 6.13, matched TrashCan testing](docs/handoffs/2026-12-26.md).** Remote Full Disk Access remains under review.
+**[v0.6.0 · Cross-Platform Inference Benchmark](docs/releases/v0.6.0.md)** · Release preparation. On identical Qwen3.5-4B weights, the M6 processed prompts 3.05× as fast and generated tokens 1.70× as fast as the best Mac Pro run. [See the chart and results](docs/cross-platform.md).
+
+**[Resume at Step 6.14, citation accuracy](docs/handoffs/2026-12-26.md).** Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

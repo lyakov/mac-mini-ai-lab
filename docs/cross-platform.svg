@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title"><title id="title">Qwen3.5-4B throughput, five-run means</title><rect width="960" height="610" fill="white"/><g font-family="DejaVu Sans, sans-serif" fill="#10243c">
+<text x="22" y="40" font-size="25" font-weight="bold">Prompt processing · 512 tokens</text><text x="934" y="40" text-anchor="end" font-size="19">tokens/s</text>
+<text x="22" y="88" font-size="20">TC-01   Layer / off</text><rect x="250" y="65" width="110.02" height="31" fill="#194992"/><text x="934" y="88" text-anchor="end" font-size="21" font-weight="bold">273.32</text>
+<text x="22" y="137" font-size="20">TC-02   Layer / on</text><rect x="250" y="114" width="107.58" height="31" fill="#194992"/><text x="934" y="137" text-anchor="end" font-size="21" font-weight="bold">267.25</text>
+<text x="22" y="186" font-size="20">TC-03   Tensor / on</text><rect x="250" y="163" width="180.43" height="31" fill="#194992"/><text x="934" y="186" text-anchor="end" font-size="21" font-weight="bold">448.23</text>
+<text x="22" y="235" font-size="20">M6-01   Metal / auto</text><rect x="250" y="212" width="550.00" height="31" fill="#075849"/><text x="934" y="235" text-anchor="end" font-size="21" font-weight="bold">1,366.30</text>
+<text x="22" y="324" font-size="25" font-weight="bold">Generation · 128 tokens</text><text x="934" y="324" text-anchor="end" font-size="19">tokens/s</text>
+<text x="22" y="372" font-size="20">TC-01   Layer / off</text><rect x="250" y="349" width="308.06" height="31" fill="#194992"/><text x="934" y="372" text-anchor="end" font-size="21" font-weight="bold">27.60</text>
+<text x="22" y="421" font-size="20">TC-02   Layer / on</text><rect x="250" y="398" width="291.28" height="31" fill="#194992"/><text x="934" y="421" text-anchor="end" font-size="21" font-weight="bold">26.10</text>
+<text x="22" y="470" font-size="20">TC-03   Tensor / on</text><rect x="250" y="447" width="324.30" height="31" fill="#194992"/><text x="934" y="470" text-anchor="end" font-size="21" font-weight="bold">29.06</text>
+<text x="22" y="519" font-size="20">M6-01   Metal / auto</text><rect x="250" y="496" width="550.00" height="31" fill="#075849"/><text x="934" y="519" text-anchor="end" font-size="21" font-weight="bold">49.28</text>
+<text x="22" y="590" font-size="18">Five-run means. Each panel starts at zero and uses its own scale.</text></g></svg>

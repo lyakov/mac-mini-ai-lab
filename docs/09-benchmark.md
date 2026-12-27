@@ -59,3 +59,16 @@ PYTHON
 ~~~
 
 Read pp512 as prompt processing and tg128 as generation. Record tokens/second and variation separately. Inspect the log for backend and failures. These synthetic speeds do not measure time to first token or answer accuracy. For interactive testing separately record wall time to first visible answer and final answer, including reasoning delays. Keep raw logs private.
+
+### Step 6.13 · Two-Mac reference
+
+[Results and chart](../docs/cross-platform.md) · Five repetitions per workload, using the same GGUF, two CPU threads, 99 requested GPU layers and batches of 2048/512. Both workloads passed validation on all four configurations.
+
+| System | Split / Flash Attention | pp512 tok/s | tg128 tok/s |
+|---|---|---:|---:|
+| Mac Pro Vulkan b13120 | Layer / off | 273.32 | 27.60 |
+| Mac Pro Vulkan b13120 | Layer / on | 267.25 | 26.10 |
+| Mac Pro Vulkan b13120 | Tensor / on | 448.23 | 29.06 |
+| M6 Metal b13368 | Layer / auto | 1,366.30 | 49.28 |
+
+Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention for the dual-GPU 4B reference. Builds differ. For Step 6.14, score synthetic meeting records against [known answers](../docs/pm-evaluation.md) before relying on summaries.

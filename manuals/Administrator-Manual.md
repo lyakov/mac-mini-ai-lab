@@ -21,7 +21,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Resume at Step 6.13 using docs/10-comparison.md. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Step 6.13 matched the short 4B throughput tests. Resume at Step 6.14 using docs/pm-evaluation.md. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -484,6 +484,19 @@ PYTHON
 
 Read pp512 as prompt processing and tg128 as generation. Record tokens/second and variation separately. Inspect the log for backend and failures. These synthetic speeds do not measure time to first token or answer accuracy. For interactive testing separately record wall time to first visible answer and final answer, including reasoning delays. Keep raw logs private.
 
+### Step 6.13 · Two-Mac reference
+
+[Results and chart](../docs/cross-platform.md) · Five repetitions per workload, using the same GGUF, two CPU threads, 99 requested GPU layers and batches of 2048/512. Both workloads passed validation on all four configurations.
+
+| System | Split / Flash Attention | pp512 tok/s | tg128 tok/s |
+|---|---|---:|---:|
+| Mac Pro Vulkan b13120 | Layer / off | 273.32 | 27.60 |
+| Mac Pro Vulkan b13120 | Layer / on | 267.25 | 26.10 |
+| Mac Pro Vulkan b13120 | Tensor / on | 448.23 | 29.06 |
+| M6 Metal b13368 | Layer / auto | 1,366.30 | 49.28 |
+
+Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention for the dual-GPU 4B reference. Builds differ. For Step 6.14, score synthetic meeting records against [known answers](../docs/pm-evaluation.md) before relying on summaries.
+
 ## 13. Daily operation and recovery
 
 | Symptom | First response |
@@ -616,6 +629,15 @@ Confirm AI-LAB is mounted at the expected path, external, encrypted, unlocked an
 ### Before an experimental engine trial
 
 Section 10C remains planned. Keep the existing server configuration intact. Before testing, check the external volume identity, available space, active processes and listeners. Confirm that the candidate can operate on loopback with updates pinned and large files on AI-LAB. Stop if any check fails. See the [engine evaluation procedure](../docs/engine-evaluation.md) for isolation and rollback.
+
+### Remote benchmark recovery · Linux Mac Pro only
+
+On 26 December the chat router and its worker belonged to llama-server.service. The CPU embedding service was independent. Confirm ownership with `systemctl show llama-server.service -p MainPID -p ControlGroup`. Coordinate the interruption and check `ss -Htn state established '( sport = :8080 )'`. Defer if requests or other users are active. Leave SSH, networking, embeddings, cooling, sensors and monitoring running. Avoid a remote reboot.
+
+1. Confirm the router is active and the timer name unused. From a privileged maintenance session schedule `sudo systemd-run --unit=trashcan-benchmark-recovery --on-active=30m /usr/bin/systemctl start llama-server.service`. Verify the deadline with `systemctl list-timers --all`. Abort if the fallback is missing.
+2. Run `sudo systemctl stop llama-server.service`. Confirm inactive status and inspect `/opt/llama.cpp/bin/llama-bench --list-devices`. Available VRAM increased from 1,925/2,069 to 5,550/6,128 MiB. Keep each run under three minutes and allow at least five minutes before the timer deadline when starting a run.
+3. On completion or failure, run `sudo systemctl start llama-server.service`. Retry `curl -fsS --max-time 3 http://127.0.0.1:8080/health` during startup. After a healthy response, cancel the fallback with `sudo systemctl stop trashcan-benchmark-recovery.timer` and verify timer status. If recovery fails, leave the fallback armed and check the service journal privately.
+4. Observed recovery passed after one initial connection refusal. Timer cancellation was requested but not independently verified. Router health alone does not confirm a loaded model or a successful chat response.
 
 ## 14. Release record
 

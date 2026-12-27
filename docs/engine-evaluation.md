@@ -1,6 +1,6 @@
 # Section 10C · Can SSD streaming improve PM work on a 32 GB Mac?
 
-**Planned, untested.** The next lab task is [Step 6.13](handoffs/2026-12-24.md). Finish the matched llama.cpp comparison, citation checks and peak-memory measurements, then [MLX-LM and workload selection](10-comparison.md). No installation or deployment is part of this plan.
+**Planned, untested.** The next lab task is [Step 6.14](handoffs/2026-12-26.md). After the [matched comparison](cross-platform.md), finish citation checks and peak-memory measurements, then [MLX-LM and workload selection](10-comparison.md). No installation or deployment is part of this plan.
 
 | Step | Work | Evidence to retain |
 |---|---|---|

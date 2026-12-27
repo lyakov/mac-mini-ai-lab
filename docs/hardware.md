@@ -59,3 +59,12 @@ Both endpoints ran iperf3 3.22.2. The Mac served on its Ethernet address. Window
 | Mac to Windows | -P 4 -R | 943 | 5,142 |
 
 The four runs averaged 937.75 Mbps. Windows Ethernet counters from `Get-NetAdapterStatistics -Name Ethernet` increased by 7,482 receive discards with no new receive errors, send errors or outbound discards. The Mac reported 7,484 retransmissions across the two reverse runs. The counts cover different scopes and cannot establish a one-to-one match. Repeat with per-run counters after SeaTools completes. No final Mac interface counter sample was supplied.
+
+## 26 December · [Matched 4B workload](cross-platform.md)
+
+| System | Memory and GPU | Software |
+|---|---|---|
+| Mac mini M6 | 32 GB unified, Apple M6 GPU | macOS 27.3.1, Metal + Accelerate, b13368 (7b923e60a) |
+| Mac Pro 2013, Xeon E5-2697 v2 | 64 GB RAM, two FirePro D700 cards with 6 GiB each | Omarchy Linux 7.3.8-4, RADV Tahiti Vulkan, b13120 (1352b6e50) |
+
+Both used two CPU threads. Separate GPU memory pools and unified memory are different allocation models. Peak usage remains unmeasured.

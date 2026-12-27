@@ -33,3 +33,7 @@ Alex stopped [ThinkPad inference testing](thinkpad-results.md) after the 8K prom
 ## 26 December 2026 · ThinkPad memory ordered
 
 Alex ordered memory for everyday use regardless of local inference performance. After delivery, install and test the memory, then perform a clean Windows 11 installation and retest. Capacity and part number await confirmation. [Preserve the baseline and recovery material](thinkpad-results.md#after-memory-delivery) before reinstalling. Step 6.13 continues independently.
+
+## 26 December 2026 · Reference configurations
+
+Keep Metal auto on the M6 and Vulkan tensor split with Flash Attention on the Mac Pro for [4B throughput](cross-platform.md). Preserve installed builds. Test citation reliability separately before selecting a PM workflow.

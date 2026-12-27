@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.6.0 · Cross-Platform Inference Benchmark · Prepared 26 December 2026
 
-Closed the [ThinkPad evaluation](docs/thinkpad-results.md) after 110 measurements. Recorded remote access checks and the [Step 6.13 handoff](docs/handoffs/2026-12-26.md).
+[Release notes](docs/releases/v0.6.0.md) · Added 40 measurements, comparison charts, repeatability checks, four result hashes and the chat recovery procedure. [Step 6.14 is next](docs/handoffs/2026-12-26.md).
 
-Added the [Section 10C research plan](docs/engine-evaluation.md), model catalog, PM accuracy targets and scoring procedure. Updated all three manuals. Step 6.13 remains next.
+Closed the [ThinkPad evaluation](docs/thinkpad-results.md) after 110 measurements. Recorded remote access checks and the [session handoff](docs/handoffs/2026-12-26.md).
+
+Added the [Section 10C research plan](docs/engine-evaluation.md), model catalog, PM accuracy targets and scoring procedure. Updated all three manuals.
 
 ## v0.5.0 · Verified Backup and Recovery · 24 December 2026
 

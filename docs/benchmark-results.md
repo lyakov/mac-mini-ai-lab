@@ -24,7 +24,7 @@ The five-repeat baseline measured **1,380.78 ± 3.03** for 512 input tokens (0.3
 
 The single-repeat depth check returned 32.774 tokens/s at zero and 44.371 at 8,192. The low zero-depth reading remains unexplained. After a separate 49.58 warm-up the five zero-depth results ranged from 49.574 to 49.623. Keep both pilot observations separate from the 58 formal measurements. The 2,048-depth mean includes the slower first reading of 47.398.
 
-Swap counters stayed at zero. Before and after snapshots showed zero compressed memory. Peak usage was unmeasured. The earlier 4,096-token server was stopped. These standalone tests do not expand that server's context. The [historical TrashCan figures](10-comparison.md) remain provisional until Step 6.13 matches workloads.
+Swap counters stayed at zero. Before and after snapshots showed zero compressed memory. Peak usage was unmeasured. The earlier 4,096-token server was stopped. These standalone tests do not expand that server's context. See the [26 December comparison](cross-platform.md) for fresh pp512 and tg128 results on both Macs.
 
 ## Planning estimates for PM tasks
 

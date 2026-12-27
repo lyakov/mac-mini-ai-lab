@@ -69,3 +69,7 @@ The Seagate passed both SeaTools tests. Moving to USB 3 allowed a verified 190.8
 ## 25–26 December 2026 · Remote access and laptop testing
 
 Verified the model after travel and tested SSH to both hosts. Closed the [ThinkPad evaluation](thinkpad-results.md) after 110 samples. [Resume at Step 6.13](handoffs/2026-12-26.md).
+
+## 26 December 2026 · Step 6.13 complete
+
+[Four runs](cross-platform.md) passed with 40 samples. Chat health recovered. M6 reference rates were within 1.1% of 23 December. [Resume at Step 6.14](handoffs/2026-12-26.md).
