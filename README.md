@@ -4,9 +4,11 @@ A native macOS research workstation for local inference, document workflows and 
 
 **Planned research** · [Magnitude and Strata evaluation](docs/engine-evaluation.md) follows the matched baseline and MLX-LM checks. Both engines remain untested on this Mac.
 
+**[v0.8.0 · Advanced PM extraction](docs/releases/v0.8.0.md)** · 18 of 33 synthetic meetings passed strict review. Verify owners whenever deadlines change.
+
 **[v0.7.0 · Structured PM extraction and holdout evaluation](docs/releases/v0.7.0.md)** · Qwen got all 30 field meanings right on five short synthetic holdout records. Four records met every citation rule. [Inspect the exception](docs/pm-holdout-results.md) or [recalculate the scores](docs/pm-evaluation-results.md).
 
-## Phase 6 progress · 26 December 2026
+## Phase 6 progress · 27 December 2026
 
 Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).
 
@@ -20,7 +22,7 @@ Qwen3.5-4B ran on the M6 with all 33 layers on Metal. In [three synthetic meetin
 
 **[v0.6.0 · Cross-Platform Inference Benchmark](docs/releases/v0.6.0.md)** · On identical Qwen3.5-4B weights, the M6 processed prompts 3.05× as fast and generated tokens 1.70× as fast as the best Mac Pro run. [See the chart and results](docs/cross-platform.md).
 
-**[Resume at Step 6.14.11, advanced cases](docs/handoffs/2026-12-26.md).** Remote Full Disk Access remains under review.
+**[Resume at Step 6.15, peak memory](docs/handoffs/2026-12-27.md).** Remote Full Disk Access remains under review.
 
 [Hardware](docs/hardware.md) · [Build log](docs/build-log.md) · [Decisions](docs/decisions.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 

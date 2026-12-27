@@ -1,6 +1,6 @@
 # PM evaluation · Proposed acceptance tests
 
-**PM-01 evaluated on synthetic notes.** [Results](pm-evaluation-results.md) · [Holdout review](pm-holdout-results.md). PM-02 through PM-10 remain untested. Reuse these published cases only for regression checks. Prepare synthetic inputs and freeze the expected answers before running any engine. Give every source line an ID. Include multiple unseen variations per task. Keep one set aside for final evaluation. Use the same fixtures and instructions across configurations.
+**PM-01 evaluated on synthetic notes.** [Results](pm-evaluation-results.md) · [Holdout review](pm-holdout-results.md). [PM-02A](releases/v0.8.0.md) tested action registers on short synthetic notes. The full 30-minute PM-02 and PM-03 through PM-10 remain untested. Reuse these published cases only for regression checks. Prepare synthetic inputs and freeze the expected answers before running any engine. Give every source line an ID. Include multiple unseen variations per task. Keep one set aside for final evaluation. Use the same fixtures and instructions across configurations.
 
 | Case | Input | Check |
 |---|---|---|

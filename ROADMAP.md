@@ -13,11 +13,12 @@
 | 5.4 | Check ignore rules and manual synchronization | Complete |
 | 5.5 | Homebrew and development tools | Complete |
 | 5B | [Encrypted Time Machine recovery](docs/backup-results.md) | Passed for both SSDs. Automatic schedule unverified |
-| 6 | [Local inference](docs/inference-results.md) | Through 6.14.10 recorded. [6.14.11 next](docs/handoffs/2026-12-26.md) |
+| 6 | [Local inference](docs/inference-results.md) | Through 6.14.12 recorded. [6.15 next](docs/handoffs/2026-12-27.md) |
 | 6.11–6.12 | [4B benchmarks and publication](docs/benchmark-results.md) | Complete |
 | 6.13 | [Two-Mac 4B throughput](docs/cross-platform.md) | Complete |
 | 6.14.10 | [Structured PM extraction](docs/pm-evaluation-results.md) | Conditional research pass. H-03 remains open |
-| 6.14.11 | Reversals, conflicting statements, unrelated dates and multiple assignments | Pending |
+| 6.14.11 | Reversals, conflicting statements, unrelated dates and multiple assignments | Evaluated under research conditions |
+| 6.14.12 | [Action holdout and archive](docs/releases/v0.8.0.md) | 7/10 strict. Human review required |
 | 6.15 | Peak memory | Pending |
 | 7–8 | Model selection and controlled benchmarks | Pending |
 | 10A–10C (guide) | [MLX-LM, workload selection, Magnitude and Strata](docs/engine-evaluation.md) | Planned after 6.13–6.15. No engine change |

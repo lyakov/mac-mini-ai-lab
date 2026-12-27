@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.0 · Advanced PM extraction · Release candidate
+
+[Research results](docs/releases/v0.8.0.md) cover 33 synthetic meetings, an independent action holdout and offline aggregate checks.
+
 ## v0.7.0 · Structured PM extraction and holdout evaluation · 26 December 2026
 
 [Release notes](docs/releases/v0.7.0.md) · Added the frozen PM-01G request, ten synthetic cases, offline scoring, a local archive tool and updated manuals. Four of five holdout records passed strict review. H-03 attached an extra citation to an absent owner.

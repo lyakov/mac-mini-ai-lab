@@ -77,3 +77,7 @@ Verified the model after travel and tested SSH to both hosts. Closed the [ThinkP
 ## 26 December 2026 · Step 6.14.10
 
 Eight pilot executions on one fixture, five D development requests, five G development requests and five G holdouts. The [holdout](pm-holdout-results.md) recovered 27/27 required links with one extra. Candidate, source files and 23 batch artifacts verified on the M6. No rerun. Archive execution on the original hardware awaits confirmation.
+
+## 27 December 2026 · Steps 6.14.11 and 6.14.12
+
+Mac mini M6, macOS 27.3.1. Five synthetic experiments completed. The operator verified 225 archived files against originals and passed `shasum -a 256 -c checksums.sha256` in the private archive. Independent restore remains untested. See the [results](releases/v0.8.0.md).

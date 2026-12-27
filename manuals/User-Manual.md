@@ -19,7 +19,7 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 Phase 6 progress • 23 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Step 6.13 matched the short 4B throughput tests. Step 6.14.10 records a conditional pass on five synthetic holdouts. Next, test advanced cases in 6.14.11. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Step 6.13 matched the short 4B throughput tests. Step 6.14.10 records a conditional pass on five synthetic holdouts. Steps 6.14.11 and 6.14.12 recorded 18 strict passes across 33 advanced cases. Next, measure peak memory in 6.15. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -142,6 +142,10 @@ Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention f
 Run `python3 scripts/check_pm.py` from the repository root. Compare the three rows with [the recorded results](../docs/pm-evaluation-results.md). The script checks saved synthetic examples offline. It cannot judge meaning.
 
 On the five holdout cases, PM-01G captured all 30 field meanings. Four records met every citation rule. In H-03 the task had no named owner. The answer correctly left ownership unknown but cited the task as proof. Review missing owners and dates against the full source. Keep assignments out of project systems until a person confirms them.
+
+### 9D. Check multiple assignments
+
+The [advanced evaluation](../docs/releases/v0.8.0.md) found two missing owners in 18 holdout assignments. Check named teams and trace each revised deadline back to its original assignment. For disagreements, preserve both reports. For reversals, cite the original and final decisions. Review the whole record before using any field.
 
 ## 10. Compare with TrashCan AI
 
@@ -386,6 +390,10 @@ On 26 December the chat router and its worker belonged to llama-server.service. 
 ### Preserve the December PM checkpoint
 
 On the original mini, verify the encrypted research volume is mounted. Run `python3 scripts/archive_pm.py` once from the repository root. The tool compares the published cases with the local originals, verifies eight manifests and the context report, then writes a private archive and scorecard under `~/pm-archive-v0.7.0`. Check with `(cd ~/pm-archive-v0.7.0 && shasum -a 256 -c checksums.sha256)`. Treat the archive as private. Verify backup coverage separately. An existing output directory stops the tool.
+
+### Reviewing action registers
+
+Reject malformed JSON before importing a register. Preserve the original response and label any recovered copy for diagnosis. Check each owner and deadline against the notes, including changes on later lines. Keep automatic updates disabled. Run `python3 scripts/check_advanced.py` from the repository root to verify published totals.
 
 ## 14. Release record
 
