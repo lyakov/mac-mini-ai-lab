@@ -143,3 +143,7 @@ On 26 December the chat router and its worker belonged to llama-server.service. 
 ### Preserve the December PM checkpoint
 
 On the original mini, verify the encrypted research volume is mounted. Run `python3 scripts/archive_pm.py` once from the repository root. The tool compares the published cases with the local originals, verifies eight manifests and the context report, then writes a private archive and scorecard under `~/pm-archive-v0.7.0`. Check with `(cd ~/pm-archive-v0.7.0 && shasum -a 256 -c checksums.sha256)`. Treat the archive as private. Verify backup coverage separately. An existing output directory stops the tool.
+
+### Reviewing action registers
+
+Reject malformed JSON before importing a register. Preserve the original response and label any recovered copy for diagnosis. Check each owner and deadline against the notes, including changes on later lines. Keep automatic updates disabled. Run `python3 scripts/check_advanced.py` from the repository root to verify published totals.

@@ -41,3 +41,7 @@ Keep Metal auto on the M6 and Vulkan tensor split with Flash Attention on the Ma
 ## 26 December 2026 · PM-01G
 
 Freeze G for short single-action extraction research. Keep raw output intact and send unsupported attributions to human review. Skip mandatory same-model rewriting because F2 removed evidence. Reserve fresh unseen cases before revising the prompt. The original holdout remains closed.
+
+## 27 December 2026 · Separate action extraction
+
+Keep PM-01G frozen for meeting decisions. Evaluate multiple assignments separately with PM-02A. Keep malformed output failures in strict scoring and record diagnostic recovery separately. Require human review before any project update.

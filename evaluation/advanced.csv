@@ -1,0 +1,6 @@
+experiment,candidate,meetings,fields,semantic,exact,accepted,matched,required,supplied
+reversed-decisions-v1,PM-01G,5,30,28,25,0,25,31,25
+conflicting-statements-v1,PM-01G,5,30,26,25,0,28,35,30
+unrelated-dates-v1,PM-01G,5,30,30,29,4,24,24,25
+multiple-actions-v1,PM-02A,8,69,69,69,7,65,68,65
+multiple-actions-holdout-v1,PM-02A,10,54,52,52,7,46,48,47

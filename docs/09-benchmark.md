@@ -78,3 +78,7 @@ Use the M6 for prompt-heavy trials. Keep tensor splitting with Flash Attention f
 Run `python3 scripts/check_pm.py` from the repository root. Compare the three rows with [the recorded results](../docs/pm-evaluation-results.md). The script checks saved synthetic examples offline. It cannot judge meaning.
 
 On the five holdout cases, PM-01G captured all 30 field meanings. Four records met every citation rule. In H-03 the task had no named owner. The answer correctly left ownership unknown but cited the task as proof. Review missing owners and dates against the full source. Keep assignments out of project systems until a person confirms them.
+
+### 9D. Check multiple assignments
+
+The [advanced evaluation](../docs/releases/v0.8.0.md) found two missing owners in 18 holdout assignments. Check named teams and trace each revised deadline back to its original assignment. For disagreements, preserve both reports. For reversals, cite the original and final decisions. Review the whole record before using any field.
