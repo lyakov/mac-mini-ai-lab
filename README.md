@@ -8,7 +8,7 @@ A native macOS research workstation for local inference, document workflows and 
 
 **[v0.7.0 · Structured PM extraction and holdout evaluation](docs/releases/v0.7.0.md)** · Qwen got all 30 field meanings right on five short synthetic holdout records. Four records met every citation rule. [Inspect the exception](docs/pm-holdout-results.md) or [recalculate the scores](docs/pm-evaluation-results.md).
 
-## Phase 6 progress · 26 December 2026
+## Phase 6 progress · 27 December 2026
 
 Phases 0–5 are complete. The encrypted 2 TB AI-LAB volume passed reconnect, restart and sleep/wake checks. Wired TCP tests reached 932–943 Mbps. Windows receive discards remain under investigation. Both SSDs passed three sequential read and write trials each. [Compare the results](docs/hardware.md).
 
