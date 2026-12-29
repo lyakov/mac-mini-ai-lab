@@ -81,3 +81,151 @@ Eight pilot executions on one fixture, five D development requests, five G devel
 ## 27 December 2026 · Steps 6.14.11 and 6.14.12
 
 Mac mini M6, macOS 27.3.1. Five synthetic experiments completed. The operator verified 225 archived files against originals and passed `shasum -a 256 -c checksums.sha256` in the private archive. Independent restore remains untested. See the [results](releases/v0.8.0.md).
+
+## 27 December 2026 · Step 6.15 memory evaluation
+
+Completed the memory monitoring calibration, model loading evaluation and ten context experiments using Qwen3.5-4B-Q4_K_M on the Apple M6.
+
+The context evaluation covered 4,096 through 262,144 tokens. The largest request processed 229,376 input tokens and generated 128 tokens. Peak server RSS reached 11.49 GiB.
+
+The fixed 4K experiments increased input length sevenfold. Peak RSS increased by 59.36 MiB.
+
+See the [memory results](memory-results.md) and [aggregate measurements](measurements/context-scaling.csv).
+
+## 27 December 2026 · Sustained inference and recovery
+
+Completed 57 consecutive requests at 32K over 1,826.7065 seconds. Median prompt throughput declined 0.44% and median generation throughput declined 1.84% between the first and final five-minute windows.
+
+All 540 thermal pressure observations were nominal. The telemetry audit identified differences between duplicate GPU power readings. The integrated energy estimates differed by approximately 0.000419%.
+
+A display connection change may have affected recovery measurements. The evidence did not establish a cause for the late workload slowdown.
+
+Completed a separate recovery experiment with ten independent server processes. All ten completed successfully. Final median wired memory was 5.71 MiB below baseline.
+
+See the [stability and recovery results](stability-results.md).
+
+## 28 December 2026 · Output scaling and operating profiles
+
+Completed twelve independent requests using 28,672 input tokens at 32K. Tested output lengths of 128, 512, 1,024 and 2,048 tokens three times each.
+
+Median engine times were 31.79, 42.26, 56.35 and 84.61 seconds respectively. All twelve requests passed the execution criteria.
+
+The twelve measured cycle peaks ranged from 4,061.39 to 4,064.00 MiB RSS. Final median wired memory was 4.05 MiB below baseline.
+
+Prepared seven operating profiles. The timing catalog contains four repeated measurements, six single observations, fifteen estimates and three combinations that exceed the configured context.
+
+See the [output scaling results](output-scaling.md) and [operating profiles](operating-profiles.md).
+
+## 28 December 2026 · Research preservation
+
+Consolidated nine research collections containing 926 files and 37,183,177 bytes.
+
+Created a private compressed archive. Restored the archive into an isolated directory and compared all 926 restored files with their originals.
+
+Verified 52 nested checksum manifests containing 1,706 references using Python and macOS checksum utilities. Corrected a manifest working-directory interpretation issue and resolved all eleven initially ambiguous references.
+
+The archive passed integrity, restoration and usability checks. A separate offline backup remains pending.
+
+The earlier project management research archive has its own preservation history.
+
+## 28 December 2026 · Research documentation
+
+Prepared four research documents, four aggregate datasets, three SVG charts and a reproducible chart generator.
+
+Updated the numbered source chapters and regenerated all three manuals. Reorganized the README to distinguish system performance from project management extraction accuracy.
+
+The release candidate contains aggregate measurements.
+Private research records remain outside the repository.
+
+The second independent review requested changes to `9dfd56b`.
+A clean checkout passed all three verification commands and the
+whitespace check. All 32 changed files matched the committed bytes.
+A human reviewer approved the three charts. See the
+[validation record](releases/v0.9.0-validation.md).
+
+## 28 December 2026 · Research validation and review corrections
+
+The initial independent review identified documentation, measurement
+reporting, reproducibility and release validation issues.
+
+The corrected candidate includes additional research disclosures,
+a public measurement dictionary, revised operating instructions,
+stronger generator checks and a research data validator.
+
+The [release validation record](releases/v0.9.0-validation.md)
+contains detailed verification results.
+
+### Research reporting corrections
+
+- Preserved the qualified sustained recovery observation of
+  416.17 MiB above baseline.
+- Distinguished the separate 256 MiB recovery review threshold.
+- Clarified the distinction between resident memory and physical
+  footprint.
+- Documented measurement precision, timing formulas and context
+  utilization.
+- Distinguished measured timings from estimated timings.
+- Clarified the limits of swap observations and memory leak
+  detection.
+- Added memory component analysis and a comparison of 71 equivalent
+  request configurations across four experiment groups.
+- Preserved the provisional status of the 32K operating profile.
+
+The original experimental measurements remained unchanged.
+
+### Reproducibility improvements
+
+The manual generator now reports missing and stale outputs,
+validates source chapters and supports read-only verification.
+
+The chart generator validates measurement relationships, chart
+ranges and generated descriptions.
+
+The research validator reconciles four public datasets containing
+49 records and 59 documented fields.
+
+| Test exercise | Passed | Failed |
+|---|---:|---:|
+| Manual generator | 18 | 0 |
+| Chart generator | 32 | 0 |
+| Research validator negative tests | 22 | 0 |
+| Native Windows compatibility | 34 | 0 |
+| Total | 106 | 0 |
+
+The macOS checks used Python 3.9.6 on arm64.
+
+Windows testing used native Python 3.11.0 and 3.14.3. Both versions
+reproduced the three manuals and three research charts byte for byte.
+
+The Windows exercise used a separate verified package containing
+58 files. All source files remained unchanged.
+
+### Publication and preservation checks
+
+The automated documentation inspection found no missing internal
+destinations in the candidate examined.
+
+Four storage-path matches were reviewed and confirmed as copies of
+the same benchmark temporary-directory template.
+
+The context and output CSV exports matched their original
+engineering sources byte for byte.
+
+The research archive contains 926 files across nine collections.
+The independent restoration and corrected usability review passed.
+
+The original archive and preservation certificate were reverified.
+
+### Release disposition
+
+Engineering checks passed within their documented scope.
+
+Subsequent corrections expanded the release scope to 38 files.
+The next commit requires its own clean checkout, inventory check,
+verification and independent review. Release authorization remains pending.
+
+External URL availability remains untested. The offline research
+backup remains pending.
+
+No additional model inference was required for these documentation
+and reproducibility checks.

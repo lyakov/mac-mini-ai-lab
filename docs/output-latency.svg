@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690" role="img" aria-labelledby="title description">
+<title id="title">Output length and measured engine time</title>
+<desc id="description">Median engine time increased from 31.79 seconds for 128 tokens to 84.61 seconds for 2048 tokens.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1120.00" height="690.00" rx="0" fill="#FFFFFF"/>
+<rect x="0.00" y="0.00" width="1120.00" height="7.00" rx="0" fill="#08766A"/>
+<text x="42.00" y="40.00" font-size="14" fill="#08766A" text-anchor="start" font-weight="700">MAC MINI AI LAB   /   MEMORY RESEARCH</text>
+<text x="42.00" y="80.00" font-size="30" fill="#142D45" text-anchor="start" font-weight="700">Output length and measured engine time</text>
+<text x="42.00" y="111.00" font-size="17" fill="#526477" text-anchor="start" font-weight="400">32K context  |  28,672 input tokens  |  Three runs per output length</text>
+<rect x="43.00" y="137.00" width="20.00" height="14.00" rx="2" fill="#9BACBF"/>
+<text x="73.00" y="150.00" font-size="16" fill="#142D45" text-anchor="start" font-weight="400">Reference time</text>
+<rect x="270.00" y="137.00" width="20.00" height="14.00" rx="2" fill="#1766A5"/>
+<text x="300.00" y="150.00" font-size="16" fill="#142D45" text-anchor="start" font-weight="400">Measured median</text>
+<text x="1070.00" y="150.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">Engine time in seconds</text>
+<text x="42.00" y="183.00" font-size="16" fill="#526477" text-anchor="start" font-weight="700">Seconds</text>
+<line x1="96.00" y1="505.00" x2="1070.00" y2="505.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="510.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">0</text>
+<line x1="96.00" y1="445.00" x2="1070.00" y2="445.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="450.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">20</text>
+<line x1="96.00" y1="385.00" x2="1070.00" y2="385.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="390.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">40</text>
+<line x1="96.00" y1="325.00" x2="1070.00" y2="325.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="330.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">60</text>
+<line x1="96.00" y1="265.00" x2="1070.00" y2="265.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="270.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">80</text>
+<line x1="96.00" y1="205.00" x2="1070.00" y2="205.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="210.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">100</text>
+<rect x="163.00" y="409.57" width="56.00" height="95.43" rx="3" fill="#9BACBF"/>
+<text x="191.00" y="399.57" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">31.81</text>
+<rect x="231.00" y="409.62" width="56.00" height="95.38" rx="3" fill="#1766A5"/>
+<text x="259.00" y="399.62" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">31.79</text>
+<text x="225.00" y="535.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">128 tokens</text>
+<text x="225.00" y="562.00" font-size="16" fill="#08766A" text-anchor="middle" font-weight="700">-0.06%</text>
+<rect x="398.00" y="378.28" width="56.00" height="126.72" rx="3" fill="#9BACBF"/>
+<text x="426.00" y="368.28" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">42.24</text>
+<rect x="466.00" y="378.22" width="56.00" height="126.78" rx="3" fill="#1766A5"/>
+<text x="494.00" y="368.22" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">42.26</text>
+<text x="460.00" y="535.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">512 tokens</text>
+<text x="460.00" y="562.00" font-size="16" fill="#08766A" text-anchor="middle" font-weight="700">+0.05%</text>
+<rect x="633.00" y="336.57" width="56.00" height="168.43" rx="3" fill="#9BACBF"/>
+<text x="661.00" y="326.57" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">56.14</text>
+<rect x="701.00" y="335.96" width="56.00" height="169.04" rx="3" fill="#1766A5"/>
+<text x="729.00" y="325.96" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">56.35</text>
+<text x="695.00" y="535.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">1,024 tokens</text>
+<text x="695.00" y="562.00" font-size="16" fill="#08766A" text-anchor="middle" font-weight="700">+0.36%</text>
+<rect x="868.00" y="253.13" width="56.00" height="251.87" rx="3" fill="#9BACBF"/>
+<text x="896.00" y="243.13" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">83.95</text>
+<rect x="936.00" y="251.18" width="56.00" height="253.82" rx="3" fill="#1766A5"/>
+<text x="964.00" y="241.18" font-size="16" fill="#142D45" text-anchor="middle" font-weight="700">84.61</text>
+<text x="930.00" y="535.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">2,048 tokens</text>
+<text x="930.00" y="562.00" font-size="16" fill="#08766A" text-anchor="middle" font-weight="700">+0.78%</text>
+<text x="580.00" y="594.00" font-size="15" fill="#526477" text-anchor="middle" font-weight="400">Percentage difference from reference time</text>
+<line x1="42.00" y1="615.00" x2="1078.00" y2="615.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="42.00" y="643.00" font-size="15" fill="#526477" text-anchor="start" font-weight="400">The 128-token reference was measured previously. Longer-output references were estimates.</text>
+<text x="42.00" y="668.00" font-size="14" fill="#526477" text-anchor="start" font-weight="400">Engine time includes prompt processing and generation. Source: output-scaling.csv.</text>
+</g>
+</svg>

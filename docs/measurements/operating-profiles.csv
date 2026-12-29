@@ -1,0 +1,8 @@
+profile,reference_test,context,tested_input_tokens,tested_output_tokens,remaining_context_tokens,kv_mib,peak_rss_gib,prompt_tps,generation_tps,measured_engine_seconds,proposed_use,provisional_default,sustained_inference_tested,repeated_loading_tested,application_accuracy_validated
+Quick,MEM-04,4096,3584,128,384,128,3.0418,1338.731,47.421,5.3553,Short questions and classification,False,False,False,False
+Interactive,MEM-05,8192,7168,128,896,256,3.1769,1292.92,45.496,8.3355,Short correspondence and email analysis,False,False,False,False
+Standard,MEM-06,16384,14336,128,1920,512,3.4421,1192.198,42.216,15.0332,Meeting notes and structured extraction,False,False,False,False
+Default,MEM-07,32768,28672,128,3968,1024,3.9787,1010.955,36.821,31.8104,Routine document analysis,True,True,True,False
+Extended,MEM-08,65536,57344,128,8064,2048,5.0558,758.464,28.175,80.113,Long transcripts and combined records,False,False,False,False
+Batch,MEM-09,131072,114688,128,16256,4096,7.1976,493.18,17.669,239.7358,Planned large-document processing,False,False,False,False
+Research,MEM-10,262144,229376,128,32640,8192,11.4897,293.272,8.847,796.4824,Long-context capacity evaluation,False,False,False,False

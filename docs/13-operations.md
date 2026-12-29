@@ -9,11 +9,11 @@
 | Incorrect notes | Check extraction, source lines and truncation before switching models. |
 | Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
 
-At each session start, power on locally, unlock FileVault, sign in as alex, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+At each session start, power on locally, unlock FileVault, sign in using the standard research account, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
 
 ### 13A. Browser, Terminal and API access
 
-Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run as alex. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
+Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run using the standard research account. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
 
 **Terminal.** Use the section 8 server or stop it and use llama-cli -m "$MODEL" -c 4096 -cnv for a direct conversation. Exit with Control-C. For a direct MLX prompt use section 10A. Stop direct sessions before loading a server again.
 
@@ -79,7 +79,7 @@ References: [Open WebUI and llama.cpp](https://docs.openwebui.com/alternatives/l
 
 ### 13B. Windows workstation
 
-Keep both services on loopback. After deliberately enabling Remote Login for alex only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
+Keep both services on loopback. After deliberately enabling Remote Login for the standard research account only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
 
 ~~~powershell
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3300:127.0.0.1:3000 -L 127.0.0.1:8181:127.0.0.1:8080 USER@MAC_HOST
@@ -89,7 +89,7 @@ Leave PowerShell open. Use http://127.0.0.1:3300 for Open WebUI. In a second Pow
 
 ### 13C. Custom AI research dashboard
 
-**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector as alex only during research sessions. Keep the existing TrashCan AI installation unchanged.
+**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector using the standard research account only during research sessions. Keep the existing TrashCan AI installation unchanged.
 
 #### Establish the reference readings
 
@@ -147,3 +147,84 @@ On the original mini, verify the encrypted research volume is mounted. Run `pyth
 ### Reviewing action registers
 
 Reject malformed JSON before importing a register. Preserve the original response and label any recovered copy for diagnosis. Check each owner and deadline against the notes, including changes on later lines. Keep automatic updates disabled. Run `python3 scripts/check_advanced.py` from the repository root to verify published totals.
+
+### 13D. Choose a context and check recovery
+
+Use the 4K configuration for installation verification. Follow Section 8A to restart the server with the provisional 32K document research profile. Confirm that the previous process has exited before starting another server.
+
+#### Select an operating profile
+
+Count the complete prompt, including instructions, history and formatting.
+Add the output budget and leave room for revisions. Choose the smallest
+[operating profile](../docs/operating-profiles.md) that fits. At 32K,
+28,672 input tokens plus 2,048 output tokens leave 2,048 tokens free.
+The guide marks estimates and flags combinations with no reserve.
+
+#### Check memory recovery
+
+Record memory conditions before loading the model, during
+inference and after stopping the server. Keep the display
+configuration stable and record other system activity.
+
+~~~sh
+sysctl -n hw.pagesize
+vm_stat
+sysctl vm.swapusage
+memory_pressure | tail -1
+~~~
+
+The memory categories reported by vm_stat use page counts.
+Obtain the actual page size from the system before converting
+these counts to MiB.
+
+**Memory in MiB = page count × page size in bytes / 1,048,576.**
+
+The research system reported a page size of 16,384 bytes.
+Another system may use a different page size.
+
+For example, 65,536 pages at 16,384 bytes per page represent
+1,024 MiB.
+
+Use consistent sampling intervals when comparing baseline
+and recovery periods. Record wired memory, compressed memory,
+swap usage and changes in paging counters.
+
+The memory_pressure percentage is a system indicator. It does
+not directly represent unused physical RAM.
+
+Server resident memory, physical footprint and system-wide
+wired memory describe different measurements. Do not add them
+together or treat them as interchangeable.
+
+Confirm that the inference process has exited and released
+its listening port before evaluating post-shutdown recovery.
+Observe recovery for five minutes. Compare wired memory and
+changes in swap counters with the initial baseline.
+
+A single elevated memory reading is insufficient to establish
+a memory leak. Investigate persistent growth across repeated
+controlled loading and shutdown cycles.
+
+#### Interpret the research measurements
+
+The [stability study](../docs/stability-results.md) covers
+57 consecutive requests and ten independent server restart
+cycles.
+
+During the sustained experiment, median system-wide wired
+memory in the final recovery minute remained 416.17 MiB
+above the initial baseline.
+
+The later recovery experiment used a 256 MiB review threshold.
+The sustained experiment did not use that threshold as an
+original acceptance criterion.
+
+Display activity may have contributed to the observation.
+The cause remains undetermined. The ten subsequent recovery
+cycles passed their predefined criteria but do not resolve
+the earlier observation.
+
+#### Review generated project information
+
+Verify names, dates and decisions against the source before
+using any generated project update.

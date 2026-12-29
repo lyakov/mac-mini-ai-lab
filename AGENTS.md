@@ -6,4 +6,4 @@
 - Use synthetic fixtures. Keep secrets, raw chat logs, private documents and machine identifiers out of commits, prompts, public issues and handoffs.
 - Record each check as passed, failed or untested. Include the command, environment and observed outcome. Syntax checks alone cannot verify M6 behavior.
 - The implementation author cannot sign off on the same change. The reviewer reports findings without editing the submitted branch. Return defects to the developer, then review the revised commit.
-- Leave merge, publication and physical hardware decisions to Alex unless explicitly delegated.
+- Leave merge, publication and physical hardware decisions to the project owner unless explicitly delegated.
