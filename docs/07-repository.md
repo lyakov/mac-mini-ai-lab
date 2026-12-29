@@ -67,7 +67,7 @@ Create milestones for hardware, inference, comparison, document workflow and rec
 
 ### 7A. AI-assisted development and independent review
 
-Alex owns scope, hardware changes, acceptance and publication. The three AI roles can work in sequence. The suggested tools below are interchangeable. Use a fresh reviewer session with access to the exact change and its base revision.
+The project owner controls scope, hardware changes, acceptance and publication. The three AI roles can work in sequence. The suggested tools below are interchangeable. Use a fresh reviewer session with access to the exact change and its base revision.
 
 | Role | Suggested assignment | Output |
 |---|---|---|
@@ -90,7 +90,7 @@ Use the following as the starting text for AGENTS.md at the repository root.
 - Use synthetic fixtures. Keep secrets, raw chat logs, private documents and machine identifiers out of commits, prompts, public issues and handoffs.
 - Record each check as passed, failed or untested. Include the command, environment and observed outcome. Syntax checks alone cannot verify M6 behavior.
 - The implementation author cannot sign off on the same change. The reviewer reports findings without editing the submitted branch. Return defects to the developer, then review the revised commit.
-- Leave merge, publication and physical hardware decisions to Alex unless explicitly delegated.
+- Leave merge, publication and physical hardware decisions to the project owner unless explicitly delegated.
 ~~~
 
 #### Review and handoff
@@ -98,7 +98,7 @@ Use the following as the starting text for AGENTS.md at the repository root.
 1. The architect writes acceptance cases before implementation. Include one failure case and identify tests requiring the Mac.
 2. The developer records the base and proposed commit IDs, changed files, commands run and known gaps. Keep unpublished changes local until authorized.
 3. The reviewer compares the commits, checks the tests against the original issue and independently reruns safe checks in a clean checkout when available. Include an additional edge case. If access is limited, state exactly what was inspected. Never report a test as passed solely from another agent’s summary.
-4. Alex runs outstanding hardware checks. The reviewer records unresolved risks and recommends acceptance, revision or further testing. Recheck after changes and record the final decision.
+4. The project owner runs outstanding hardware checks. The reviewer records unresolved risks and recommends acceptance, revision or further testing. Recheck after changes and record the final decision.
 5. Save a sanitized handoff in docs/handoffs/ using a date and issue number. Keep private evidence outside Git. Start the next session by comparing the recorded revision with the current working tree.
 
 ~~~markdown

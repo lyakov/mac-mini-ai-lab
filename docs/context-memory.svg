@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title description">
+<title id="title">Context size and memory consumption</title>
+<desc id="description">Peak resident memory increased from 3.04 GiB at 4K to 11.49 GiB at 256K. KV cache reached 8 GiB.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1120.00" height="700.00" rx="0" fill="#FFFFFF"/>
+<rect x="0.00" y="0.00" width="1120.00" height="7.00" rx="0" fill="#08766A"/>
+<text x="42.00" y="40.00" font-size="14" fill="#08766A" text-anchor="start" font-weight="700">MAC MINI AI LAB   /   MEMORY RESEARCH</text>
+<text x="42.00" y="80.00" font-size="30" fill="#142D45" text-anchor="start" font-weight="700">Context size and memory consumption</text>
+<text x="42.00" y="111.00" font-size="17" fill="#526477" text-anchor="start" font-weight="400">Qwen3.5-4B Q4_K_M  |  Apple M6  |  32 GiB unified memory</text>
+<rect x="43.00" y="137.00" width="20.00" height="14.00" rx="2" fill="#1766A5"/>
+<text x="72.00" y="150.00" font-size="16" fill="#142D45" text-anchor="start" font-weight="400">Peak server RSS</text>
+<rect x="268.00" y="137.00" width="20.00" height="14.00" rx="2" fill="#08766A"/>
+<text x="297.00" y="150.00" font-size="16" fill="#142D45" text-anchor="start" font-weight="400">KV cache allocation</text>
+<text x="1070.00" y="150.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">Memory in GiB</text>
+<text x="42.00" y="183.00" font-size="16" fill="#526477" text-anchor="start" font-weight="700">GiB</text>
+<line x1="96.00" y1="545.00" x2="1070.00" y2="545.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="550.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">0</text>
+<line x1="96.00" y1="488.33" x2="1070.00" y2="488.33" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="493.33" font-size="15" fill="#526477" text-anchor="end" font-weight="400">2</text>
+<line x1="96.00" y1="431.67" x2="1070.00" y2="431.67" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="436.67" font-size="15" fill="#526477" text-anchor="end" font-weight="400">4</text>
+<line x1="96.00" y1="375.00" x2="1070.00" y2="375.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="380.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">6</text>
+<line x1="96.00" y1="318.33" x2="1070.00" y2="318.33" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="323.33" font-size="15" fill="#526477" text-anchor="end" font-weight="400">8</text>
+<line x1="96.00" y1="261.67" x2="1070.00" y2="261.67" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="266.67" font-size="15" fill="#526477" text-anchor="end" font-weight="400">10</text>
+<line x1="96.00" y1="205.00" x2="1070.00" y2="205.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="83.00" y="210.00" font-size="15" fill="#526477" text-anchor="end" font-weight="400">12</text>
+<rect x="109.00" y="458.82" width="36.00" height="86.18" rx="3" fill="#1766A5"/>
+<text x="127.00" y="449.82" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">3.04</text>
+<rect x="155.00" y="541.46" width="36.00" height="3.54" rx="3" fill="#08766A"/>
+<text x="173.00" y="532.46" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">0.125</text>
+<text x="150.00" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">4K</text>
+<rect x="253.17" y="454.99" width="36.00" height="90.01" rx="3" fill="#1766A5"/>
+<text x="271.17" y="445.99" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">3.18</text>
+<rect x="299.17" y="537.92" width="36.00" height="7.08" rx="3" fill="#08766A"/>
+<text x="317.17" y="528.92" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">0.25</text>
+<text x="294.17" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">8K</text>
+<rect x="397.33" y="447.47" width="36.00" height="97.53" rx="3" fill="#1766A5"/>
+<text x="415.33" y="438.47" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">3.44</text>
+<rect x="443.33" y="530.83" width="36.00" height="14.17" rx="3" fill="#08766A"/>
+<text x="461.33" y="521.83" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">0.5</text>
+<text x="438.33" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">16K</text>
+<rect x="541.50" y="432.27" width="36.00" height="112.73" rx="3" fill="#1766A5"/>
+<text x="559.50" y="423.27" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">3.98</text>
+<rect x="587.50" y="516.67" width="36.00" height="28.33" rx="3" fill="#08766A"/>
+<text x="605.50" y="507.67" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">1.00</text>
+<text x="582.50" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">32K</text>
+<rect x="685.67" y="401.75" width="36.00" height="143.25" rx="3" fill="#1766A5"/>
+<text x="703.67" y="392.75" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">5.06</text>
+<rect x="731.67" y="488.33" width="36.00" height="56.67" rx="3" fill="#08766A"/>
+<text x="749.67" y="479.33" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">2.00</text>
+<text x="726.67" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">64K</text>
+<rect x="829.83" y="341.07" width="36.00" height="203.93" rx="3" fill="#1766A5"/>
+<text x="847.83" y="332.07" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">7.20</text>
+<rect x="875.83" y="431.67" width="36.00" height="113.33" rx="3" fill="#08766A"/>
+<text x="893.83" y="422.67" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">4.00</text>
+<text x="870.83" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">128K</text>
+<rect x="974.00" y="219.46" width="36.00" height="325.54" rx="3" fill="#1766A5"/>
+<text x="992.00" y="210.46" font-size="14" fill="#1766A5" text-anchor="middle" font-weight="700">11.49</text>
+<rect x="1020.00" y="318.33" width="36.00" height="226.67" rx="3" fill="#08766A"/>
+<text x="1038.00" y="309.33" font-size="14" fill="#08766A" text-anchor="middle" font-weight="700">8.00</text>
+<text x="1015.00" y="573.00" font-size="17" fill="#142D45" text-anchor="middle" font-weight="700">256K</text>
+<text x="580.00" y="603.00" font-size="16" fill="#526477" text-anchor="middle" font-weight="400">Configured context (tokens)</text>
+<line x1="42.00" y1="625.00" x2="1078.00" y2="625.00" stroke="#DCE5ED" stroke-width="1"/>
+<text x="42.00" y="653.00" font-size="15" fill="#526477" text-anchor="start" font-weight="400">One measurement per configuration. Input occupied 87.5% of context with 128 output tokens.</text>
+<text x="42.00" y="678.00" font-size="14" fill="#526477" text-anchor="start" font-weight="400">RSS and KV allocation overlap. Do not add the two values. Source: context-scaling.csv, MEM-04 through MEM-10.</text>
+</g>
+</svg>

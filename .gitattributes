@@ -1,0 +1,6 @@
+# Keep generated SVG charts consistent across platforms.
+*.svg text eol=lf
+
+# Preserve original engineering CSV bytes.
+/docs/measurements/context-scaling.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/docs/measurements/output-scaling.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

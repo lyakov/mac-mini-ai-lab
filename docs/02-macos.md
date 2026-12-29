@@ -1,12 +1,12 @@
 ## 2. Boot the Mac by itself
 
 1. Leave the enclosure disconnected. Set the Mac on a hard surface with clear airflow. Connect display, keyboard, mouse, optional Ethernet and power. Select the right display input and press the Mac power button.
-2. In Setup Assistant choose language, region, keyboard and network. For a clean research baseline skip migration. Create labadmin as the local administrator. Skip Apple Account sign-in. In System Settings → Users & Groups → Add User create alex as Standard with a separate password. Use alex for research.
+2. In Setup Assistant choose language, region, keyboard and network. For a clean research baseline skip migration. Create a local administrator account. Skip Apple Account sign-in. In System Settings → Users & Groups → Add User, create a separate account for research. Choose Standard and set a different password.
 3. Open Apple menu → About This Mac. Check chip and memory. In System Settings → General → Storage confirm the internal capacity class. Available space will be smaller.
 4. Open General → Software Update. Apply stable updates, restart and record the resulting version. Avoid beta releases during a benchmark series.
 5. Review Privacy & Security → FileVault. Enable it and secure the recovery method separately. In Network → Firewall enable the firewall. In General → Sharing leave Remote Login, Screen Sharing and File Sharing off unless you need them.
-6. In FileVault, use Enable Users if shown to allow alex to unlock the startup disk. Keep the personal recovery key offline. Restart and test that alex can unlock and log in locally before relying on remote access. See [Apple FileVault help](https://support.apple.com/en-bh/guide/mac-help/mh11785/mac).
-7. As alex, open Terminal with Spotlight. Run these read-only checks.
+6. In FileVault, use Enable Users if shown to allow the standard research account to unlock the startup disk. Keep the personal recovery key offline. Restart and test that the standard research account can unlock and log in locally before relying on remote access. See [Apple FileVault help](https://support.apple.com/en-bh/guide/mac-help/mh11785/mac).
+7. Using the standard research account, open Terminal with Spotlight. Run these read-only checks.
 
 ~~~sh
 sw_vers

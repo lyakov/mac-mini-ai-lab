@@ -1,0 +1,29 @@
+profile,context,input_tokens,output_tokens,remaining_tokens,fits_context,zero_context_reserve,engine_seconds,timing_status,repetitions,evidence,application_accuracy_validated
+Quick,4096,3584,128,384,True,False,5.3553,MEASURED_SINGLE_RUN,1,MEM-04,False
+Quick,4096,3584,512,0,True,True,13.453,ESTIMATED,0,Operating profiles v1,False
+Quick,4096,3584,1024,,False,False,,DOES_NOT_FIT,0,Context capacity,False
+Quick,4096,3584,2048,,False,False,,DOES_NOT_FIT,0,Context capacity,False
+Interactive,8192,7168,128,896,True,False,8.3355,MEASURED_SINGLE_RUN,1,MEM-05,False
+Interactive,8192,7168,512,512,True,False,16.776,ESTIMATED,0,Operating profiles v1,False
+Interactive,8192,7168,1024,0,True,True,28.03,ESTIMATED,0,Operating profiles v1,False
+Interactive,8192,7168,2048,,False,False,,DOES_NOT_FIT,0,Context capacity,False
+Standard,16384,14336,128,1920,True,False,15.0332,MEASURED_SINGLE_RUN,1,MEM-06,False
+Standard,16384,14336,512,1536,True,False,24.129,ESTIMATED,0,Operating profiles v1,False
+Standard,16384,14336,1024,1024,True,False,36.257,ESTIMATED,0,Operating profiles v1,False
+Standard,16384,14336,2048,0,True,True,60.514,ESTIMATED,0,Operating profiles v1,False
+Default,32768,28672,128,3968,True,False,31.791682,MEASURED_MEDIAN,3,OUTPUT-01,False
+Default,32768,28672,512,3584,True,False,42.260047,MEASURED_MEDIAN,3,OUTPUT-01,False
+Default,32768,28672,1024,3072,True,False,56.346021,MEASURED_MEDIAN,3,OUTPUT-01,False
+Default,32768,28672,2048,2048,True,False,84.607635,MEASURED_MEDIAN,3,OUTPUT-01,False
+Extended,65536,57344,128,8064,True,False,80.113,MEASURED_SINGLE_RUN,1,MEM-08,False
+Extended,65536,57344,512,7680,True,False,93.742,ESTIMATED,0,Operating profiles v1,False
+Extended,65536,57344,1024,7168,True,False,111.914,ESTIMATED,0,Operating profiles v1,False
+Extended,65536,57344,2048,6144,True,False,148.259,ESTIMATED,0,Operating profiles v1,False
+Batch,131072,114688,128,16256,True,False,239.7358,MEASURED_SINGLE_RUN,1,MEM-09,False
+Batch,131072,114688,512,15872,True,False,261.469,ESTIMATED,0,Operating profiles v1,False
+Batch,131072,114688,1024,15360,True,False,290.446,ESTIMATED,0,Operating profiles v1,False
+Batch,131072,114688,2048,14336,True,False,348.401,ESTIMATED,0,Operating profiles v1,False
+Research,262144,229376,128,32640,True,False,796.4824,MEASURED_SINGLE_RUN,1,MEM-10,False
+Research,262144,229376,512,32256,True,False,839.887,ESTIMATED,0,Operating profiles v1,False
+Research,262144,229376,1024,31744,True,False,897.76,ESTIMATED,0,Operating profiles v1,False
+Research,262144,229376,2048,30720,True,False,1013.505,ESTIMATED,0,Operating profiles v1,False

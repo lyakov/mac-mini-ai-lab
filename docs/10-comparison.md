@@ -20,7 +20,7 @@ Check [TrashCan AI](https://github.com/lyakov/trashcan-ai) docs/benchmarks.md an
 
 ### 10A. Second engine, MLX-LM
 
-After saving section 9 results, stop llama-server. As alex, create an isolated environment on the internal SSD. Keep downloaded weights on the unlocked external volume. If the environment already exists, reuse it and record changes before upgrading.
+After saving section 9 results, stop llama-server. Using the standard research account, create an isolated environment on the internal SSD. Keep downloaded weights on the unlocked external volume. If the environment already exists, reuse it and record changes before upgrading.
 
 ~~~sh
 (

@@ -82,3 +82,40 @@ On the five holdout cases, PM-01G captured all 30 field meanings. Four records m
 ### 9D. Check multiple assignments
 
 The [advanced evaluation](../docs/releases/v0.8.0.md) found two missing owners in 18 holdout assignments. Check named teams and trace each revised deadline back to its original assignment. For disagreements, preserve both reports. For reversals, cite the original and final decisions. Review the whole record before using any field.
+
+### 9E. Compare context size and response time
+
+The installation test in Section 8 starts a 4K server. For the 32K research measurements, stop that server and follow Section 8A. Verify the configured context and the available parallel slot before benchmarking. A 4K server cannot accept the 28,672-token reference input.
+
+For Qwen3.5-4B Q4_K_M on the 32 GiB M6, start with 32K for document trials.
+With 28,672 input tokens, median engine time was 31.79 seconds for 128 output
+tokens and 84.61 seconds for 2,048. Each median covers three fresh server runs.
+The 256K trial took 796.48 seconds for 229,376 input tokens and 128 output
+tokens. Both input length and context changed across the scaling trials.
+
+Record model build, input and output counts, cache reuse, peak server RSS,
+system swap and engine time. Keep startup time and document preparation
+separate. Compare equivalent workloads before drawing conclusions.
+
+See [memory measurements](../docs/memory-results.md) and
+[output timing](../docs/output-scaling.md). From the repository root,
+run `python3 scripts/build_memory_charts.py --check` to verify the charts
+against the published CSV files. This check runs no inference.
+
+#### Verify the published research datasets
+
+From the repository root, run the dataset validator.
+
+~~~sh
+python3 scripts/validate_memory_data.py --check
+~~~
+
+The validator checks the four public CSV datasets, their
+measurement relationships, operating profiles, timing estimates
+and selected values in the documentation. It also checks chart
+reproducibility without starting an inference server.
+
+Consult the [research data dictionary](../docs/measurements/README.md)
+for field definitions and calculation methods. Review the
+[validation record](../docs/releases/v0.9.0-validation.md)
+for the documented test results and limitations.

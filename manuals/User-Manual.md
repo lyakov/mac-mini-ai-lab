@@ -17,9 +17,9 @@ Generated from numbered chapters in docs/. Section numbers are shared across man
 
 ## Overview
 
-Phase 6 progress • 23 December 2026
+Phase 6 progress • 28 December 2026
 
-The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Step 6.13 matched the short 4B throughput tests. Step 6.14.10 records a conditional pass on five synthetic holdouts. Steps 6.14.11 and 6.14.12 recorded 18 strict passes across 33 advanced cases. Next, measure peak memory in 6.15. Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
+The Mac mini M6 passed initial startup, account and remote access checks. It has 32 GiB of unified memory, a nominal 512 GB SSD and a 10 Gb Ethernet port operating at 1 Gb/s. The Samsung 990 PRO 2 TB in the OWC Express 1M2 passed storage validation. Median sequential reads reached 6,823 MB/s internally and 3,854 MB/s externally. Wired TCP throughput reached 932–943 Mbps. Windows recorded 7,482 receive discards during the test window. The temporary firewall exception was removed. Phase 5 is complete. Step 6.13 matched the short 4B throughput tests. Step 6.14.10 records a conditional pass on five synthetic holdouts. Steps 6.14.11 and 6.14.12 recorded 18 strict passes across 33 advanced cases. Step 6.15 measured context capacity, sustained performance, recovery and output timing across 89 synthetic requests. See the [operating profiles](../docs/operating-profiles.md). Section 5B passed for both SSDs on 24 December 2026. Three API trials are recorded in section 8. Section 9 covers the completed M6 benchmark.
 
 **Operating plan:** Native macOS, powered on for research sessions. Work directly on the Mac or through an SSH tunnel from Windows. Establish the llama.cpp baseline before installing MLX-LM. Keep real usernames and host details out of public logs. Account names here are examples.
 
@@ -34,7 +34,9 @@ ls -lh "$MODEL"
 shasum -a 256 "$MODEL"
 ~~~
 
-Compare with the published hash or the source machine. Stop on mismatch. Close other AI apps. Open Activity Monitor → Memory and note pressure and swap. In Terminal run the server in the foreground.
+Compare with the published hash or the source machine. Stop on mismatch. Close other AI apps. Open Activity Monitor → Memory and note pressure and swap. Use the following 4K configuration for the initial installation test. It verifies basic inference. Section 8A describes the provisional 32K research configuration.
+
+In Terminal run the server in the foreground.
 
 ~~~sh
 llama-server -m "$MODEL" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost -lv 4
@@ -49,6 +51,81 @@ Use this synthetic test in a new chat.
 **Pass:** Friday remains a proposal, approval is pending, Maya owns the Thursday action and each claim points to supporting lines. Save the response, elapsed time and model settings. For a separate offline test, work at the physical console before disconnecting networking. Restore networking afterward. Stop with Control-C in the server window before benchmarking.
 
 If loading fails, check the mount, hash, available memory and support for the model architecture. If memory pressure persists, stop other runtimes and reduce context before changing models. Never disable macOS memory protections to force a model to fit.
+
+### 8A. Start the 32K document research profile
+
+The 4K installation test confirms that the inference engine can load
+the model and answer a request. The provisional document research
+profile uses a 32,768-token context. Changing profiles requires
+restarting the server.
+
+**1. Stop the existing foreground server.**
+
+Press Ctrl-C in the terminal running the installation test.
+Check for a remaining process and a listener on port 8080.
+
+~~~sh
+pgrep -fl llama-server
+lsof -nP -iTCP:8080 -sTCP:LISTEN
+~~~
+
+Neither command should display a matching server or listener.
+A nonzero exit status is expected when there are no matches.
+Investigate any remaining process before proceeding. Do not
+terminate an unrelated process.
+
+**2. Verify the model.**
+
+Set MODEL to the full path of the research model. Adjust the
+example path if the model is stored elsewhere.
+
+~~~sh
+MODEL="/Volumes/AI-LAB/models/gguf/Qwen3.5-4B-Q4_K_M.gguf"
+test -r "$MODEL" && shasum -a 256 "$MODEL"
+~~~
+
+Confirm that the file is readable and that its SHA-256 matches
+the approved model checksum before starting the server.
+
+**3. Start the 32K research configuration.**
+
+Run this command in the foreground.
+
+~~~sh
+llama-server -m "$MODEL" -c 32768 -ngl 99 -t 2 -np 1 --host 127.0.0.1 --port 8080 --cors-origins localhost -lv 4
+~~~
+
+The research configuration uses two CPU threads, one parallel
+slot, GPU offload and a loopback-only listener. The GPU layer
+request of 99 allows all available model layers to be offloaded.
+
+Inspect the startup log. The reference experiment reported
+33 of 33 layers offloaded, Flash Attention enabled, a context
+of 32,768 tokens and one parallel slot. Flash Attention was
+reported by the engine without an explicit command-line override.
+
+Different engine builds or models may produce different results.
+Investigate configuration differences before comparing measurements.
+
+**4. Verify readiness.**
+
+Open another terminal and check the local health endpoint.
+
+~~~sh
+curl -fsS http://127.0.0.1:8080/health
+~~~
+
+Confirm a successful response before submitting a workload.
+
+**5. Stop and verify shutdown.**
+
+Press Ctrl-C in the server terminal when testing is complete.
+Repeat the process and port checks from step 1. Confirm that
+the server has exited and released port 8080.
+
+The 32K profile is provisional. Its performance was measured
+with synthetic inputs. Application accuracy requires separate
+evaluation.
 
 ### Observed on 23 December 2026
 
@@ -147,6 +224,43 @@ On the five holdout cases, PM-01G captured all 30 field meanings. Four records m
 
 The [advanced evaluation](../docs/releases/v0.8.0.md) found two missing owners in 18 holdout assignments. Check named teams and trace each revised deadline back to its original assignment. For disagreements, preserve both reports. For reversals, cite the original and final decisions. Review the whole record before using any field.
 
+### 9E. Compare context size and response time
+
+The installation test in Section 8 starts a 4K server. For the 32K research measurements, stop that server and follow Section 8A. Verify the configured context and the available parallel slot before benchmarking. A 4K server cannot accept the 28,672-token reference input.
+
+For Qwen3.5-4B Q4_K_M on the 32 GiB M6, start with 32K for document trials.
+With 28,672 input tokens, median engine time was 31.79 seconds for 128 output
+tokens and 84.61 seconds for 2,048. Each median covers three fresh server runs.
+The 256K trial took 796.48 seconds for 229,376 input tokens and 128 output
+tokens. Both input length and context changed across the scaling trials.
+
+Record model build, input and output counts, cache reuse, peak server RSS,
+system swap and engine time. Keep startup time and document preparation
+separate. Compare equivalent workloads before drawing conclusions.
+
+See [memory measurements](../docs/memory-results.md) and
+[output timing](../docs/output-scaling.md). From the repository root,
+run `python3 scripts/build_memory_charts.py --check` to verify the charts
+against the published CSV files. This check runs no inference.
+
+#### Verify the published research datasets
+
+From the repository root, run the dataset validator.
+
+~~~sh
+python3 scripts/validate_memory_data.py --check
+~~~
+
+The validator checks the four public CSV datasets, their
+measurement relationships, operating profiles, timing estimates
+and selected values in the documentation. It also checks chart
+reproducibility without starting an inference server.
+
+Consult the [research data dictionary](../docs/measurements/README.md)
+for field definitions and calculation methods. Review the
+[validation record](../docs/releases/v0.9.0-validation.md)
+for the documented test results and limitations.
+
 ## 10. Compare with TrashCan AI
 
 [Step 6.13](../docs/cross-platform.md) completed the synthetic 4B comparison on 26 December. The 9B, long-context and interactive comparisons remain separate work.
@@ -169,7 +283,7 @@ Check [TrashCan AI](https://github.com/lyakov/trashcan-ai) docs/benchmarks.md an
 
 ### 10A. Second engine, MLX-LM
 
-After saving section 9 results, stop llama-server. As alex, create an isolated environment on the internal SSD. Keep downloaded weights on the unlocked external volume. If the environment already exists, reuse it and record changes before upgrading.
+After saving section 9 results, stop llama-server. Using the standard research account, create an isolated environment on the internal SSD. Keep downloaded weights on the unlocked external volume. If the environment already exists, reuse it and record changes before upgrading.
 
 ~~~sh
 (
@@ -256,11 +370,11 @@ For automation, begin with read-only input and a separate draft output folder. U
 | Incorrect notes | Check extraction, source lines and truncation before switching models. |
 | Regression after update | Preserve failing logs, rerun the reference prompt and restore the previous tested configuration where available. |
 
-At each session start, power on locally, unlock FileVault, sign in as alex, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
+At each session start, power on locally, unlock FileVault, sign in using the standard research account, check whether Keychain unlocked AI-LAB and verify the mount with `diskutil info /Volumes/AI-LAB` before starting the section 8 server. Test its health locally, then open the Windows tunnel if needed. Do not rely on SSH to unlock a cold boot. At shutdown close the tunnel, stop servers, save results, eject the SSD and wait for Finder confirmation before unplugging. Choose Apple menu → Shut Down. Before upgrades record tool versions, model hashes and settings. Change one component at a time and repeat sections 8–9. A Git checkout restores tracked files only. Store required installers or build references separately. Recheck backups monthly.
 
 ### 13A. Browser, Terminal and API access
 
-Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run as alex. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
+Use Open WebUI for daily conversations, Terminal for controlled experiments and the engine API for scripts. Finish the direct benchmark first. Stop Open WebUI during speed tests to avoid background requests. Run using the standard research account. Keep one engine active at a time on 127.0.0.1:8080. Reserve 3000 for Open WebUI.
 
 **Terminal.** Use the section 8 server or stop it and use llama-cli -m "$MODEL" -c 4096 -cnv for a direct conversation. Exit with Control-C. For a direct MLX prompt use section 10A. Stop direct sessions before loading a server again.
 
@@ -326,7 +440,7 @@ References: [Open WebUI and llama.cpp](https://docs.openwebui.com/alternatives/l
 
 ### 13B. Windows workstation
 
-Keep both services on loopback. After deliberately enabling Remote Login for alex only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
+Keep both services on loopback. After deliberately enabling Remote Login for the standard research account only and verifying the host fingerprint, use a separate local port in Windows PowerShell. Replace USER and MAC_HOST with your actual values.
 
 ~~~powershell
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3300:127.0.0.1:3000 -L 127.0.0.1:8181:127.0.0.1:8080 USER@MAC_HOST
@@ -336,7 +450,7 @@ Leave PowerShell open. Use http://127.0.0.1:3300 for Open WebUI. In a second Pow
 
 ### 13C. Custom AI research dashboard
 
-**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector as alex only during research sessions. Keep the existing TrashCan AI installation unchanged.
+**Status: planned.** Capture the section 9 baseline before building the dashboard. Run the collector using the standard research account only during research sessions. Keep the existing TrashCan AI installation unchanged.
 
 #### Establish the reference readings
 
@@ -395,6 +509,87 @@ On the original mini, verify the encrypted research volume is mounted. Run `pyth
 
 Reject malformed JSON before importing a register. Preserve the original response and label any recovered copy for diagnosis. Check each owner and deadline against the notes, including changes on later lines. Keep automatic updates disabled. Run `python3 scripts/check_advanced.py` from the repository root to verify published totals.
 
+### 13D. Choose a context and check recovery
+
+Use the 4K configuration for installation verification. Follow Section 8A to restart the server with the provisional 32K document research profile. Confirm that the previous process has exited before starting another server.
+
+#### Select an operating profile
+
+Count the complete prompt, including instructions, history and formatting.
+Add the output budget and leave room for revisions. Choose the smallest
+[operating profile](../docs/operating-profiles.md) that fits. At 32K,
+28,672 input tokens plus 2,048 output tokens leave 2,048 tokens free.
+The guide marks estimates and flags combinations with no reserve.
+
+#### Check memory recovery
+
+Record memory conditions before loading the model, during
+inference and after stopping the server. Keep the display
+configuration stable and record other system activity.
+
+~~~sh
+sysctl -n hw.pagesize
+vm_stat
+sysctl vm.swapusage
+memory_pressure | tail -1
+~~~
+
+The memory categories reported by vm_stat use page counts.
+Obtain the actual page size from the system before converting
+these counts to MiB.
+
+**Memory in MiB = page count × page size in bytes / 1,048,576.**
+
+The research system reported a page size of 16,384 bytes.
+Another system may use a different page size.
+
+For example, 65,536 pages at 16,384 bytes per page represent
+1,024 MiB.
+
+Use consistent sampling intervals when comparing baseline
+and recovery periods. Record wired memory, compressed memory,
+swap usage and changes in paging counters.
+
+The memory_pressure percentage is a system indicator. It does
+not directly represent unused physical RAM.
+
+Server resident memory, physical footprint and system-wide
+wired memory describe different measurements. Do not add them
+together or treat them as interchangeable.
+
+Confirm that the inference process has exited and released
+its listening port before evaluating post-shutdown recovery.
+Observe recovery for five minutes. Compare wired memory and
+changes in swap counters with the initial baseline.
+
+A single elevated memory reading is insufficient to establish
+a memory leak. Investigate persistent growth across repeated
+controlled loading and shutdown cycles.
+
+#### Interpret the research measurements
+
+The [stability study](../docs/stability-results.md) covers
+57 consecutive requests and ten independent server restart
+cycles.
+
+During the sustained experiment, median system-wide wired
+memory in the final recovery minute remained 416.17 MiB
+above the initial baseline.
+
+The later recovery experiment used a 256 MiB review threshold.
+The sustained experiment did not use that threshold as an
+original acceptance criterion.
+
+Display activity may have contributed to the observation.
+The cause remains undetermined. The ten subsequent recovery
+cycles passed their predefined criteria but do not resolve
+the earlier observation.
+
+#### Review generated project information
+
+Verify names, dates and decisions against the source before
+using any generated project update.
+
 ## 14. Release record
 
 Copy this table into each experiment issue. Leave unknowns blank.
@@ -413,3 +608,30 @@ Copy this table into each experiment issue. Leave unknowns blank.
 | Evidence location, limitations, next decision | |
 
 **Operational release criteria:** a fresh login can unlock the SSD, start the model offline, pass the attribution test, reproduce the benchmark and restore a sample file from each volume. Record the initial benchmark milestone separately alongside the two successful file restores. Publish only reviewed, sanitized results. Leave failures visible in the research record.
+
+### Memory research release checks
+
+Before publishing, run all three verification commands from the
+repository root using Python 3.9 or later.
+
+~~~sh
+python3 scripts/build_memory_charts.py --check
+python3 scripts/build_manuals.py --check
+python3 scripts/validate_memory_data.py --check
+~~~
+
+Stop if any command returns a nonzero exit code. Investigate the
+reported discrepancy and repeat all three checks after correction.
+
+The [research data dictionary](../docs/measurements/README.md)
+defines the published fields and calculation methods. Consult the
+[validation record](../docs/releases/v0.9.0-validation.md) for
+the documented release checks and their limitations.
+
+Review the [timing catalog](../docs/measurements/output-timing-catalog.csv)
+for measured and estimated values. Keep raw responses, logs, host details
+and private archives out of the release.
+
+The research archive passed a file-content restore test across 926 files.
+An independent offline copy remains outstanding. The restore did not
+test environment reconstruction or answer accuracy.
