@@ -31,11 +31,14 @@ PERMITTED = {"__future__", "bisect", "calendar", "collections", "copy", "csv",
              "dataclasses", "datetime", "decimal", "enum", "fractions",
              "functools", "heapq", "io", "itertools", "math", "numbers",
              "operator", "re", "statistics", "string", "textwrap", "typing"}
-# Names refused as calls, attributes or imports, including aliased imports.
-REFUSED = {"open", "open_code", "FileIO", "exec", "eval", "compile", "input",
-           "breakpoint", "globals", "locals", "vars", "getattr", "setattr",
-           "delattr", "exit", "quit", "sys", "os", "modules", "builtins",
-           "attrgetter", "methodcaller"}
+# Built-in functions an answer may not use.
+REFUSED_BUILTINS = {"open", "exec", "eval", "compile", "input", "breakpoint",
+                    "globals", "locals", "vars", "getattr", "setattr",
+                    "delattr", "exit", "quit"}
+# Names refused as attributes or imports, including aliased imports.
+# Ordinary methods such as re.compile stay available.
+REFUSED_MEMBERS = {"open", "open_code", "FileIO", "sys", "os", "modules",
+                   "builtins", "attrgetter", "methodcaller"}
 ALLOWED_UNDERSCORE = {"__name__", "_asdict", "_fields", "_make", "_replace"}
 TIME_LIMIT = 15
 ORIGINAL_CASES = 18
@@ -144,8 +147,8 @@ def load_source(path):
     return text
 
 
-def refused_name(name):
-    return name in REFUSED or (name.startswith("_") and name not in ALLOWED_UNDERSCORE)
+def refused_member(name):
+    return name in REFUSED_MEMBERS or (name.startswith("_") and name not in ALLOWED_UNDERSCORE)
 
 
 def screening_problem(tree):
@@ -162,12 +165,12 @@ def screening_problem(tree):
                 return f"it imports '{module}', which is not on the permitted list"
         if modules != ["__future__"]:
             for name in names:
-                if name == "*" or refused_name(name):
+                if name == "*" or refused_member(name):
                     return f"it imports the name '{name}'"
-        if isinstance(node, ast.Name) and (node.id in REFUSED or (
+        if isinstance(node, ast.Name) and (node.id in REFUSED_BUILTINS or (
                 node.id.startswith("__") and node.id not in ALLOWED_UNDERSCORE)):
             return f"it uses '{node.id}'"
-        if isinstance(node, ast.Attribute) and refused_name(node.attr):
+        if isinstance(node, ast.Attribute) and refused_member(node.attr):
             return f"it uses '.{node.attr}'"
     return None
 
