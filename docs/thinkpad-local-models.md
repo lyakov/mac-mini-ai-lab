@@ -72,7 +72,7 @@ Both models received the same request for one Python function that checks a synt
 | Gemma 4 26B A4B | 28 of 28 | 3,938 | 7.66 | 8 min 34 s |
 | Qwen4-35B-A3B | 28 of 28 | 3,913 | 8.50 | 7 min 40 s |
 
-The first version of the script had 18 cases, and both answers passed them. An independent review then found incorrect implementations that also passed all 18. The [current script](../scripts/check_portfolio.py) keeps those cases, adds ten more, checks return types and reports the two groups separately. The same saved answers, unchanged, then passed all 28.
+The first version of the script had 18 cases, and both answers passed them. An independent review then found incorrect implementations that also passed all 18. The [current script](../scripts/check_portfolio.py) keeps those cases, adds ten more, checks return types and reports the two groups separately. The owner then reported that both saved answers passed all 28.
 
 The generated code was not published or independently reviewed. Passing the cases does not establish full correctness.
 
