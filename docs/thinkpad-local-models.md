@@ -63,14 +63,14 @@ Case 3 used a revised prompt that asks for disputed statements directly. Gemma t
 
 ## Programming task
 
-Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. A private scoring script applied 18 checks covering missing owners, dates, percentages, duplicates, status rules and sorting. The script was first tested with one correct solution and nine solutions containing deliberate errors, and it caught all nine.
+Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. The [scoring script](../scripts/check_portfolio.py) applied 18 checks covering missing owners, dates, percentages, duplicates, status rules and sorting. It was first tested with one correct solution and nine solutions containing deliberate errors, and it caught all nine. The published copy has a revised introduction and one reworded message. Its cases and scoring rules are unchanged.
 
 | Model | Checks passed | Output tokens | Output rate | Generation time |
 |---|---:|---:|---:|---:|
 | Gemma 4 26B A4B | 18 of 18 | 3,938 | 7.66 | 8 min 34 s |
 | Qwen4-35B-A3B | 18 of 18 | 3,913 | 8.50 | 7 min 40 s |
 
-The request stated every rule. It does not show how either model handles vague requirements or debugging. The scoring script is not part of this repository.
+The request stated every rule. It does not show how either model handles vague requirements or debugging.
 
 ## Conclusions and limits
 
@@ -172,6 +172,12 @@ Someone should update the contact list.
 **Also:** account move disputed. License price disputed. Samir's discount tentative. Old system undecided. Security review and printer order left out.
 
 ### Programming request
+
+Save each answer as a Python file outside the repository. Read it, then score it from the repository root. The script executes the generated code and is not a security sandbox.
+
+~~~sh
+python3 scripts/check_portfolio.py answer.py
+~~~
 
 ```text
 Write one Python function, using only the standard library:
