@@ -25,6 +25,7 @@ import re
 import secrets
 import subprocess
 import sys
+import types
 
 # Standard library modules an answer may import. Others are not scored.
 PERMITTED = {"__future__", "bisect", "calendar", "collections", "copy", "csv",
@@ -37,9 +38,11 @@ REFUSED_BUILTINS = {"open", "exec", "eval", "compile", "input", "breakpoint",
                     "delattr", "exit", "quit"}
 # Names refused as attributes or imports, including aliased imports.
 # Ordinary methods such as re.compile stay available.
-REFUSED_MEMBERS = {"open", "open_code", "FileIO", "sys", "os", "modules",
-                   "builtins", "attrgetter", "methodcaller"}
-ALLOWED_UNDERSCORE = {"__name__", "_asdict", "_fields", "_make", "_replace"}
+REFUSED_MEMBERS = {"open", "open_code", "FileIO", "sys", "_sys", "os", "_os",
+                   "_io", "_thread", "_locale", "modules", "builtins", "bltns",
+                   "importlib", "import_module", "inspect", "linecache",
+                   "tokenize", "attrgetter", "methodcaller", "eval", "exec"}
+ALLOWED_DUNDER = {"__name__", "__init__", "__post_init__", "__doc__"}
 TIME_LIMIT = 15
 ORIGINAL_CASES = 18
 HEAD = "project_id,name,pm,status,percent_complete,due_date,last_update,rag\n"
@@ -102,7 +105,7 @@ CASES = [
      f"P9,Nine,,Active,50,2027-03-01,{OK},Green\nP10,Ten,,Active,50,2027-03-01,{OK},Green\n"
      f"P2,Two,,Active,50,2027-01-02,{OK},Red\n",
      [f("P2", "Two", "NO_PM", "OVERDUE"), f("P10", "Ten", "NO_PM"), f("P9", "Nine", "NO_PM")]),
-    # Cases below were added after review. They follow the original 18.
+    # Cases below were added after two reviews. They follow the original 18.
     ("Duplicates: a valid date beats a later row with an invalid date",
      "P1,Alpha,,Active,50,2027-03-01,2027-01-10,Green\nP1,Alpha,Lena,Active,50,2027-03-01,soon,Green\n",
      [f("P1", "Alpha", "NO_PM")]),
@@ -135,24 +138,60 @@ CASES = [
      [f("P1", "Alpha", "OVERDUE")]),
     ("Duplicate IDs match after spaces are removed",
      f"P1,Alpha,,Active,50,2027-03-01,2027-01-10,Green\n P1 ,Alpha,Lena,Active,50,2027-03-01,{OK},Green\n", []),
+    ("NaN and infinite percentages are bad data",
+     f"P1,Alpha,Lena,Active,NaN,2027-01-02,{OK},Red\nP2,Beta,Lena,Active,inf,2027-03-01,{OK},Green\n"
+     f"P3,Gamma,Lena,Active,-inf,2027-03-01,{OK},Green\nP4,Delta,Lena,Active,nan%,2027-03-01,{OK},Green\n",
+     [f("P1", "Alpha", "BAD_DATA", "OVERDUE"), f("P2", "Beta", "BAD_DATA"),
+      f("P3", "Gamma", "BAD_DATA"), f("P4", "Delta", "BAD_DATA")]),
+    ("Percentages just outside 0 to 100 are bad data",
+     f"P1,Alpha,Lena,Active,100.5,2027-03-01,{OK},Green\nP2,Beta,Lena,Active,-0.5,2027-03-01,{OK},Green\n",
+     [f("P1", "Alpha", "BAD_DATA"), f("P2", "Beta", "BAD_DATA")]),
+    ("A last update after today is not stale",
+     "P1,Alpha,Lena,Active,50,2027-06-01,2027-03-01,Green\n", []),
+    ("Slash dates are month first, so month 13 is invalid",
+     f"P1,Alpha,Lena,Active,50,13/1/2027,{OK},Green\n", [f("P1", "Alpha", "BAD_DATA")]),
+    ("An older closed row does not remove a newer active row",
+     f"P1,Alpha,Lena,Closed,100,2027-03-01,2027-01-10,Green\nP1,Alpha,,Active,50,2027-03-01,{OK},Green\n",
+     [f("P1", "Alpha", "NO_PM")]),
+    ("On Hold projects still get every finding except stale",
+     "P1,Alpha,,On Hold,half,2027-01-02,2026-06-01,Green\n",
+     [f("P1", "Alpha", "NO_PM", "BAD_DATA", "OVERDUE", "RAG_MISMATCH")]),
 ]
 
 
 def load_source(path):
+    """Return Python source, taken from a Markdown code block if necessary."""
     text = pathlib.Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    try:
+        ast.parse(text)
+        return text
+    except (SyntaxError, ValueError):
+        pass
     blocks = re.findall(r"```(?:python|py)?[ \t]*\r?\n(.*?)```", text, re.S | re.I)
     for block in blocks:
-        if "def review_projects" in block:
+        if "review_projects" in block:
             return block
     return text
 
 
 def refused_member(name):
-    return name in REFUSED_MEMBERS or (name.startswith("_") and name not in ALLOWED_UNDERSCORE)
+    dunder = name.startswith("__") and name.endswith("__")
+    return name in REFUSED_MEMBERS or (dunder and name not in ALLOWED_DUNDER)
+
+
+def imported_names(tree):
+    """Map names bound by top-level 'from' imports to their line numbers."""
+    names = {}
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                names.setdefault(alias.asname or alias.name, node.lineno)
+    return names
 
 
 def screening_problem(tree):
     """Return why an answer will not be run, or None. Limited static check."""
+    imported = imported_names(tree)
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             modules, names = [a.name for a in node.names], []
@@ -163,30 +202,47 @@ def screening_problem(tree):
         for module in modules:
             if module.split(".")[0] not in PERMITTED:
                 return f"it imports '{module}', which is not on the permitted list"
-        if modules != ["__future__"]:
-            for name in names:
-                if name == "*" or refused_member(name):
-                    return f"it imports the name '{name}'"
-        if isinstance(node, ast.Name) and (node.id in REFUSED_BUILTINS or (
-                node.id.startswith("__") and node.id not in ALLOWED_UNDERSCORE)):
-            return f"it uses '{node.id}'"
+        for name in names:
+            if name == "*" or refused_member(name):
+                return f"it imports the name '{name}'"
+        if isinstance(node, ast.Name):
+            # A permitted import such as 'from re import compile' replaces the
+            # built-in from that line on, unless the name is later deleted.
+            replaced = (node.id in imported and node.lineno > imported[node.id]
+                        and not isinstance(node.ctx, ast.Del))
+            if node.id in REFUSED_BUILTINS and not replaced:
+                return f"it uses '{node.id}'"
+            if refused_member(node.id) and node.id.startswith("__"):
+                return f"it uses '{node.id}'"
         if isinstance(node, ast.Attribute) and refused_member(node.attr):
             return f"it uses '.{node.attr}'"
     return None
 
 
+def defines_function(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == "review_projects":
+            return True
+        if isinstance(node, ast.Name) and node.id == "review_projects" and isinstance(node.ctx, ast.Store):
+            return True
+    return False
+
+
 def structure_problem(result):
-    """Return how a result breaks the requested return type, or None."""
-    if type(result) is not list:
+    """Return how a result breaks the requested return type, or None.
+
+    Subclasses such as OrderedDict are valid. Tuples are not lists.
+    """
+    if not isinstance(result, list):
         return f"returned {type(result).__name__}, not list"
     for item in result:
-        if type(item) is not dict:
+        if not isinstance(item, dict):
             return f"list contains {type(item).__name__}, not dict"
         if set(item) != {"project_id", "name", "findings"}:
             return f"dictionary has the wrong keys: {sorted(map(str, item))}"
-        if type(item["project_id"]) is not str or type(item["name"]) is not str:
+        if not isinstance(item["project_id"], str) or not isinstance(item["name"], str):
             return "project_id and name must be text"
-        if type(item["findings"]) is not list or any(type(c) is not str for c in item["findings"]):
+        if not isinstance(item["findings"], list) or not all(isinstance(c, str) for c in item["findings"]):
             return "findings must be a list of text"
     return None
 
@@ -198,10 +254,12 @@ def case_today(case):
 def run_one(path, index, token):
     """Child process: run one case and report it after a one-time token."""
     case = CASES[index]
-    scope = {"__name__": "answer"}
+    # Dataclasses and similar features look up their module by name.
+    module = types.ModuleType("answer")
+    sys.modules["answer"] = module
     with contextlib.redirect_stdout(io.StringIO()):
-        exec(compile(load_source(path), "answer.py", "exec"), scope)
-        result = scope["review_projects"](HEAD + case[1], case_today(case))
+        exec(compile(load_source(path), "answer.py", "exec", dont_inherit=True), module.__dict__)
+        result = module.review_projects(HEAD + case[1], case_today(case))
     problem = structure_problem(result)
     report = {"problem": problem} if problem else {"result": result}
     print("\n" + token + json.dumps(report))
@@ -247,7 +305,7 @@ def score(path):
     if problem:
         print(f"NOT SCORED, because {problem}. This does not mean the answer is wrong. Review it by hand.")
         return 2
-    if not any(isinstance(n, ast.FunctionDef) and n.name == "review_projects" for n in tree.body):
+    if not defines_function(tree):
         print(f"SCORE 0 of {len(CASES)}. There is no function named review_projects.")
         return 1
     passed = []
