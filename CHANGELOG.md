@@ -1,5 +1,12 @@
 # Changelog
 
+## ThinkPad memory upgrade and local model tests · 30 December 2026
+
+- Recorded the [32 GB installation and retest](docs/thinkpad-results.md#after-memory-delivery) against the 16 GB baseline. The original 110 measurements are unchanged.
+- Added [larger model tests](docs/thinkpad-local-models.md) covering Gemma 4 12B, Gemma 4 26B A4B and Qwen4-35B-A3B, with synthetic meeting notes and one programming task.
+- Added the [programming task scoring script](scripts/check_portfolio.py) with 34 synthetic cases.
+- Updated the roadmap, decisions and build log. No M6 measurements changed.
+
 ## v0.9.0 · Memory, stability and output scaling · Unreleased
 
 [Release notes](docs/releases/v0.9.0.md) · [Research handoff](docs/handoffs/2026-12-28.md)

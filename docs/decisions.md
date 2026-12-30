@@ -147,3 +147,11 @@ Publish aggregate measurements, methods, limitations and reproducible charts.
 Keep raw prompts, responses, system logs, machine identifiers, private filesystem paths and complete research archives outside the public repository.
 
 Retain the verified private archive and restoration evidence. Complete and verify an offline backup separately.
+
+## 30 December 2026 · ThinkPad local inference after the memory upgrade
+
+Alex closed the ThinkPad investigation after the [32 GB retest](thinkpad-results.md#after-memory-delivery) and [larger model tests](thinkpad-local-models.md). Two models reportedly passed all 34 test cases for one small programming task, but each took about eight minutes. The generated code was not independently reviewed.
+
+Keep the M6 as the primary machine for document work. Gemma 4 26B A4B on the CPU is available on the laptop for short offline notes. This is a practical choice based on shorter answers and lower latency in three short synthetic cases. The comparison of answer quality was inconclusive. Keep human review in place.
+
+The clean Windows 11 installation planned on 26 December has not been performed.
