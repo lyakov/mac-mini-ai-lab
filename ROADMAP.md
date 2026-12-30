@@ -31,7 +31,7 @@
 | 9–11 | Document pipeline, retrieval and PM workflows | Pending |
 | 12–13 | Automation, comparison and publication | Pending |
 
-[ThinkPad evaluation](docs/thinkpad-results.md) closed for the original 16 GB configuration. Memory ordered. [Installation, clean Windows 11 setup and retest](docs/thinkpad-results.md#after-memory-delivery) await delivery.
+[ThinkPad evaluation](docs/thinkpad-results.md) closed for the original 16 GB configuration. The [memory upgrade to 32 GB and retest](docs/thinkpad-results.md#after-memory-delivery) are complete. The [larger model tests](docs/thinkpad-local-models.md) are closed. The planned clean Windows 11 installation has not been performed.
 
 ## Memory research findings
 

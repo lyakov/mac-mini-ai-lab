@@ -229,3 +229,11 @@ backup remains pending.
 
 No additional model inference was required for these documentation
 and reproducibility checks.
+
+## 30 December 2026 · ThinkPad 32 GB retest and model tests
+
+Installed a second 16 GB module on 29 December. Windows detected both modules at 3200, one per channel. The owner reported that the memory diagnostic passed.
+
+Repeated selected baseline tests with the same model hash, engine build and arguments. All nine runs passed. Tested three larger models and compared two of them on synthetic meeting notes and one programming task. See the [retest](thinkpad-results.md#after-memory-delivery) and [model tests](thinkpad-local-models.md).
+
+Three GPU configurations failed to load. Their logs have not been reviewed. Raw results remain on the laptop.

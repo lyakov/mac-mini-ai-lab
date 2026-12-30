@@ -127,7 +127,7 @@ The M6 processed prompts 3.05 times as fast and generated tokens 1.70 times as f
 |---|---|
 | Apple M6 Mac mini | Native macOS and Metal inference, memory scaling and document workflows |
 | [2013 Mac Pro](https://github.com/lyakov/trashcan-ai) | Linux inference and older hardware comparison |
-| ThinkPad | Remote client following local inference evaluation |
+| ThinkPad | Remote client. Short offline tasks after the [32 GB upgrade](docs/thinkpad-local-models.md) |
 
 [Cross-platform comparison](docs/cross-platform.md) · [M6 benchmarks](docs/benchmark-results.md) · [ThinkPad evaluation](docs/thinkpad-results.md)
 

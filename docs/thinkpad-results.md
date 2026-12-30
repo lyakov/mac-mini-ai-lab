@@ -1,5 +1,7 @@
 # ThinkPad P14s 16 GB baseline · Closed 26 December 2026
 
+**Update, 30 December 2026.** The laptop now has 32 GB. See the [32 GB retest](#after-memory-delivery) and the [larger model tests](thinkpad-local-models.md). The 16 GB record below is unchanged.
+
 Alex ended the laptop evaluation after TP-05.1. Use the ThinkPad for SSH access to the lab. The M6 remains the primary machine for document work. At 8,192 tokens the laptop spent almost ten minutes reading one prompt before any response generation. Short prompts were usable. This decision applies to this configuration and workload.
 
 ## Test environment
@@ -53,12 +55,45 @@ The tests do not isolate memory bandwidth, compute, thermals or attention implem
 
 ## After memory delivery
 
-Memory ordered for everyday use. Installation, clean Windows 11 setup and retesting are pending. Keep the 110 measurements as the original baseline.
+The memory was installed on 29 December 2026 and retested on 30 December. Windows was not reinstalled between the two sets of measurements. The 110 measurements above remain the original baseline.
 
-1. Before making changes, verify an independent backup of personal files, local benchmark runs, scripts and settings. Secure recovery keys and SSH access separately. Confirm another way to reach both lab hosts. Keep all credentials out of Git.
-2. Record the delivered module and capture a bandwidth baseline. Install the memory and check detected capacity, speed, channel mode and stability. Repeat a short benchmark before reinstalling Windows if possible to isolate the memory change.
-3. After confirming recovery and the target disk, perform the planned clean Windows 11 installation. Record OS, driver and power settings. Restore and verify Tailscale and SSH access to both hosts.
-4. Retest everyday workloads and repeat selected CPU and Vulkan tests with the same model hash, build and arguments. If both RAM and software changed between measurements, report their combined effect.
+### Installation
+
+| Item | Result |
+|---|---|
+| Added module | Kingston KCP432SS8/16, 16 GB DDR4-3200 SO-DIMM |
+| Detected memory | Two 16 GiB devices, one per channel, both configured at 3200 |
+| Usable by Windows | 27.83 GiB, up from 11.83 GiB |
+| Hardware reserved | 4.17 GiB |
+| Memory diagnostic | Passed, reported by the owner. No log was captured |
+
+### 32 GB retest
+
+Same model hash, llama.cpp build b13368, Windows build, graphics driver, power plan and arguments as the baseline. Rates are mean tokens per second. All nine runs, including two warm-ups, passed the script's checks for exit code, sample count and build.
+
+| Backend | GPU layers | Threads | Reps | Test | 16 GB | 32 GB | Std dev (32 GB) | Change |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| CPU | 0 | 8 | 5 | pp512 | 51.942 | 47.06 | 3.38 | -9.4% |
+| CPU | 0 | 8 | 5 | tg128 | 6.038 | 10.36 | 0.16 | +71.6% |
+| CPU | 0 | 2 | 3 | pp512 | 27.355 | 24.35 | 0.80 | -11.0% |
+| CPU | 0 | 2 | 3 | tg128 | 7.086 | 7.53 | 0.27 | +6.3% |
+| Vulkan | Full | 8 | 5 | pp512 | 73.614 | 69.27 | 4.60 | -5.9% |
+| Vulkan | Full | 8 | 5 | tg128 | 6.992 | 10.22 | 0.27 | +46.1% |
+| Vulkan | Full | 6 | 3 | pp512 | 75.262 | 70.62 | 3.51 | -6.2% |
+| Vulkan | Full | 6 | 3 | tg128 | 7.366 | 10.48 | 0.08 | +42.3% |
+| Vulkan | Full | 6 | 3 | Prompt only, 512 | 73.077 | 63.68 | 0.69 | -12.9% |
+| Vulkan | Full | 6 | 3 | Prompt only, 2,048 | 36.606 | 41.80 | 2.85 | +14.2% |
+| Vulkan | Full | 6 | 3 | Prompt only, 4,096 | 23.475 | 32.65 | 1.03 | +39.1% |
+
+- Generation improved in every test, by 42% to 72% in three of the four. A 4,096-token prompt now takes about 125 seconds instead of 174.
+- All 512-token prompt rates were lower. The cause is unknown. Two Vulkan runs with the same settings differed by about 10% on the same day.
+- About 11 GiB of memory was in use by other programs at the start. Background activity may have affected the results.
+- The retest cannot separate the effect of added capacity from the second memory channel.
+- The 8,192-token test was not repeated. Peak memory use was not captured reliably.
+
+### Open items
+
+The planned clean Windows 11 installation has not been performed. If it goes ahead, secure recovery keys and SSH access first, then record OS, driver and power settings and repeat the retest. Report its effect separately from the memory change. A separate bandwidth test was not run.
 
 ## Command record
 
