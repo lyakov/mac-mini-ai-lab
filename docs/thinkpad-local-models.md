@@ -1,8 +1,8 @@
 # Larger local models on the ThinkPad with 32 GB · Closed 30 December 2026
 
-The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Two models each wrote a correct Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
+The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Both models reportedly passed all 18 original test cases for one Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
 
-These are short tests with one run per quality case. They support a choice for this laptop. They do not establish accuracy or a general ranking of the models.
+These are short tests with one run per quality case. They support a practical choice for this laptop. The comparison of answer quality is inconclusive, and passing the test cases does not establish full correctness.
 
 ## Environment
 
@@ -42,42 +42,48 @@ SHA-256 values and repository revisions were not recorded for these files. Recor
 
 ## Synthetic meeting notes
 
-llama-server on the CPU, one run per case. Prompts and answer keys are [below](#prompts-and-answer-keys). Total time adds prompt processing and generation.
+llama-server on the CPU, one run per case. Prompts and answer keys are [below](#prompts-and-answer-keys). Seconds are calculated from the token counts and rates shown, then rounded to the nearest second.
 
 | Case | Model | Thinking | Input | Input rate | Output | Output rate | Seconds |
 |---|---|---|---:|---:|---:|---:|---:|
 | 1. Short notes | Qwen4-35B-A3B | Off | 102 | 25.51 | 279 | 8.60 | 36 |
-| 1. Short notes | Gemma 4 26B A4B | Off | 92 | 28.74 | 115 | 9.20 | 15 |
+| 1. Short notes | Gemma 4 26B A4B | Off | 92 | 28.74 | 115 | 9.20 | 16 |
 | 2. Project Falcon | Gemma 4 26B A4B | Off | 330 | 36.14 | 278 | 8.95 | 40 |
 | 2. Project Falcon | Qwen4-35B-A3B | Off | 346 | 39.73 | 421 | 9.02 | 55 |
-| 3. Project Harbor | Gemma 4 26B A4B | Off | 330 | 38.11 | 284 | 8.89 | 40 |
-| 3. Project Harbor | Qwen4-35B-A3B | On, low, 1,500 cap | 340 | 41.81 | 765 | 9.12 | 91 |
+| 3. Project Harbor | Gemma 4 26B A4B | Off | 330 | 38.11 | 284 | 8.89 | 41 |
+| 3. Project Harbor | Qwen4-35B-A3B | On, low, 1,500 cap | 340 | 41.81 | 765 | 9.12 | 92 |
+
+Action counts cover explicit open actions only. Conflicts and disputed statements are assessed separately.
 
 | Case | Gemma 4 26B A4B | Qwen4-35B-A3B |
 |---|---|---|
-| 1 | 3 of 3 actions. Left out the finished task. Showed both demo dates without calling them a conflict | 3 of 3 actions. Explained the date conflict. Also listed the finished task, marked completed |
+| 1 | 2 of 2 actions. Left out the finished task. Listed the demo with both dates but did not call them a conflict | 2 of 2 actions. Explained the date conflict and added a row to resolve it. Also listed the finished task, marked completed |
 | 2 | 6 of 6 actions. Did not flag the unconfirmed contract. Omitted the "before the pilot starts" timing | 6 of 6 actions. Did not flag the unconfirmed contract. Gave no owner for work assigned to the network team |
 | 3 | 4 of 4 actions. Flagged both disputes. Used an event date as a due date | 4 of 4 actions. Flagged both disputes. Used an event date as a due date |
 
-Case 3 used a revised prompt that asks for disputed statements directly. Gemma then flagged both. One case cannot show that the prompt change is reliable.
+Case 3 used a revised prompt that asks for disputed statements directly. Gemma then flagged both. One case cannot show that the prompt change is reliable. Qwen4 also used different thinking and context settings in this case.
 
 ## Programming task
 
-Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. The [scoring script](../scripts/check_portfolio.py) applied 18 checks covering missing owners, dates, percentages, duplicates, status rules and sorting. It was first tested with one correct solution and nine solutions containing deliberate errors, and it caught all nine. The published copy has a revised introduction and one reworded message. Its cases and scoring rules are unchanged.
+Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. The owner scored both answers with the first version of the scoring script, which had 18 cases.
 
-| Model | Checks passed | Output tokens | Output rate | Generation time |
+| Model | Original cases passed, as reported | Output tokens | Output rate | Generation time |
 |---|---:|---:|---:|---:|
 | Gemma 4 26B A4B | 18 of 18 | 3,938 | 7.66 | 8 min 34 s |
 | Qwen4-35B-A3B | 18 of 18 | 3,913 | 8.50 | 7 min 40 s |
+
+Both models reportedly passed all 18 original cases. The generated code was not published or independently reviewed, and passing the cases does not establish full correctness. An independent review then found incorrect implementations that also passed all 18.
+
+The [current script](../scripts/check_portfolio.py) keeps those 18 cases, adds ten more, checks return types and reports the two groups separately. The recorded answers have not been scored against the added cases.
 
 The request stated every rule. It does not show how either model handles vague requirements or debugging.
 
 ## Conclusions and limits
 
-- For short offline notes on this laptop, use Gemma 4 26B A4B on the CPU with `--no-repack`. It gave shorter answers and slightly better action records in these cases.
+- For short offline notes on this laptop, use Gemma 4 26B A4B on the CPU with `--no-repack`. It gave shorter answers in less time in all three cases. This is a practical preference, not evidence of better accuracy.
 - Use the M6 for long documents and transcripts.
 - Check every owner, date and disputed statement against the source.
-- Qwen4 ran at 3 bits and Gemma at 4 bits, so the comparison does not isolate the models.
+- The comparison of answer quality is inconclusive. Both models made errors. They used different quantization and sampling settings, and case 3 also used different thinking and context settings.
 - Single runs with sampling enabled can vary. Small differences may be chance.
 - Long prompts, sustained use, image input, coding beyond one function and strict citation scoring remain untested.
 
@@ -118,7 +124,9 @@ After the table, list separately:
 List the action items as a table with owner, due date and source sentence. Write "Not stated" if something is missing. Notes: "Maria will send the test plan by January 8. The firewall change still needs to be scheduled. Tom said the vendor demo is January 12, but Maria's calendar shows January 13. Priya finished the backup test last week."
 ```
 
-**Key:** Maria, test plan, January 8. Firewall change with no owner or date. Conflicting demo dates pointed out. Finished backup test left out.
+**Key, two open actions:** Maria, test plan, January 8. Firewall change, no owner or date.
+
+**Also:** conflicting demo dates pointed out. No one is assigned to resolve them. Finished backup test left out.
 
 ### Case 2: Project Falcon
 
@@ -173,11 +181,15 @@ Someone should update the contact list.
 
 ### Programming request
 
-Save each answer as a Python file outside the repository. Read it, then score it from the repository root. The script executes the generated code and is not a security sandbox.
+Save each answer as a Python file outside the repository and read it first. Then score it from the repository root.
+
+**The script executes generated code with your user permissions.** Its screening is a limited static check that can be bypassed. It is not a security sandbox, and its time limit does not restrict memory, files or network access. Do not run untrusted code on a computer that holds sensitive files or credentials.
 
 ~~~sh
 python3 scripts/check_portfolio.py answer.py
 ~~~
+
+The request below allows the whole standard library, but the script scores only answers that import these modules: `__future__`, `bisect`, `calendar`, `collections`, `copy`, `csv`, `dataclasses`, `datetime`, `decimal`, `enum`, `fractions`, `functools`, `heapq`, `io`, `itertools`, `math`, `numbers`, `operator`, `re`, `statistics`, `string`, `textwrap` and `typing`. It reports any other answer as NOT SCORED. That does not mean the answer is wrong.
 
 ```text
 Write one Python function, using only the standard library:
