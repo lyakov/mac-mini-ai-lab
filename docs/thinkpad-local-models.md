@@ -1,6 +1,6 @@
 # Larger local models on the ThinkPad with 32 GB · Closed 30 December 2026
 
-The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Both models reportedly passed all 18 original test cases for one Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
+The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Both models reportedly passed all 28 test cases for one Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
 
 These are short tests with one run per quality case. They support a practical choice for this laptop. The comparison of answer quality is inconclusive, and passing the test cases does not establish full correctness.
 
@@ -65,16 +65,16 @@ Case 3 used a revised prompt that asks for disputed statements directly. Gemma t
 
 ## Programming task
 
-Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. The owner scored both answers with the first version of the scoring script, which had 18 cases.
+Both models received the same request for one Python function that checks a synthetic project list. Thinking was on, capped at 3,000 tokens. CPU, one run each. The owner scored the saved answers on Windows with the script described below and reported the results.
 
-| Model | Original cases passed, as reported | Output tokens | Output rate | Generation time |
+| Model | Cases passed, as reported | Output tokens | Output rate | Generation time |
 |---|---:|---:|---:|---:|
-| Gemma 4 26B A4B | 18 of 18 | 3,938 | 7.66 | 8 min 34 s |
-| Qwen4-35B-A3B | 18 of 18 | 3,913 | 8.50 | 7 min 40 s |
+| Gemma 4 26B A4B | 28 of 28 | 3,938 | 7.66 | 8 min 34 s |
+| Qwen4-35B-A3B | 28 of 28 | 3,913 | 8.50 | 7 min 40 s |
 
-Both models reportedly passed all 18 original cases. The generated code was not published or independently reviewed, and passing the cases does not establish full correctness. An independent review then found incorrect implementations that also passed all 18.
+The first version of the script had 18 cases, and both answers passed them. An independent review then found incorrect implementations that also passed all 18. The [current script](../scripts/check_portfolio.py) keeps those cases, adds ten more, checks return types and reports the two groups separately. The same saved answers, unchanged, then passed all 28.
 
-The [current script](../scripts/check_portfolio.py) keeps those 18 cases, adds ten more, checks return types and reports the two groups separately. The recorded answers have not been scored against the added cases.
+The generated code was not published or independently reviewed. Passing the cases does not establish full correctness.
 
 The request stated every rule. It does not show how either model handles vague requirements or debugging.
 
