@@ -1,6 +1,6 @@
 # Larger local models on the ThinkPad with 32 GB · Closed 30 December 2026
 
-The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Both models reportedly passed the 28 test cases then in use for one Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
+The ThinkPad can run 26B and 35B mixture-of-experts models on its CPU at 9 to 11 generated tokens per second. That is usable for short notes and slow for programming. Both models reportedly passed all 34 test cases for one Python function, and each took about eight minutes. The M6 remains the primary machine for document work.
 
 These are short tests with one run per quality case. They support a practical choice for this laptop. The comparison of answer quality is inconclusive, and passing the test cases does not establish full correctness.
 
@@ -69,12 +69,12 @@ Both models received the same request for one Python function that checks a synt
 
 | Model | Cases passed, as reported | Output tokens | Output rate | Generation time |
 |---|---:|---:|---:|---:|
-| Gemma 4 26B A4B | 28 of 28 | 3,938 | 7.66 | 8 min 34 s |
-| Qwen4-35B-A3B | 28 of 28 | 3,913 | 8.50 | 7 min 40 s |
+| Gemma 4 26B A4B | 34 of 34 | 3,938 | 7.66 | 8 min 34 s |
+| Qwen4-35B-A3B | 34 of 34 | 3,913 | 8.50 | 7 min 40 s |
 
 The first version of the script had 18 cases, and both answers passed them. An independent review then found incorrect implementations that also passed all 18. The second version added ten cases and checked return types. The owner reported that both saved answers passed all 28.
 
-A second review found that the 28-case version marked some valid programs as wrong and missed non-finite percentages. The [current script](../scripts/check_portfolio.py) corrects this and adds six more cases, for 34. It reports the original 18 separately. The saved answers have not been scored against the six newest cases.
+A second review found that the 28-case version marked some valid programs as wrong and missed non-finite percentages. The [current script](../scripts/check_portfolio.py) corrects this and adds six more cases, for 34. It reports the original 18 separately. The owner then reported that both saved answers passed all 34.
 
 The generated code was not published or independently reviewed. Passing the cases does not establish full correctness.
 
